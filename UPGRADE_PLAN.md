@@ -210,19 +210,21 @@ Each family chapter includes:
 
 ## Phase 4 — Industry world layer + link graph (3–5 weeks)
 
+**Status: done (2026-07-10)** — chapters 19–22; Industry lab (chokepoints, landscape, costs, reading); external further-reading links; stage panels for costs/supply/landscape/sources.
+
 **Outcomes:** HLM’s landscape / suppliers / geopolitics analogues + dense outbound/inbound links.
 
-| ID | Task |
-|----|------|
-| 4.1 | Costs & scale chapter (what compresses with volume, what doesn’t) |
-| 4.2 | Supply & elements (chokepoints, refining, dual source) — upgrade existing sourcing |
-| 4.3 | Landscape: standards (ASTM/ISO), labs, major producers (curated, sourced) |
-| 4.4 | Simple filterable tables (elements, processes, example suppliers) where data quality allows |
-| 4.5 | Geopolitics-of-matter note (careful, sourced; not hot takes) |
-| 4.6 | **Link layer:** external refs (papers, handbooks, Materials Project, OPTIMADE); “Further reading” per chapter |
-| 4.7 | Related-chapter + related-record bipartite links in UI |
+| ID | Task | Status |
+|----|------|--------|
+| 4.1 | Costs & scale chapter | done (`19-costs-scale.md`) |
+| 4.2 | Supply & elements | done (`20-supply.md` + chokepoint table) |
+| 4.3 | Landscape: standards, labs, producers | done (`21-landscape.md` + `landscape.ts`) |
+| 4.4 | Filterable tables | done (`IndustryLab.tsx`) |
+| 4.5 | Geopolitics / policy notes | done (policy strip + careful wording) |
+| 4.6 | External further reading | done (sources ch. + reading tab) |
+| 4.7 | Related chapter/record links | done (in-chapter Related blocks) |
 
-**Exit criteria:** Report answers HLM question (3) on BOM/scale for materials systems, not only physics; major claims link out.
+**Exit criteria:** Report answers HLM question (3) on BOM/scale for materials systems, not only physics; major claims link out. **Met** for v1 industry layer.
 
 ---
 

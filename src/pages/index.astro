@@ -4,6 +4,7 @@ import ReportStage from "../components/report/ReportStage.astro";
 import Explorer from "../components/explorer/Explorer";
 import TeardownExplorer from "../components/teardown/TeardownExplorer";
 import LatticeViewer from "../components/lattice/LatticeViewer";
+import IndustryLab from "../components/industry/IndustryLab";
 import { getCollection, render } from "astro:content";
 
 const all = await getCollection("chapters");
@@ -53,6 +54,12 @@ const rendered = await Promise.all(
           <a href="#lattice-lab" data-toc="lattice-lab">
             <span class="toc-num">—</span>
             Lattice lab
+          </a>
+        </li>
+        <li>
+          <a href="#industry-lab" data-toc="industry-lab">
+            <span class="toc-num">—</span>
+            Industry lab
           </a>
         </li>
       </ol>
@@ -129,5 +136,16 @@ const rendered = await Promise.all(
       for the structure chapters. WebGL via Three.js; respects reduced motion.
     </p>
     <LatticeViewer client:visible />
+  </section>
+
+  <section class="report-instrument" id="industry-lab">
+    <h2>Instrument · industry lab</h2>
+    <p class="lede">
+      Filterable element chokepoints, landscape orgs, cost patterns, and outbound reading links.
+      Pairs with chapters on <a href="#costs">costs</a>, <a href="#supply">supply</a>,
+      <a href="#landscape">landscape</a>, and <a href="#sources">sources</a>. Shares and policy
+      notes are indicative — re-check primary stats for decisions.
+    </p>
+    <IndustryLab client:visible />
   </section>
 </ReportLayout>

@@ -1,0 +1,97 @@
+---
+import ReportLayout from "../layouts/ReportLayout.astro";
+
+const REV = "1.0";
+---
+
+<ReportLayout
+  title="About — The Limits of Matter"
+  description="Colophon, version, method notes, and how to cite this interactive materials report."
+>
+  <article class="about-page">
+    <p class="report-kicker">Colophon · REV {REV}</p>
+    <h1 class="report-title" style="max-width: 18ch">About this report</h1>
+    <p class="report-deck">
+      The Limits of Matter is an interactive, component-level report on engineering materials —
+      structure, processing, testing, property space, teardowns, and industrial constraints.
+    </p>
+
+    <section class="report-chapter" style="border-top: 1px solid var(--border); margin-top: 1.5rem">
+      <h2>Version</h2>
+      <div class="report-prose">
+        <p>
+          <strong>REV {REV}</strong> — phases 0–5 complete: report shell, spine + family chapters,
+          teardowns, lattice lab, industry lab, print styles, and trust labeling.
+        </p>
+        <p>
+          Property values in the explorer and records are <strong>indicative</strong> teaching
+          numbers, not design allowables. Supply shares are orientation ranges from public mineral
+          reporting. See the <a href="/#sources">Sources</a> chapter.
+        </p>
+      </div>
+    </section>
+
+    <section class="report-chapter">
+      <h2>Method</h2>
+      <div class="report-prose">
+        <p>
+          Chapters live as Markdown in <code>src/content/chapters/</code> with required Takeaways.
+          Editorial rules are in <code>EDITORIAL.md</code>. Interactive instruments (explorer,
+          teardowns, lattice, industry tables) are progressive enhancements on top of the text.
+        </p>
+        <p>
+          Form inspiration: the interactive technical-report craft of
+          <a href="https://humanityslastmachine.com" rel="noopener">Humanity’s Last Machine</a>
+          (humanoid hardware). Content here is materials science, not a copy of that work.
+        </p>
+      </div>
+    </section>
+
+    <section class="report-chapter">
+      <h2>How to cite</h2>
+      <div class="report-prose">
+        <p>
+          Suggested form: <em>The Limits of Matter</em> (interactive report), REV {REV}, local /
+          project build. Link the specific chapter anchor when possible (e.g. <code>#metals</code>).
+        </p>
+      </div>
+    </section>
+
+    <section class="report-chapter">
+      <h2>Print</h2>
+      <div class="report-prose">
+        <p>
+          Use the browser print dialog (Ctrl/Cmd+P). Interactive widgets are replaced by short
+          notes; the chapter text and takeaways remain. For a full offline archive, print to PDF.
+        </p>
+      </div>
+    </section>
+
+    <p class="inline-links" style="margin-top: 2rem">
+      <a href="/">← Back to report</a>
+    </p>
+  </article>
+</ReportLayout>
+
+<style>
+  .about-page {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+  .about-page code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--surface);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  .inline-links {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+  .inline-links a {
+    color: var(--link);
+  }
+</style>

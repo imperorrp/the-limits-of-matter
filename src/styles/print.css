@@ -1,0 +1,107 @@
+/* Print / PDF — paper report from the interactive site */
+
+@media print {
+  :root {
+    --background: #fff;
+    --foreground: #111;
+    --muted: #444;
+    --border: #ccc;
+    --surface: #f7f7f7;
+    --link: #000;
+    color-scheme: light;
+  }
+
+  body.report-body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .report-nav,
+  .report-toc-wrap,
+  .report-stage-wrap,
+  .report-nav-tools,
+  .td-hint,
+  .lattice-view,
+  .explorer-presets,
+  .ind-filters,
+  .ind-tabs button:not(.on) {
+    display: none !important;
+  }
+
+  .report-shell {
+    display: block !important;
+    max-width: none;
+    padding: 0;
+  }
+
+  .report-read {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .report-instrument {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-top: 1px solid #ccc;
+    padding: 1rem 0;
+  }
+
+  /* Heavy interactive widgets: show caption only */
+  .explorer,
+  .td-explorer,
+  .lattice,
+  .ind-lab {
+    display: none !important;
+  }
+
+  .report-instrument .print-fallback {
+    display: block !important;
+    font-size: 10pt;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .report-chapter {
+    break-inside: avoid-page;
+  }
+
+  .takeaways {
+    background: #f0f0f0 !important;
+    border: 1px solid #bbb !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555;
+    word-break: break-all;
+  }
+
+  a[href^="/"]::after,
+  a[href^="#"]::after {
+    content: none;
+  }
+
+  .report-footer {
+    border-top: 1px solid #999;
+    margin-top: 2rem;
+    font-size: 9pt;
+  }
+
+  .report-title {
+    font-size: 22pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Hidden on screen; shown in print via rule above */
+.print-fallback {
+  display: none;
+}

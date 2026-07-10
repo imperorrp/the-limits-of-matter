@@ -26,8 +26,8 @@ const rendered = await Promise.all(
 >
   <div class="report-shell">
     <aside class="report-toc-wrap" aria-label="Contents">
-      <p class="report-toc-label">Contents</p>
-      <ol class="report-toc">
+      <p class="report-toc-label" id="toc-heading">Contents</p>
+      <ol class="report-toc" aria-labelledby="toc-heading">
         {
           chapters.map((c) => (
             <li>
@@ -65,13 +65,19 @@ const rendered = await Promise.all(
       </ol>
     </aside>
 
-    <div class="report-read">
-      <p class="report-kicker">A deep dive on engineering materials</p>
+    <div class="report-read" id="main-content">
+      <p class="report-kicker">A deep dive on engineering materials · REV 1.0</p>
       <h1 class="report-title">The Limits of Matter</h1>
       <p class="report-deck">
         A practical map of how materials work, how people develop them, and how close real parts
         sit to physical and industrial limits.
       </p>
+      <aside class="trust-banner" aria-label="Data trust note">
+        <strong>Indicative values.</strong> Explorer numbers and material records are for
+        intuition and teaching — not design allowables or supplier certificates. Supply shares
+        are orientation ranges from public mineral reporting. See
+        <a href="#sources">Sources</a> and <a href="/about">About</a>.
+      </aside>
       <div class="report-questions">
         <p>This report answers three questions</p>
         <ol>
@@ -114,10 +120,14 @@ const rendered = await Promise.all(
     <h2>Instrument · property space</h2>
     <p class="lede">
       Compare materials on log–log axes (Ashby-style). Click a point for a short record. Values are
-      indicative — for intuition, not final design. URL updates with <code>?m=</code> and <code>?axes=</code> for sharing.
+      <strong>indicative</strong> — for intuition, not final design. URL updates with <code>?m=</code> and <code>?axes=</code> for sharing.
       Read <a href="#explorer">Property space and selection</a> for how to use the map.
     </p>
-    <Explorer client:load />
+    <p class="print-fallback">
+      Interactive Ashby explorer — open the web report to compare materials by density, strength,
+      modulus, and temperature.
+    </p>
+    <Explorer client:visible />
   </section>
 
   <section class="report-instrument" id="teardown-lab">
@@ -125,6 +135,9 @@ const rendered = await Promise.all(
     <p class="lede">
       Click layers on the blade, cell, and package stacks. Each layer is a materials decision with a
       failure mode. See also <a href="#teardowns">Teardowns</a> in the report spine.
+    </p>
+    <p class="print-fallback">
+      Interactive teardowns (turbine blade, Li-ion cell, power package) — available in the web report.
     </p>
     <TeardownExplorer client:visible />
   </section>
@@ -135,6 +148,9 @@ const rendered = await Promise.all(
       Idealized unit cells (FCC, BCC, diamond cubic, HCP-like). Not measured CIFs — teaching geometry
       for the structure chapters. WebGL via Three.js; respects reduced motion.
     </p>
+    <p class="print-fallback">
+      Interactive lattice viewer (Three.js) — available in the web report.
+    </p>
     <LatticeViewer client:visible />
   </section>
 
@@ -144,7 +160,11 @@ const rendered = await Promise.all(
       Filterable element chokepoints, landscape orgs, cost patterns, and outbound reading links.
       Pairs with chapters on <a href="#costs">costs</a>, <a href="#supply">supply</a>,
       <a href="#landscape">landscape</a>, and <a href="#sources">sources</a>. Shares and policy
-      notes are indicative — re-check primary stats for decisions.
+      notes are <strong>indicative</strong> — re-check primary stats for decisions.
+    </p>
+    <p class="print-fallback">
+      Industry lab tables (chokepoints, landscape, cost patterns, reading) — available in the web report.
+      See Sources chapter for outbound links.
     </p>
     <IndustryLab client:visible />
   </section>

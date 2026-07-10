@@ -2,14 +2,20 @@
 import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/report.css";
+import "../styles/print.css";
 import ReportNav from "../components/report/ReportNav.astro";
 
 interface Props {
   title: string;
   description: string;
+  /** Open Graph path override */
+  ogPath?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogPath = "/" } = Astro.props;
+const site = Astro.site?.href?.replace(/\/$/, "") ?? "";
+const canonical = site ? `${site}${ogPath}` : undefined;
+const REV = "1.0";
 ---
 
 <!doctype html>
@@ -19,6 +25,18 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Limits of Matter" />
+    <meta name="theme-color" content="#f5f2eb" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,13 +50,18 @@ const { title, description } = Astro.props;
     </script>
   </head>
   <body class="report-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <ReportNav />
     <slot />
     <footer class="report-footer">
-      <span>The Limits of Matter · interactive report · REV 0.4-phase0</span>
       <span>
-        <a href="https://humanityslastmachine.com" rel="noopener">Form reference: HLM</a>
-        · see EDITORIAL.md in repo
+        The Limits of Matter · interactive report · <strong>REV {REV}</strong>
+      </span>
+      <span>
+        <a href="/about">About / colophon</a>
+        ·
+        <a href="https://humanityslastmachine.com" rel="noopener">Form: HLM</a>
+        · print via browser (Ctrl/Cmd+P)
       </span>
     </footer>
     <script is:inline>

@@ -10,7 +10,16 @@ property explorer, and material records. Built toward [Humanity’s Last Machine
 | [EDITORIAL.md](EDITORIAL.md) | Voice, Takeaways, ban list |
 | [PLAN.md](PLAN.md) | Original technical plan |
 
-Built with [Astro](https://astro.build) + React explorer island. Chapters live in `src/content/chapters/`.
+Built with [Astro](https://astro.build) + React islands (explorer, teardowns, lattice, industry lab).
+Chapters live in `src/content/chapters/`. **REV 1.0** (phases 0–5).
+
+```bash
+pnpm install
+pnpm dev      # http://127.0.0.1:4321
+pnpm build    # static dist/
+```
+
+Print: browser **Print → Save as PDF** (interactive widgets become short notes).
 
 ## Project structure
 

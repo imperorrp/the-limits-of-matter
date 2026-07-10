@@ -1,4 +1,5 @@
 ---
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <nav class="report-nav" aria-label="Primary">
@@ -8,10 +9,11 @@
       Limits of Matter
     </a>
     <div class="report-nav-links">
-      <a href="/" aria-current="page">Report</a>
+      <a href="/" aria-current={path === "/" ? "page" : undefined}>Report</a>
       <a href="/#instrument">Explorer</a>
+      <a href="/#industry-lab">Industry</a>
       <a href="/materials/ti64">Records</a>
-      <a href="/methods">Notes</a>
+      <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
     </div>
     <div class="report-nav-tools">
       <button type="button" id="themeBtn" aria-label="Toggle color theme">Theme</button>

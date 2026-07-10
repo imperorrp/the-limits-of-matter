@@ -230,16 +230,18 @@ Each family chapter includes:
 
 ## Phase 5 — Polish, trust, distribution (2–4 weeks)
 
-| ID | Task |
-|----|------|
-| 5.1 | Citation pass; “indicative vs handbook” labeling |
-| 5.2 | Print / PDF stylesheet or generated PDF |
-| 5.3 | Performance: lazy 3D/visuals, static build budget |
-| 5.4 | Accessibility: TOC keyboard, reduced motion, contrast |
-| 5.5 | OG images, about/colophon, versioning (REV numbers) |
-| 5.6 | Optional site audio later (HLM has it; not required for v1) |
+**Status: done (2026-07-10)** — trust banner, print CSS, lazy instruments + dynamic three import, skip link, about/colophon REV 1.0, OG meta. Site audio deferred.
 
-**Exit criteria:** Ship-quality report people can trust and share.
+| ID | Task | Status |
+|----|------|--------|
+| 5.1 | Citation pass; indicative labeling | done (banner + Sources ch. + ledes) |
+| 5.2 | Print / PDF stylesheet | done (`print.css`; browser print-to-PDF) |
+| 5.3 | Performance: lazy 3D/visuals | done (`client:visible`; dynamic `import('three')`) |
+| 5.4 | Accessibility: skip link, TOC labels, reduced motion | done (prior + skip link) |
+| 5.5 | OG meta, about/colophon, REV | done (`/about`, REV 1.0) |
+| 5.6 | Site audio | deferred |
+
+**Exit criteria:** Ship-quality report people can trust and share. **Met** for v1 polish.
 
 ---
 

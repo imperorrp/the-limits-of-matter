@@ -1,0 +1,85 @@
+---
+import { GAPS } from "../data/gaps";
+
+interface Limit {
+  k: string;
+  value: string;
+  unit: string;
+  who: string;
+  note: string;
+}
+
+const limits: Limit[] = [
+  {
+    k: "Strongest measured",
+    value: "130",
+    unit: "GPa",
+    who: "graphene, monolayer — 2008",
+    note: "At the theoretical strength of the carbon bond (≈E/10). This frontier is closed; the open problem is making a rope of it.",
+  },
+  {
+    k: "Most heat-tolerant solid",
+    value: "≈4,000",
+    unit: "°C",
+    who: "Hf–C–N system",
+    note: "The highest melting point known. Past it, nothing we've found stays solid — the ceiling for anything that must survive fire as a shape.",
+  },
+  {
+    k: "Best heat conductor",
+    value: "~3,300",
+    unit: "W/m·K",
+    who: "isotopically pure diamond",
+    note: "Roughly eight times copper. The waste heat of every chip you own is queueing behind this number.",
+  },
+  {
+    k: "Warmest superconductor",
+    value: "−138",
+    unit: "°C",
+    who: "cuprate, ambient pressure",
+    note: "Holding since 1993. The room-temperature dream isn't a physics problem anymore — it's a materials search.",
+  },
+];
+---
+
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SEC.04 / THE HARD LIMITS</p>
+      <h2>The ledger: records held by matter itself.</h2>
+      <p>
+        Every chapter ends here — the measured record, the theoretical ceiling, and the gap. Sometimes the
+        frontier is wide open. Sometimes, quietly, we've already hit the wall.
+      </p>
+    </div>
+    <div class="ledger">
+      {
+        limits.map((l) => (
+          <div class="limit">
+            <span class="k">{l.k}</span>
+            <div class="v">
+              {l.value} <small>{l.unit}</small>
+            </div>
+            <span class="who">{l.who}</span>
+            <p>{l.note}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="gaps">
+      <h3 class="gaps-title">THE GAP — how much of each theoretical ceiling we've actually reached</h3>
+      {
+        GAPS.map((g) => (
+          <div class="gap-row">
+            <span class="gap-name">{g.title}</span>
+            <span class="gap-meter">
+              <span class="meter-track"><span class="meter-fill" style={`width: ${g.pct}%`}></span></span>
+            </span>
+            <span class="gap-nums">{g.achieved} / {g.ceiling} · <b>{g.pct}%</b></span>
+            <p class="gap-note">{g.note}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

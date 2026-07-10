@@ -1,0 +1,293 @@
+# Limits of Matter — phase plan to HLM scale
+
+**Goal:** Grow the materials site from a short essay into an HLM-class interactive report: **~10× content length**, component-depth chapters, takeaways discipline, warm editorial design, visual twin, and industry layers (cost, supply, landscape).
+
+**Inputs:** `HLM_ANALYSIS.md`, current Astro codebase (`src/`), existing data (`materials.ts`, `frontier.ts`, etc.).
+
+**Non-goals for v1 match:** pixel-perfect clone of HLM; inventing unsourced numbers; replacing Materials Project.
+
+---
+
+## Target end-state (definition of done)
+
+### Product
+
+- **One primary long scroll report** (“Hardware” analogue = **Materials Systems**).  
+- **Sticky Contents** listing every major chapter.  
+- **Visual stage** (right or fixed): updates with chapter — charts, diagrams, teardowns, structure figures (3D optional later).  
+- **Each chapter** ≥ HLM component depth: Takeaways + plain teaching + options + trade-offs + practice/cost.  
+- **Total prose** on the order of **a long report** (think tens of thousands of words across chapters, not 2–3k on the homepage).  
+- **Secondary modes:** Explorer (Ashby), Costs/Scale, Supply, Sources — like HLM’s landscape/suppliers.  
+- **PDF or print CSS** optional but desirable (HLM offers full PDF).
+
+### Voice
+
+- Clear, concrete, first-principles.  
+- Three questions up front.  
+- No software digressions, no curriculum-product framing, no random insider name-drops without teaching.  
+- Takeaways skimmable; body teaches.
+
+### Design
+
+- Warm paper (`#f5f2eb`-class), near-black text, quiet gray accent, soft borders.  
+- Geist-like sans + mono + light serif display (Cormorant-class).  
+- Editorial, calm, dense — not SaaS blue, not dark copper “startup.”
+
+---
+
+## Content architecture (target outline)
+
+```
+THE LIMITS OF MATTER
+├── 00  Introduction & goals (3 questions)
+├── 01  Why materials (machines as materials problems)
+├── 02  What a material is (composition, process, structure)
+├── 03  Process → structure → property → performance
+├── 04  Defects, fracture, and why ideal ≠ bulk
+├── 05  How materials are made (processing families)
+├── 06  How materials are tested
+├── 07  From lab to product (scale, pedigree, cost)
+├── 08  Property space & selection (Ashby instrument)
+├── 09  Metals & alloys
+├── 10  Ceramics & glasses
+├── 11  Polymers & elastomers
+├── 12  Composites & architectures
+├── 13  Electronic materials
+├── 14  Energy materials (batteries, magnets, superconductors)
+├── 15  Extreme environments
+├── 16  Soft & biological materials
+├── 17  Computation & materials informatics
+├── 18  Teardowns (blade · cell · package · airframe)
+├── 19  Supply, elements, geopolitics of matter
+├── 20  Component costs & BOM thinking for materials
+├── 21  Landscape (labs, firms, standards bodies)
+├── 22  Sources
+└──     Interactive: full Explorer + per-material records
+```
+
+**Length model:** Intro cluster (00–08) ≈ current site’s “overview” but tighter HLM voice; **09–17 are the 10× bulk** (each chapter long); 18–22 are HLM’s “world” layers.
+
+---
+
+## Phase 0 — Foundations (1–2 weeks)
+
+**Outcomes**
+
+- Design tokens and typography aligned to HLM analysis (warm paper system).  
+- Layout shell: **essay column + sticky visual stage + sticky contents**.  
+- Chapter content model in code (MDX or structured MD).  
+- Editorial style guide (1 page): takeaways rules, number rules, ban list.
+
+**Tasks**
+
+| ID | Task |
+|----|------|
+| 0.1 | Replace ad-hoc essay styles with `report` design system (colors/fonts from `HLM_ANALYSIS` §4.3) |
+| 0.2 | Build `ReportLayout`: TOC, reading column, visual stage, progress |
+| 0.3 | Define `Chapter` frontmatter: `id`, `title`, `takeaways`, `order`, `visual`, `status` |
+| 0.4 | MDX content collection `src/content/chapters/` |
+| 0.5 | Style guide doc `EDITORIAL.md` (Takeaways format, sourcing, reading level) |
+| 0.6 | Kill leftover sell-y/curriculum chrome; single report nav |
+
+**Exit criteria:** Empty chapters render in HLM-like shell; sample chapter shows Takeaways + body + visual placeholder.
+
+---
+
+## Phase 1 — Spine chapters (overview cluster) (2–3 weeks)
+
+**Outcomes:** Full HLM-quality **intro through instruments** (outline 00–08). Still shorter than final, but voice and template locked.
+
+**Chapter list (write fully)**
+
+1. Introduction & goals (3 questions — materials analogues of HLM’s three)  
+2. Why materials  
+3. What a material is  
+4. PSPP chain  
+5. Defects & ideal vs bulk  
+6. Processing families  
+7. Testing  
+8. Lab → product  
+9. Property space (embed Explorer; teach how to read it)
+
+**Tasks**
+
+| ID | Task |
+|----|------|
+| 1.1 | Draft all spine chapters in MDX with Takeaways |
+| 1.2 | Wire visual stage: simple diagrams per chapter (SVG process chain, defect sketch, test icons) |
+| 1.3 | Scroll-spy TOC + visual swap |
+| 1.4 | Editorial pass for plain language (HLM sentence length / concreteness) |
+| 1.5 | Sources footnotes for any non-indicative claims |
+
+**Exit criteria:** A new reader can scroll spine only and feel “complete overview,” comparable in *craft* to HLM intro+first components (not yet full length).
+
+---
+
+## Phase 2 — Family chapters (the 10× bulk) (6–10 weeks)
+
+**Outcomes:** Deep chapters 09–17. **This phase is most of the length.**
+
+Each family chapter includes:
+
+- Takeaways  
+- What the family is for  
+- Key mechanisms  
+- Major subclasses  
+- How made / tested  
+- Limits & failure modes  
+- Cost / scale / supply notes  
+- Links to 3–8 material records  
+- Optional mini case
+
+**Suggested order of attack** (value first):
+
+| Wave | Chapters |
+|------|----------|
+| 2A | Metals & alloys; Composites & architectures |
+| 2B | Electronic materials; Energy materials |
+| 2C | Ceramics & glasses; Polymers |
+| 2D | Extreme; Soft/bio; Computation & informatics |
+
+**Tasks**
+
+| ID | Task |
+|----|------|
+| 2.1 | Research pack + outline per chapter before drafting |
+| 2.2 | Write 2A → ship behind feature flag or “partial report” banner |
+| 2.3 | Expand material records (32 → ~60) to support chapters |
+| 2.4 | Visuals: family property maps, microstructure schematics |
+| 2.5 | Cross-links timeline events ↔ chapters |
+| 2.6 | Continuity edit across all family chapters |
+
+**Exit criteria:** Report length is clearly multi-sitting; each family chapter stands alone as a deep dive.
+
+---
+
+## Phase 3 — Teardowns & instruments (3–5 weeks)
+
+**Outcomes:** HLM’s “click the part” energy for materials.
+
+| ID | Task |
+|----|------|
+| 3.1 | Teardown: high-pressure turbine blade (layers → materials) |
+| 3.2 | Teardown: 21700 / pouch cell stack |
+| 3.3 | Teardown: chip package / power module |
+| 3.4 | Optional: airframe joint or heat shield |
+| 3.5 | Explorer v2: URL state, shareable views, chapter-preset buttons |
+| 3.6 | Visual stage can pin teardown layer or explorer selection |
+
+**Exit criteria:** At least two teardowns fully interactive; explorer presets from chapters.
+
+---
+
+## Phase 4 — Industry world layer (3–5 weeks)
+
+**Outcomes:** HLM’s landscape / suppliers / geopolitics analogues.
+
+| ID | Task |
+|----|------|
+| 4.1 | Costs & scale chapter (what compresses with volume, what doesn’t) |
+| 4.2 | Supply & elements (chokepoints, refining, dual source) — upgrade existing sourcing |
+| 4.3 | Landscape: standards (ASTM/ISO), labs, major producers (curated, sourced) |
+| 4.4 | Simple filterable tables (elements, processes, example suppliers) where data quality allows |
+| 4.5 | Geopolitics-of-matter note (careful, sourced; not hot takes) |
+
+**Exit criteria:** Report answers HLM question (3) on BOM/scale for materials systems, not only physics.
+
+---
+
+## Phase 5 — Polish, trust, distribution (2–4 weeks)
+
+| ID | Task |
+|----|------|
+| 5.1 | Citation pass; “indicative vs handbook” labeling |
+| 5.2 | Print / PDF stylesheet or generated PDF |
+| 5.3 | Performance: lazy 3D/visuals, static build budget |
+| 5.4 | Accessibility: TOC keyboard, reduced motion, contrast |
+| 5.5 | OG images, about/colophon, versioning (REV numbers) |
+| 5.6 | Optional site audio later (HLM has it; not required for v1) |
+
+**Exit criteria:** Ship-quality report people can trust and share.
+
+---
+
+## Phase dependency graph
+
+```
+Phase 0 foundations
+    ↓
+Phase 1 spine (voice + template lock)
+    ↓
+Phase 2 family chapters  ←── majority of 10× length
+    ↓
+Phase 3 teardowns/instruments  (can start 2B in parallel)
+    ↓
+Phase 4 industry layer
+    ↓
+Phase 5 polish
+```
+
+Parallelism: **2A writing || 0.x visual component library**; **3.x teardowns || 2C writing**.
+
+---
+
+## Length budgeting (how “10×” is real)
+
+| Block | Approx. words (target) | Notes |
+|-------|------------------------|--------|
+| Spine 00–08 | 8–12k | HLM-quality overview |
+| Each family chapter 09–17 | 3–6k × 9 ≈ 30–50k | Main bulk |
+| Teardowns + costs + supply | 8–15k | World layer |
+| **Total** | **~50–80k words** | True report scale |
+
+Current single-page essay is ~2–4k → **order-of-magnitude 10×+** when phases 1–2 complete.
+
+---
+
+## Editorial rules (enforce every phase)
+
+1. **Three questions** appear in intro and guide editing.  
+2. Every chapter starts with **Takeaways** (one bold paragraph, decision-dense).  
+3. Define terms at first use; prefer concrete parts and processes.  
+4. Numbers: source or mark **indicative**.  
+5. No chapter without **trade-off** and **scale/cost** touch.  
+6. Visual stage always shows *something* for the active chapter (never empty).  
+7. Ban list: revolutionary, game-changing, unlock synergy, curriculum CTAs, unrelated software essays.
+
+---
+
+## Metrics (are we HLM-like yet?)
+
+| Metric | Target |
+|--------|--------|
+| Full-report scroll time | Multi-hour / multi-session, not 15 min |
+| Chapter count with Takeaways | ≥ 15 |
+| Interactive instruments | Explorer + ≥2 teardowns |
+| Design | Warm paper system, contents, visual stage |
+| Skim test | Reader can skim only Takeaways and still learn the map |
+
+---
+
+## Immediate next step (Phase 0 kickoff)
+
+1. Implement `ReportLayout` + warm paper tokens.  
+2. Move spine into MDX with one **gold-standard sample chapter** (e.g. “Metals & alloys” or “What a material is”) written fully in HLM takeaways style.  
+3. Stop iterating homepage-only rewrites; **grow chapter files**.
+
+---
+
+## Risk register
+
+| Risk | Mitigation |
+|------|------------|
+| Endless rewrite of intro | Freeze spine after Phase 1; only fix errors |
+| Unsourced claims | Indicative label + sources chapter |
+| Scope explosion | Phase 2 waves; ship 2A before 2D |
+| Visuals block writing | SVG placeholders allowed; upgrade later |
+| Burnout on 50k words | Outline-first; takeaways before body |
+
+---
+
+## Summary
+
+Matching Humanity’s Last Machine means **report architecture + takeaways discipline + visual twin + industry layers + book-length component chapters**. This plan sequences that work so the site becomes an extensive materials deep dive rather than a polished short essay.

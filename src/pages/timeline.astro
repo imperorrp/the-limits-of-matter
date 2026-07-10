@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { TIMELINE, ERA_LABEL } from "../data/timeline";
+---
+
+<BaseLayout
+  title="Timeline — The Limits of Matter"
+  description="Selected developments in the history of materials."
+  current="timeline"
+>
+  <article class="essay-main" style="max-width: 40rem; margin: 0 auto; padding: 2.75rem 1.5rem 4rem">
+    <p class="essay-kicker">Notes · timeline</p>
+    <h1 style="font-family: var(--font-display); font-weight: 500; font-size: 1.85rem; letter-spacing: -0.025em; margin: 0 0 0.75rem">
+      Selected markers
+    </h1>
+    <p style="color: var(--ink-2); margin: 0 0 2rem">
+      Not a complete history — a sequence of moments that changed which control knobs civilization
+      had over matter: composition, microstructure, purity, architecture, computation.
+    </p>
+
+    {
+      TIMELINE.map((ev) => (
+        <section class="essay-section" style="border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1.25rem">
+          <p class="note" style="margin: 0 0 0.35rem">
+            {ev.year} · {ERA_LABEL[ev.era]}
+          </p>
+          <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem">{ev.title}</h2>
+          <p style="color: var(--ink-2)">{ev.body}</p>
+          {ev.materialId && (
+            <p class="inline-links">
+              <a href={`/materials/${ev.materialId}`}>Record: {ev.materialId}</a>
+            </p>
+          )}
+        </section>
+      ))
+    }
+
+    <p class="inline-links" style="margin-top: 2rem">
+      <a href="/">← Essay</a>
+      <a href="/#explorer">Explorer</a>
+    </p>
+  </article>
+</BaseLayout>

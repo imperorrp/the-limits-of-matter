@@ -1,0 +1,38 @@
+---
+interface Props {
+  current?: string;
+}
+const { current = "" } = Astro.props;
+---
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="site-nav-inner">
+    <a class="sn-brand" href="/">
+      <span class="sn-mark" aria-hidden="true"></span>
+      <span class="sn-name">Limits of Matter</span>
+    </a>
+    <div class="sn-links">
+      <a href="/">Essay</a>
+      <a href="/#explorer">Explorer</a>
+      <a href="/methods" class:list={[{ active: current === "methods" }]}>Methods</a>
+      <a href="/timeline" class:list={[{ active: current === "timeline" }]}>Timeline</a>
+      <a href="/field" class:list={[{ active: current === "field" }]}>Field</a>
+    </div>
+    <div class="sn-tools">
+      <details class="sn-toc">
+        <summary>Contents</summary>
+        <ol>
+          <li><a href="/#why">Why materials</a></li>
+          <li><a href="/#what">What a material is</a></li>
+          <li><a href="/#structure">Structure</a></li>
+          <li><a href="/#make">How they’re made</a></li>
+          <li><a href="/#test">Testing &amp; scale</a></li>
+          <li><a href="/#explorer">Comparing</a></li>
+          <li><a href="/#examples">Examples</a></li>
+          <li><a href="/#limits">Limits</a></li>
+        </ol>
+      </details>
+      <button type="button" id="themeBtn" class="sn-theme" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,136 @@
+---
+/** Sticky context column — short cues while you read (HLM-style companion panel). */
+---
+
+<aside class="essay-rail" aria-label="Context">
+  <div class="rail-card active" data-rail="open">
+    <p class="rail-label">This essay</p>
+    <h3>A map of materials</h3>
+    <p>
+      What materials are, how structure sets behavior, how they’re made and tested, and how to
+      compare them.
+    </p>
+    <div class="rail-fig">Scroll — this panel follows the section</div>
+  </div>
+
+  <div class="rail-card" data-rail="what">
+    <p class="rail-label">Definition</p>
+    <h3>Chemistry + processing</h3>
+    <p>Same name can mean different heat treatments and different performance.</p>
+    <ul class="rail-list">
+      <li><span class="k">Composition</span><span class="val">what atoms</span></li>
+      <li><span class="k">Processing</span><span class="val">how made</span></li>
+      <li><span class="k">Structure</span><span class="val">internal layout</span></li>
+      <li><span class="k">Properties</span><span class="val">measured behavior</span></li>
+    </ul>
+  </div>
+
+  <div class="rail-card" data-rail="structure">
+    <p class="rail-label">Core idea</p>
+    <h3>Make → structure → properties</h3>
+    <pre class="rail-diagram">processing
+    ↓
+ structure
+    ↓
+ properties
+    ↓
+ performance in use</pre>
+    <p style="margin-top:0.75rem">Stiffness ≠ strength ≠ toughness.</p>
+  </div>
+
+  <div class="rail-card" data-rail="make">
+    <p class="rail-label">Processing</p>
+    <h3>How structure is written</h3>
+    <ul class="rail-list">
+      <li><span class="k">Metals</span><span class="val">melt, work, heat-treat</span></li>
+      <li><span class="k">Ceramics</span><span class="val">powder, sinter</span></li>
+      <li><span class="k">Semiconductors</span><span class="val">grow crystal</span></li>
+      <li><span class="k">Composites</span><span class="val">lay up fibers</span></li>
+    </ul>
+  </div>
+
+  <div class="rail-card" data-rail="test">
+    <p class="rail-label">Development</p>
+    <h3>Loop</h3>
+    <p>Define job → make → inspect → test → iterate → freeze a repeatable process.</p>
+    <ul class="rail-list">
+      <li><span class="k">Easy test</span><span class="val">tension</span></li>
+      <li><span class="k">Long life</span><span class="val">fatigue, creep</span></li>
+      <li><span class="k">Cracks</span><span class="val">toughness</span></li>
+    </ul>
+  </div>
+
+  <div class="rail-card" data-rail="compare">
+    <p class="rail-label">Chart</p>
+    <h3>Ashby-style map</h3>
+    <p>Each point is a material. Click one for a short datasheet. Values are approximate.</p>
+    <div class="rail-stat">
+      <div class="v">log–log</div>
+      <div class="u">wide ranges fit on one plot</div>
+    </div>
+  </div>
+
+  <div class="rail-card" data-rail="examples">
+    <p class="rail-label">Examples</p>
+    <h3>Three systems</h3>
+    <ul class="rail-list">
+      <li><span class="k">Blades</span><span class="val">alloy + cooling + coat</span></li>
+      <li><span class="k">Chips</span><span class="val">purity + layers</span></li>
+      <li><span class="k">CFRP</span><span class="val">fiber direction</span></li>
+    </ul>
+  </div>
+
+  <div class="rail-card" data-rail="limits">
+    <p class="rail-label">Limits</p>
+    <h3>Two gaps</h3>
+    <p>
+      Record vs theory (physics room left?). Lab vs product (can you make it reliably?).
+    </p>
+    <div class="rail-stat">
+      <div class="v">~E/10</div>
+      <div class="u">rough ideal-strength scale vs modulus</div>
+    </div>
+  </div>
+
+  <div class="rail-card" data-rail="further">
+    <p class="rail-label">Next</p>
+    <h3>More pages</h3>
+    <ul class="rail-list">
+      <li><span class="k"><a href="/methods">Methods</a></span><span class="val">pipeline</span></li>
+      <li><span class="k"><a href="/timeline">Timeline</a></span><span class="val">history</span></li>
+      <li><span class="k"><a href="/field">Field</a></span><span class="val">subfields</span></li>
+    </ul>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    var sections = document.querySelectorAll("[data-section]");
+    var cards = document.querySelectorAll(".rail-card[data-rail]");
+    function setActive(id) {
+      cards.forEach(function (c) {
+        c.classList.toggle("active", c.getAttribute("data-rail") === id);
+      });
+    }
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(
+      function (entries) {
+        var best = null;
+        var bestRatio = 0;
+        entries.forEach(function (e) {
+          if (e.isIntersecting && e.intersectionRatio >= bestRatio) {
+            best = e;
+            bestRatio = e.intersectionRatio;
+          }
+        });
+        if (best && best.target.getAttribute("data-section")) {
+          setActive(best.target.getAttribute("data-section"));
+        }
+      },
+      { rootMargin: "-15% 0px -40% 0px", threshold: [0.08, 0.2, 0.35, 0.5, 0.7] }
+    );
+    sections.forEach(function (s) {
+      io.observe(s);
+    });
+  })();
+</script>

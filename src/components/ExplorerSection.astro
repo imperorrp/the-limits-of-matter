@@ -1,0 +1,28 @@
+---
+import Explorer from "./explorer/Explorer";
+---
+
+<section id="explorer">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SEC.01 / PROPERTY SPACE</p>
+      <h2>Every material is a point. Here are twenty-four of them.</h2>
+      <p>
+        Materials scientists map their world on charts like this one — strength against density, both on log
+        scales, six orders of magnitude in view at once. Click any point and the datasheet follows. Anything
+        above the dashed line beats the best steel, kilogram for kilogram.
+      </p>
+    </div>
+
+    <Explorer client:load />
+
+    <p class="explorer-caption">
+      Demo slice: 24 of ~300 planned records. Values are indicative engineering figures (yield, tensile, or
+      flexural strength as appropriate to the material) — not design allowables. The full guide ships a
+      citation on every number.
+    </p>
+    <noscript>
+      <p class="explorer-caption">The interactive explorer needs JavaScript — the chapter plan below works without it.</p>
+    </noscript>
+  </div>
+</section>

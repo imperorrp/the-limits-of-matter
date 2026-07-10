@@ -1,0 +1,57 @@
+---
+interface Teardown {
+  name: string;
+  stackFirst: string;
+  stackRest: string;
+}
+
+const teardowns: Teardown[] = [
+  {
+    name: "High-pressure turbine blade",
+    stackFirst: "single-crystal Ni superalloy",
+    stackRest: " → yttria-stabilized zirconia thermal-barrier coat → bond coat → film-cooling channels. Runs 200 °C above its own melting point.",
+  },
+  {
+    name: "21700 battery cell",
+    stackFirst: "NMC cathode",
+    stackRest: " → graphite-Si anode → separator → electrolyte → nickel-plated steel can. Every gram audited, every gram fought over.",
+  },
+  {
+    name: "Reentry heat shield",
+    stackFirst: "PICA ablator",
+    stackRest: " → strain-isolation pad → composite aeroshell. A material designed to die gracefully at 1,600 °C.",
+  },
+  {
+    name: "Advanced chip package",
+    stackFirst: "silicon die",
+    stackRest: " → copper interconnect → low-k dielectric → underfill → substrate. Where materials limits set the clock speed.",
+  },
+];
+---
+
+<section id="teardowns">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SEC.06 / TEARDOWNS</p>
+      <h2>Real parts, exploded layer by layer.</h2>
+      <p>
+        The robot-site trick, applied to matter: pick an artifact, pull it apart, click every layer to land on
+        its datasheet. First four on the bench:
+      </p>
+    </div>
+    <div class="teardowns">
+      {
+        teardowns.map((t) => (
+          <div class="td-row">
+            <h3>{t.name}</h3>
+            <p class="stack">
+              <b>{t.stackFirst}</b>
+              {t.stackRest}
+            </p>
+            <span class="chip">PLANNED</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

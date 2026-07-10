@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PIPELINE, TEST_FAMILIES } from "../data/methods";
+---
+
+<BaseLayout
+  title="Methods — The Limits of Matter"
+  description="How materials are developed: synthesis, characterization, testing, modeling, and scale-up."
+  current="methods"
+>
+  <article class="essay-main" style="max-width: 40rem; margin: 0 auto; padding: 2.75rem 1.5rem 4rem">
+    <p class="essay-kicker">Notes · methods</p>
+    <h1 style="font-family: var(--font-display); font-weight: 500; font-size: 1.85rem; letter-spacing: -0.025em; margin: 0 0 0.75rem">
+      Development as a pipeline
+    </h1>
+    <p style="color: var(--ink-2); margin: 0 0 2rem">
+      Laboratory results and industrial parts sit at opposite ends of a long process. The stages below
+      are a compact map of how materials knowledge is produced and made trustworthy.
+    </p>
+
+    {
+      PIPELINE.map((s) => (
+        <section class="essay-section" id={s.id} style="border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem">
+          <h2 style="font-size: 1.15rem">
+            {s.n} · {s.title}
+          </h2>
+          <p>{s.summary}</p>
+          <p style="color: var(--ink-2)">{s.detail}</p>
+          <ul>
+            {s.techniques.map((t) => (
+              <li>
+                <strong>{t.name}.</strong> {t.what}
+              </li>
+            ))}
+          </ul>
+          <p class="note">Failure modes: {s.failureModes.join("; ")}.</p>
+        </section>
+      ))
+    }
+
+    <section class="essay-section" style="border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem">
+      <h2 style="font-size: 1.15rem">Kinds of tests</h2>
+      {
+        TEST_FAMILIES.map((t) => (
+          <div style="margin-bottom: 1.25rem">
+            <h3 style="font-family: var(--font-ui); font-size: 0.95rem; margin: 0 0 0.35rem">{t.title}</h3>
+            <p style="margin: 0 0 0.35rem; color: var(--ink-2)">{t.asks}</p>
+            <p class="note">{t.examples.join(" · ")}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <p class="inline-links" style="margin-top: 2rem">
+      <a href="/">← Essay</a>
+      <a href="/timeline">Timeline</a>
+    </p>
+  </article>
+</BaseLayout>

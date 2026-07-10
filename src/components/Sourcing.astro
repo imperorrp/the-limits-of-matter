@@ -1,0 +1,59 @@
+---
+import { CHOKEPOINTS, POLICY } from "../data/sourcing";
+---
+
+<section id="sourcing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SEC.05 / SOURCING & CHOKEPOINTS</p>
+      <h2>Geology is not security. The chokepoint is the refinery.</h2>
+      <p>
+        Most critical elements aren't rare — they're <em>inconvenient</em>. They ride along as byproducts of
+        other metals, then funnel through separation chemistry that only a few places on earth still practice.
+        Shares below are indicative of refined supply, not reserves.
+      </p>
+    </div>
+
+    <div class="choke-grid">
+      {
+        CHOKEPOINTS.map((c) => (
+          <article class="choke-card">
+            <div class="choke-head">
+              <span class="choke-sym">{c.symbol}</span>
+              <h3>{c.name}</h3>
+            </div>
+            <p class="choke-uses">{c.usedIn}</p>
+            <div class="choke-row">
+              <h4>Where it comes from</h4>
+              <p>{c.source}</p>
+            </div>
+            <div class="choke-row">
+              <h4>The chokehold</h4>
+              <p>{c.chokehold}</p>
+            </div>
+            <div class="meter">
+              <span class="meter-track"><span class="meter-fill" style={`width: ${c.share}%`}></span></span>
+              <span class="meter-label">{c.shareLabel}</span>
+            </div>
+            <div class="choke-row">
+              <h4>The workaround</h4>
+              <p>{c.workaround}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="policy-grid">
+      {
+        POLICY.map((p) => (
+          <article class="policy-card">
+            <h4>{p.jurisdiction.toUpperCase()}</h4>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

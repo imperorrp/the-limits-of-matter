@@ -1,0 +1,87 @@
+---
+interface Chapter {
+  idx: string;
+  title: string;
+  blurb: string;
+  items: string[];
+  status: "in-progress" | "planned";
+}
+
+const chapters: Chapter[] = [
+  {
+    idx: "CH.01",
+    title: "Structural",
+    blurb: "Strength, stiffness, toughness — and why physics won't let you have all three at once.",
+    items: ["maraging steel & the 2 GPa club", "bulk metallic glasses", "CFRP, ply by ply", "high-entropy alloys"],
+    status: "in-progress",
+  },
+  {
+    idx: "CH.02",
+    title: "Thermal",
+    blurb: "The parts that live inside fire: turbine blades, hypersonic leading edges, reentry shields.",
+    items: ["single-crystal superalloys", "ultra-high-temp carbides", "SiC/SiC ceramic composites", "ablators (PICA) & carbon-carbon"],
+    status: "planned",
+  },
+  {
+    idx: "CH.03",
+    title: "Energy",
+    blurb: "Matter that moves electrons and fields: the materials bottlenecks of the energy transition.",
+    items: ["cathode chemistry: NMC vs LFP", "solid-state electrolytes", "NdFeB magnets & rare earths", "REBCO tape → fusion magnets"],
+    status: "planned",
+  },
+  {
+    idx: "CH.04",
+    title: "Electronic",
+    blurb: "Silicon's endgame, and the semiconductors lining up to inherit the hard jobs.",
+    items: ["where silicon actually stops", "SiC & GaN power devices", "gallium oxide, diamond", "2D semiconductors"],
+    status: "planned",
+  },
+  {
+    idx: "CH.05",
+    title: "Extreme",
+    blurb: "Matter arranged in ways nature never tried — architected, amorphous, nearly absent.",
+    items: ["aerogels & nanolattices", "mechanical metamaterials", "self-healing polymers", "room-T superconductor claims"],
+    status: "planned",
+  },
+  {
+    idx: "CH.06",
+    title: "Making",
+    blurb: "Why a record in a paper takes twenty years to reach your pocket — processing, cost, geography.",
+    items: ["growing a single crystal", "CVD, forging, printing", "cost curves that bend", "the cobalt problem"],
+    status: "planned",
+  },
+];
+---
+
+<section id="chapters">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="accent">Chapters</span> · application depth</p>
+      <h2>Six deep dives, from lattice to supply chain.</h2>
+      <p>
+        After the primer and methods, these chapters are where application lives: a hook artifact,
+        the property that rules the domain, frontier materials, the ceiling, and who is building it.
+        Structural is furthest along; the rest are scaffolding you can already navigate toward.
+      </p>
+    </div>
+    <div class="chapters">
+      {
+        chapters.map((c) => (
+          <article class="chapter">
+            <span class="idx">{c.idx}</span>
+            <h3>{c.title}</h3>
+            <p>{c.blurb}</p>
+            <ul>
+              {c.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <span class={`chip ${c.status === "in-progress" ? "scaling" : ""}`}>
+              {c.status === "in-progress" ? "IN PROGRESS" : "PLANNED"}
+            </span>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

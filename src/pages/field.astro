@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BRANCHES } from "../data/branches";
+---
+
+<BaseLayout
+  title="Field map — The Limits of Matter"
+  description="Branches of materials science and engineering."
+  current="field"
+>
+  <article class="essay-main" style="max-width: 40rem; margin: 0 auto; padding: 2.75rem 1.5rem 4rem">
+    <p class="essay-kicker">Notes · field map</p>
+    <h1 style="font-family: var(--font-display); font-weight: 500; font-size: 1.85rem; letter-spacing: -0.025em; margin: 0 0 0.75rem">
+      Subfields
+    </h1>
+    <p style="color: var(--ink-2); margin: 0 0 2rem">
+      One method, several governing questions. The boundaries are practical, not absolute.
+    </p>
+
+    {
+      BRANCHES.map((b) => (
+        <section class="essay-section" id={b.id} style="border-top: 1px solid var(--line); padding-top: 1.35rem; margin-top: 1.35rem">
+          <h2 style="font-size: 1.15rem">{b.title}</h2>
+          <p style="font-style: italic; color: var(--muted)">{b.question}</p>
+          <p>{b.body}</p>
+          <p class="note">{b.topics.join(" · ")}</p>
+          {b.exampleMaterials.length > 0 && (
+            <p class="inline-links">
+              {b.exampleMaterials.map((id) => (
+                <a href={`/materials/${id}`}>{id}</a>
+              ))}
+            </p>
+          )}
+        </section>
+      ))
+    }
+
+    <p class="inline-links" style="margin-top: 2rem">
+      <a href="/">← Essay</a>
+      <a href="/methods">Methods</a>
+    </p>
+  </article>
+</BaseLayout>

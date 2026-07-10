@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { MATERIALS, FAMILIES, STATUS_LABEL, fmt, type Material } from "../../data/materials";
+import { FRONTIER_SYSTEMS, type FrontierSystem } from "../../data/frontier";
+
+export function getStaticPaths() {
+  const structural = MATERIALS.map((m) => ({ params: { id: m.id } }));
+  const frontier = FRONTIER_SYSTEMS.map((f) => ({ params: { id: f.id } }));
+  return [...structural, ...frontier];
+}
+
+const { id } = Astro.params;
+
+const structural = MATERIALS.find((m) => m.id === id) ?? null;
+const frontier = structural ? null : (FRONTIER_SYSTEMS.find((f) => f.id === id) ?? null);
+if (!structural && !frontier) throw new Error(`Unknown material id: ${id}`);
+
+/** unified display model */
+interface Section {
+  h: string;
+  body: string;
+}
+
+let name: string, eyebrow: string, status: keyof typeof STATUS_LABEL, lede: string, uses: string;
+let sections: Section[];
+let specs: { k: string; v: string; note?: string }[];
+let refs: string[] | undefined;
+let famIdx: number | null = null;
+
+/** log-position of v between min & max of getter across all structural materials, in % */
+const strip = (get: (m: Material) => number, v: number) => {
+  const vals = MATERIALS.map(get);
+  const lo = Math.log10(Math.min(...vals));
+  const hi = Math.log10(Math.max(...vals));
+  return Math.round(((Math.log10(v) - lo) / (hi - lo)) * 100);
+};
+
+let strips: { k: string; pct: number; lo: string; hi: string }[] = [];
+
+if (structural) {
+  const m = structural;
+  famIdx = m.fam;
+  name = m.name;
+  eyebrow = FAMILIES[m.fam].name;
+  status = m.status;
+  lede = m.why;
+  uses = m.uses;
+  sections = [
+    { h: "The ceiling", body: m.frontier },
+    { h: "Making it", body: m.making },
+    { h: "Cost & supply", body: m.cost },
+  ];
+  specs = [
+    { k: "DENSITY ρ", v: `${m.rho} g/cm³` },
+    { k: "STRENGTH σ", v: `${fmt(m.sigma)} MPa`, note: m.sigType },
+    { k: "MODULUS E", v: `${fmt(m.E)} GPa` },
+    { k: "MAX SERVICE", v: `≈${fmt(m.tmax)} °C` },
+    { k: "SPECIFIC σ/ρ", v: `${fmt(Math.round(m.sigma / m.rho))} kN·m/kg` },
+  ];
+  strips = [
+    { k: "ρ", pct: strip((x) => x.rho, m.rho), lo: "0.1", hi: "12.7" },
+    { k: "σ", pct: strip((x) => x.sigma, m.sigma), lo: "0.5", hi: "130k" },
+    { k: "E", pct: strip((x) => x.E, m.E), lo: "0.005", hi: "1.1k" },
+    { k: "T", pct: strip((x) => x.tmax, m.tmax), lo: "70", hi: "2.5k" },
+  ];
+  refs = m.refs;
+} else {
+  const f = frontier!;
+  name = f.name;
+  eyebrow = f.domain;
+  status = f.status;
+  lede = f.why;
+  uses = f.uses;
+  sections = [
+    { h: "Mechanism", body: f.mechanism },
+    { h: "The ceiling", body: f.ceiling },
+    { h: "Making it", body: f.making },
+    { h: "Cost & supply", body: f.cost },
+  ];
+  specs = f.specs;
+  refs = f.refs;
+}
+
+/* prev / next across the combined record set */
+const ALL_IDS = [...MATERIALS.map((m) => m.id), ...FRONTIER_SYSTEMS.map((f) => f.id)];
+const ALL_NAMES = [...MATERIALS.map((m) => m.name), ...FRONTIER_SYSTEMS.map((f) => f.name)];
+const idx = ALL_IDS.indexOf(id!);
+const prevIdx = (idx - 1 + ALL_IDS.length) % ALL_IDS.length;
+const nextIdx = (idx + 1) % ALL_IDS.length;
+const recordNo = String(idx + 1).padStart(2, "0");
+---
+
+<BaseLayout
+  title={`${name} — The Limits of Matter`}
+  description={lede.slice(0, 150)}
+>
+  <main class="detail">
+    <div class="wrap">
+      <nav class="crumbs">
+        <a href="/#explorer">← Explorer</a>
+        <span class="rec">Record {recordNo} / {ALL_IDS.length}</span>
+      </nav>
+
+      <header class="d-head">
+        <p class="eyebrow">
+          {famIdx !== null && <span class="sw" style={`background: var(--fam${famIdx})`}></span>}
+          {eyebrow.toUpperCase()}
+          <span class={`chip ${status}`}>{STATUS_LABEL[status]}</span>
+        </p>
+        <h1>{name}</h1>
+        <p class="d-lede">{lede}</p>
+      </header>
+
+      <div class="d-grid">
+        <div class="d-story">
+          {sections.map((s) => (
+            <section class="d-sec">
+              <h4>{s.h}</h4>
+              <p>{s.body}</p>
+            </section>
+          ))}
+        </div>
+
+        <aside class="d-spec">
+          <h4>Datasheet</h4>
+          <div class="spec-props">
+            {specs.map((row) => (
+              <div class="row">
+                <span class="k">{row.k}</span>
+                <span class="v">
+                  {row.v}
+                  {row.note && <small>{row.note}</small>}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {strips.length > 0 && (
+            <div class="strips">
+              <h4>Position in property space</h4>
+              {strips.map((s) => (
+                <div class="strip-row">
+                  <span class="strip-k">{s.k}</span>
+                  <span class="strip-track"><span class="strip-dot" style={`left: ${s.pct}%`}></span></span>
+                </div>
+              ))}
+              <p class="strip-note">log position across the 24 structural records, per property</p>
+            </div>
+          )}
+
+          <div class="d-uses">
+            <h4>Seen in</h4>
+            <p>{uses}</p>
+          </div>
+
+          {refs && refs.length > 0 && (
+            <div class="d-refs">
+              <h4>References</h4>
+              <ul>
+                {refs.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <p class="spec-note">INDICATIVE VALUES — NOT DESIGN ALLOWABLES. FULL CITATIONS SHIP WITH THE DATA PIPELINE.</p>
+        </aside>
+      </div>
+
+      <nav class="pn-nav">
+        <a href={`/materials/${ALL_IDS[prevIdx]}/`}>← {ALL_NAMES[prevIdx]}</a>
+        <a href={`/materials/${ALL_IDS[nextIdx]}/`}>{ALL_NAMES[nextIdx]} →</a>
+      </nav>
+    </div>
+  </main>
+</BaseLayout>

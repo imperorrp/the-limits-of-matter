@@ -1,0 +1,59 @@
+---
+import { DATABASES, COMMENTARY, RESEARCHERS } from "../data/reading";
+---
+
+<section id="reading">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SEC.07 / THE READING ROOM</p>
+      <h2>Where the numbers live, and who to read next.</h2>
+      <p>
+        This guide sits on top of an open ecosystem: high-throughput quantum-chemistry databases with free
+        APIs, working engineers' datasheet troves, and a handful of researchers whose labs keep moving the
+        ceilings. Deep reading starts here.
+      </p>
+    </div>
+
+    <div class="reading-grid">
+      <div class="read-col">
+        <h4>Databases & APIs</h4>
+        <ul class="read-list">
+          {
+            DATABASES.map((d) => (
+              <li>
+                <a href={d.href} rel="noopener">{d.name}</a>
+                <p>{d.desc}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="read-col">
+        <h4>Commentary & news</h4>
+        <ul class="read-list">
+          {
+            COMMENTARY.map((d) => (
+              <li>
+                <a href={d.href} rel="noopener">{d.name}</a>
+                <p>{d.desc}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="read-col">
+        <h4>Labs to watch</h4>
+        <ul class="read-list people">
+          {
+            RESEARCHERS.map((r) => (
+              <li>
+                <span class="r-name">{r.name}</span> <span class="r-inst">— {r.inst}</span>
+                <p>{r.focus}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

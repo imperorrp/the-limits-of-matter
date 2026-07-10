@@ -1,0 +1,34 @@
+---
+import { FRONTIER_SYSTEMS } from "../data/frontier";
+import { STATUS_LABEL } from "../data/materials";
+---
+
+<section id="functional">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SEC.02 / THE FUNCTIONAL FRONTIER</p>
+      <h2>Beyond strength: matter that computes, conducts, and stores.</h2>
+      <p>
+        Strength-per-kilogram is one axis of one chart. The materials below are fought over for what they
+        <em>do</em> — carry current without loss, switch a kilovolt, hold a magnetic field, unfold a gram into a
+        thousand square metres. Each card leads to a full datasheet.
+      </p>
+    </div>
+    <div class="fn-grid">
+      {
+        FRONTIER_SYSTEMS.map((f) => (
+          <a class="fn-card" href={`/materials/${f.id}/`}>
+            <span class="fn-domain">{f.domain.toUpperCase()}</span>
+            <h3>{f.name}</h3>
+            <div class="fn-num">
+              {f.heroValue} <small>{f.heroUnit}</small>
+            </div>
+            <p class="fn-label">{f.heroLabel}</p>
+            <p class="fn-ceiling">CEILING: {f.ceiling.split(". ")[0].replace(/\.$/, "")}.</p>
+            <span class={`chip ${f.status}`}>{STATUS_LABEL[f.status]}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

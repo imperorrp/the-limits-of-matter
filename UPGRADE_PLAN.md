@@ -187,6 +187,8 @@ Each family chapter includes:
 
 ## Phase 3 — Teardowns, instruments & rich media (3–6 weeks)
 
+**Status: done (core)** — blade/cell/package teardowns, explorer URL+presets, Three.js lattice lab, figure frontmatter, stage SVG motion from Phase 1. Images/shaders can still grow.
+
 **Outcomes:** HLM’s “click the part” energy for materials + motion/3D layer.
 
 | ID | Task |

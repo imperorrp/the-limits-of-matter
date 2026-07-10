@@ -2,6 +2,8 @@
 import ReportLayout from "../layouts/ReportLayout.astro";
 import ReportStage from "../components/report/ReportStage.astro";
 import Explorer from "../components/explorer/Explorer";
+import TeardownExplorer from "../components/teardown/TeardownExplorer";
+import LatticeViewer from "../components/lattice/LatticeViewer";
 import { getCollection, render } from "astro:content";
 
 const all = await getCollection("chapters");
@@ -39,6 +41,18 @@ const rendered = await Promise.all(
           <a href="#instrument" data-toc="instrument">
             <span class="toc-num">—</span>
             Explorer
+          </a>
+        </li>
+        <li>
+          <a href="#teardown-lab" data-toc="teardown-lab">
+            <span class="toc-num">—</span>
+            Teardown lab
+          </a>
+        </li>
+        <li>
+          <a href="#lattice-lab" data-toc="lattice-lab">
+            <span class="toc-num">—</span>
+            Lattice lab
           </a>
         </li>
       </ol>
@@ -93,8 +107,27 @@ const rendered = await Promise.all(
     <h2>Instrument · property space</h2>
     <p class="lede">
       Compare materials on log–log axes (Ashby-style). Click a point for a short record. Values are
-      indicative — for intuition, not final design. Read <a href="#explorer">Property space and selection</a> above for how to use the map.
+      indicative — for intuition, not final design. URL updates with <code>?m=</code> and <code>?axes=</code> for sharing.
+      Read <a href="#explorer">Property space and selection</a> for how to use the map.
     </p>
     <Explorer client:load />
+  </section>
+
+  <section class="report-instrument" id="teardown-lab">
+    <h2>Instrument · teardowns</h2>
+    <p class="lede">
+      Click layers on the blade, cell, and package stacks. Each layer is a materials decision with a
+      failure mode. See also <a href="#teardowns">Teardowns</a> in the report spine.
+    </p>
+    <TeardownExplorer client:visible />
+  </section>
+
+  <section class="report-instrument" id="lattice-lab">
+    <h2>Instrument · crystal lattices</h2>
+    <p class="lede">
+      Idealized unit cells (FCC, BCC, diamond cubic, HCP-like). Not measured CIFs — teaching geometry
+      for the structure chapters. WebGL via Three.js; respects reduced motion.
+    </p>
+    <LatticeViewer client:visible />
   </section>
 </ReportLayout>

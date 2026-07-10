@@ -42,6 +42,17 @@ const chapters = defineCollection({
     /** Short TOC label; defaults to title */
     tocLabel: z.string().optional(),
     summary: z.string().optional(),
+    /** Optional figure slots (Phase 3+) — paths under /public */
+    figures: z
+      .array(
+        z.object({
+          src: z.string(),
+          caption: z.string(),
+          license: z.string().optional(),
+          credit: z.string().optional(),
+        }),
+      )
+      .optional(),
   }),
 });
 

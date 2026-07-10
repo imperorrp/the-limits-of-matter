@@ -196,7 +196,7 @@ body.report-body {
   cursor: pointer;
 }
 @media (max-width: 720px) {
-  .report-nav-links { display: none; }
+  .report-nav-links a:nth-child(n+3) { display: none; }
 }
 
 /* —— 3-column report shell —— */
@@ -649,6 +649,26 @@ body.report-body {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
+  min-height: 420px;
+  background: var(--surface);
+}
+
+/* Host boxes so islands get a real layout box (not only display:contents) */
+.island-host {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+}
+.island-host--lattice {
+  min-height: 360px;
+}
+
+/* TOC is chapter list, not a second top navbar */
+.report-toc-wrap {
+  z-index: 1;
+}
+.report-nav {
+  z-index: 40;
 }
 
 .explorer-presets {

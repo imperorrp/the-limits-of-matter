@@ -127,7 +127,10 @@ const rendered = await Promise.all(
       Interactive Ashby explorer — open the web report to compare materials by density, strength,
       modulus, and temperature.
     </p>
-    <Explorer client:visible />
+    <!-- client:load — client:visible is unreliable with astro-island display:contents -->
+    <div class="island-host">
+      <Explorer client:load />
+    </div>
   </section>
 
   <section class="report-instrument" id="teardown-lab">
@@ -139,7 +142,9 @@ const rendered = await Promise.all(
     <p class="print-fallback">
       Interactive teardowns (turbine blade, Li-ion cell, power package) — available in the web report.
     </p>
-    <TeardownExplorer client:visible />
+    <div class="island-host">
+      <TeardownExplorer client:idle />
+    </div>
   </section>
 
   <section class="report-instrument" id="lattice-lab">
@@ -151,7 +156,9 @@ const rendered = await Promise.all(
     <p class="print-fallback">
       Interactive lattice viewer (Three.js) — available in the web report.
     </p>
-    <LatticeViewer client:visible />
+    <div class="island-host island-host--lattice">
+      <LatticeViewer client:idle />
+    </div>
   </section>
 
   <section class="report-instrument" id="industry-lab">
@@ -166,6 +173,8 @@ const rendered = await Promise.all(
       Industry lab tables (chokepoints, landscape, cost patterns, reading) — available in the web report.
       See Sources chapter for outbound links.
     </p>
-    <IndustryLab client:visible />
+    <div class="island-host">
+      <IndustryLab client:idle />
+    </div>
   </section>
 </ReportLayout>

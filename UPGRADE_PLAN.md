@@ -145,6 +145,8 @@ THE LIMITS OF MATTER
 
 ## Phase 2 — Family chapters (the 10× bulk) (6–10 weeks)
 
+**Status: done (2026-07-10)** — chapters 09–17 published with Takeaways, mechanisms, related records, and family SVG stages. Can still be deepened in later edits.
+
 **Outcomes:** Deep chapters 09–17. **This phase is most of the length.**
 
 Each family chapter includes:

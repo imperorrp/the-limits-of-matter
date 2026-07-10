@@ -174,10 +174,138 @@
       </svg>
     </div>
 
+    <div class="stage-panel" data-visual="metals">
+      <h3>Metals</h3>
+      <p>Dislocations · precipitates · cleanliness</p>
+      <svg class="stage-svg" viewBox="0 0 200 140" role="img" aria-label="Metal strengthening sketch">
+        <rect class="svg-card" x="20" y="30" width="160" height="80" rx="4" />
+        <line class="svg-guide" x1="40" y1="50" x2="160" y2="90" />
+        <line class="svg-guide" x1="40" y1="90" x2="160" y2="55" />
+        <circle class="svg-dot f0" cx="70" cy="60" r="4" />
+        <circle class="svg-dot f0" cx="110" cy="75" r="4" />
+        <circle class="svg-dot f0" cx="140" cy="58" r="4" />
+        <text x="100" y="22" text-anchor="middle" class="svg-label">barriers to dislocation motion</text>
+        <text x="100" y="128" text-anchor="middle" class="svg-sub">solute · precipitate · grain boundary</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="ceramics">
+      <h3>Ceramics</h3>
+      <p>Flaw-sensitive strength</p>
+      <svg class="stage-svg" viewBox="0 0 200 140" role="img" aria-label="Ceramic flaw sketch">
+        <path class="svg-card" d="M40 100 L100 30 L160 100 Z" fill="var(--background)" stroke="var(--border)" />
+        <path class="svg-arrow" d="M100 55 L100 85" />
+        <text x="100" y="120" text-anchor="middle" class="svg-sub">largest flaw rules</text>
+        <text x="100" y="20" text-anchor="middle" class="svg-label">stiff · hard · crack-wary</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="polymers">
+      <h3>Polymers</h3>
+      <p>Chains · orientation · time</p>
+      <svg class="stage-svg" viewBox="0 0 200 130" role="img" aria-label="Polymer chain sketch">
+        <path class="svg-guide" d="M30 80 Q60 40 90 70 T150 50 T180 75" />
+        <path class="svg-arrow" d="M30 100 Q70 110 110 95 T180 105" />
+        <text x="100" y="28" text-anchor="middle" class="svg-label">entangled chains</text>
+        <text x="100" y="122" text-anchor="middle" class="svg-sub">draw → orient → strength along axis</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="composites">
+      <h3>Composites</h3>
+      <p>Architecture is the property</p>
+      <svg class="stage-svg" viewBox="0 0 200 130" role="img" aria-label="Fiber laminate sketch">
+        <g class="svg-draw">
+          <line class="svg-arrow" x1="30" y1="40" x2="170" y2="40" />
+          <line class="svg-arrow" x1="30" y1="55" x2="170" y2="55" />
+          <line class="svg-arrow" x1="30" y1="70" x2="170" y2="70" />
+          <line class="svg-guide" x1="40" y1="90" x2="100" y2="110" />
+          <line class="svg-guide" x1="100" y1="90" x2="160" y2="110" />
+          <line class="svg-guide" x1="70" y1="90" x2="130" y2="110" />
+          <text x="100" y="28" text-anchor="middle" class="svg-label">0° fibers</text>
+          <text x="100" y="125" text-anchor="middle" class="svg-sub">±45° / 90° plies</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="electronic">
+      <h3>Electronic</h3>
+      <p>Purity · bandgap · interfaces</p>
+      <svg class="stage-svg" viewBox="0 0 200 140" role="img" aria-label="Band gap sketch">
+        <rect class="svg-card" x="30" y="70" width="140" height="40" rx="2" />
+        <rect class="svg-card accent" x="30" y="30" width="140" height="28" rx="2" />
+        <text x="100" y="48" text-anchor="middle" class="svg-sub">conduction</text>
+        <text x="100" y="94" text-anchor="middle" class="svg-sub">valence</text>
+        <path class="svg-arrow" d="M100 62 L100 68" />
+        <text x="100" y="128" text-anchor="middle" class="svg-label">Eg · defects kill devices</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="energy">
+      <h3>Energy</h3>
+      <p>Store · cycle · supply</p>
+      <svg class="stage-svg" viewBox="0 0 200 140" role="img" aria-label="Battery and magnet icons">
+        <rect class="svg-card" x="25" y="35" width="60" height="80" rx="4" />
+        <rect class="svg-card accent" x="40" y="25" width="30" height="12" rx="2" />
+        <text x="55" y="80" text-anchor="middle" class="svg-sub">cell</text>
+        <rect class="svg-card" x="115" y="45" width="60" height="60" rx="4" />
+        <text x="145" y="80" text-anchor="middle" class="svg-sub">magnet</text>
+        <text x="100" y="130" text-anchor="middle" class="svg-label">fade &amp; field limits</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="extreme">
+      <h3>Extreme</h3>
+      <p>Kinetics of survival</p>
+      <svg class="stage-svg" viewBox="0 0 200 130" role="img" aria-label="Temperature extremes">
+        <line class="svg-axis" x1="30" y1="100" x2="180" y2="100" />
+        <path class="svg-guide" d="M40 90 Q100 20 170 50" />
+        <text x="40" y="115" class="svg-sub">cold</text>
+        <text x="155" y="115" class="svg-sub">hot</text>
+        <text x="100" y="30" text-anchor="middle" class="svg-label">oxidation · ablation · toughness</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="soft">
+      <h3>Soft &amp; bio</h3>
+      <p>Networks · large strain</p>
+      <svg class="stage-svg" viewBox="0 0 200 120" role="img" aria-label="Soft network">
+        <circle class="svg-node" cx="60" cy="50" r="8" />
+        <circle class="svg-node" cx="100" cy="35" r="8" />
+        <circle class="svg-node" cx="140" cy="55" r="8" />
+        <circle class="svg-node" cx="90" cy="80" r="8" />
+        <path class="svg-link" d="M66 54 L94 78" />
+        <path class="svg-link" d="M106 40 L134 52" />
+        <path class="svg-link" d="M68 48 L94 38" />
+        <text x="100" y="110" text-anchor="middle" class="svg-sub">crosslinks · swelling · hierarchy</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="informatics">
+      <h3>Informatics</h3>
+      <p>Model → make → measure</p>
+      <svg class="stage-svg" viewBox="0 0 200 130" role="img" aria-label="Closed loop discovery">
+        <g class="svg-draw">
+          <rect class="svg-card" x="70" y="10" width="60" height="28" rx="4" />
+          <text x="100" y="28" text-anchor="middle" class="svg-sub">propose</text>
+          <rect class="svg-card" x="130" y="50" width="60" height="28" rx="4" />
+          <text x="160" y="68" text-anchor="middle" class="svg-sub">make</text>
+          <rect class="svg-card" x="70" y="90" width="60" height="28" rx="4" />
+          <text x="100" y="108" text-anchor="middle" class="svg-sub">measure</text>
+          <rect class="svg-card" x="10" y="50" width="60" height="28" rx="4" />
+          <text x="40" y="68" text-anchor="middle" class="svg-sub">update</text>
+          <path class="svg-arrow" d="M130 24 L150 50" />
+          <path class="svg-arrow" d="M160 78 L120 100" />
+          <path class="svg-arrow" d="M70 104 L40 78" />
+          <path class="svg-arrow" d="M40 50 L80 30" />
+        </g>
+      </svg>
+    </div>
+
     <div class="stage-panel" data-visual="family">
       <h3>Family chapter</h3>
-      <p>Deep dive slot for Phase 2</p>
-      <div class="stage-fig">Family mechanisms · subclasses · scale</div>
+      <p>Deep dive</p>
+      <div class="stage-fig">Mechanisms · subclasses · scale</div>
     </div>
 
     <div class="stage-panel" data-visual="placeholder">

@@ -71,6 +71,8 @@ THE LIMITS OF MATTER
 
 ## Phase 0 — Foundations (1–2 weeks)
 
+**Status: done (2026-07-10)** — report shell, warm paper tokens, content collection, sample chapters, `EDITORIAL.md`.
+
 **Outcomes**
 
 - Design tokens and typography aligned to HLM analysis (warm paper system).  
@@ -80,16 +82,16 @@ THE LIMITS OF MATTER
 
 **Tasks**
 
-| ID | Task |
-|----|------|
-| 0.1 | Replace ad-hoc essay styles with `report` design system (colors/fonts from `HLM_ANALYSIS` §4.3) |
-| 0.2 | Build `ReportLayout`: TOC, reading column, visual stage, progress |
-| 0.3 | Define `Chapter` frontmatter: `id`, `title`, `takeaways`, `order`, `visual`, `status` |
-| 0.4 | MDX content collection `src/content/chapters/` |
-| 0.5 | Style guide doc `EDITORIAL.md` (Takeaways format, sourcing, reading level) |
-| 0.6 | Kill leftover sell-y/curriculum chrome; single report nav |
+| ID | Task | Status |
+|----|------|--------|
+| 0.1 | Replace ad-hoc essay styles with `report` design system (colors/fonts from `HLM_ANALYSIS` §4.3) | done (`src/styles/report.css`) |
+| 0.2 | Build `ReportLayout`: TOC, reading column, visual stage, progress | done |
+| 0.3 | Define `Chapter` frontmatter: `chapterId`, `title`, `takeaways`, `order`, `visual`, `status` | done (`content.config.ts`) |
+| 0.4 | Content collection `src/content/chapters/` | done (Markdown; MDX optional later) |
+| 0.5 | Style guide doc `EDITORIAL.md` | done |
+| 0.6 | Kill leftover sell-y/curriculum chrome; single report nav | done (home is report) |
 
-**Exit criteria:** Empty chapters render in HLM-like shell; sample chapter shows Takeaways + body + visual placeholder.
+**Exit criteria:** Empty chapters render in HLM-like shell; sample chapter shows Takeaways + body + visual placeholder. **Met** (chapters 00–03; 03 draft).
 
 ---
 

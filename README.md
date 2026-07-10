@@ -1,13 +1,16 @@
 # The Limits of Matter
 
-A **deep field guide** to engineering materials — from first principles through how R&D and
-testing work, a historical timeline, branches of the field, and an interactive Ashby explorer
-of real materials and their physical ceilings.
+An interactive **report** on engineering materials — component-depth chapters, Takeaways,
+property explorer, and material records. Built toward [Humanity’s Last Machine](https://humanityslastmachine.com)-scale depth.
 
-Inspired by the navigable depth of [Humanity’s Last Machine](https://humanityslastmachine.com).
-See [VISION.md](VISION.md) (curriculum + design) and [PLAN.md](PLAN.md) (original technical plan).
+| Doc | What |
+|-----|------|
+| [HLM_ANALYSIS.md](HLM_ANALYSIS.md) | Analysis of the HLM site |
+| [UPGRADE_PLAN.md](UPGRADE_PLAN.md) | Phase plan (Phase 0 done → spine → families → …) |
+| [EDITORIAL.md](EDITORIAL.md) | Voice, Takeaways, ban list |
+| [PLAN.md](PLAN.md) | Original technical plan |
 
-Built with [Astro](https://astro.build) (static output) + a React island for the explorer.
+Built with [Astro](https://astro.build) + React explorer island. Chapters live in `src/content/chapters/`.
 
 ## Project structure
 

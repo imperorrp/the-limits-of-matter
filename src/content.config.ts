@@ -1,0 +1,39 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+/**
+ * Report chapters — HLM-style component map of materials.
+ * See EDITORIAL.md and UPGRADE_PLAN.md Phase 0.
+ */
+const chapters = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/chapters" }),
+  schema: z.object({
+    /** Stable chapter key (file slug is separate) */
+    chapterId: z.string(),
+    title: z.string(),
+    /** One dense skimmable paragraph — required editorial form */
+    takeaways: z.string(),
+    /** Sort order in the report (00, 01, …) */
+    order: z.number().int().nonnegative(),
+    /** Visual stage id for the sticky right panel */
+    visual: z.enum([
+      "intro",
+      "why",
+      "definition",
+      "structure",
+      "defects",
+      "process",
+      "testing",
+      "scale",
+      "explorer",
+      "family",
+      "placeholder",
+    ]),
+    status: z.enum(["draft", "review", "published"]).default("draft"),
+    /** Short TOC label; defaults to title */
+    tocLabel: z.string().optional(),
+    summary: z.string().optional(),
+  }),
+});
+
+export const collections = { chapters };

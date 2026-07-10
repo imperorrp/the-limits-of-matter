@@ -1,0 +1,147 @@
+---
+/** Sticky visual stage — panels keyed by chapter `visual` field. */
+const panels = [
+  {
+    id: "intro",
+    title: "Three questions",
+    body: "How systems work. Where trade-offs sit. What stays expensive at scale.",
+    diagram: null as string | null,
+    fig: "Report · not a landing page",
+  },
+  {
+    id: "why",
+    title: "Machines as materials",
+    body: "Engines, batteries, chips, airframes — each is limited by what a solid can do.",
+    diagram: null,
+    fig: "heat · load · charge · mass",
+  },
+  {
+    id: "definition",
+    title: "Chemistry + processing",
+    body: "A material is a recipe and a history, not only a name on a drawing.",
+    diagram: "composition\n    +\nprocessing history\n    →\n  structure\n    →\n properties",
+    fig: null,
+  },
+  {
+    id: "structure",
+    title: "PSPP chain",
+    body: "Processing writes structure. Structure sets properties. Performance is properties in service.",
+    diagram: "process\n   │\n   ▼\nstructure ──► properties\n   │               │\n   └── performance ◄┘",
+    fig: null,
+  },
+  {
+    id: "defects",
+    title: "Ideal ≠ bulk",
+    body: "Defects enable plasticity and failure. Bulk parts rarely approach ideal strength.",
+    diagram: null,
+    fig: "~E/10 ideal scale\n(bulk usually lower)",
+  },
+  {
+    id: "process",
+    title: "How structure is written",
+    body: "Melt, work, sinter, grow, lay up — the route is part of the material.",
+    diagram: null,
+    fig: "melt · powder · vapor · laminate",
+  },
+  {
+    id: "testing",
+    title: "Measure what the job needs",
+    body: "Tension is only the start. Fatigue, creep, toughness, environment.",
+    diagram: null,
+    fig: "coupon → component → fleet",
+  },
+  {
+    id: "scale",
+    title: "Lab → product",
+    body: "Scale changes physics. Pedigree and supply decide what you can buy.",
+    diagram: null,
+    fig: "window · yield · dual source",
+  },
+  {
+    id: "explorer",
+    title: "Property space",
+    body: "Ashby maps compare families. Click a point in the instrument below.",
+    diagram: null,
+    fig: "σ, E, ρ, T\nlog–log comparison",
+  },
+  {
+    id: "family",
+    title: "Material family",
+    body: "Deep chapter — mechanisms, subclasses, trade-offs, scale.",
+    diagram: null,
+    fig: "Family deep dive",
+  },
+  {
+    id: "placeholder",
+    title: "Visual placeholder",
+    body: "Figure or diagram for this chapter will land here.",
+    diagram: null,
+    fig: "Stage",
+  },
+];
+---
+
+<div class="report-stage-wrap">
+  <div class="report-stage" id="reportStage" aria-live="polite">
+    <p class="stage-label">Context</p>
+    {
+      panels.map((p, i) => (
+        <div class:list={["stage-panel", { active: i === 0 }]} data-visual={p.id}>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+          {p.diagram && <pre class="stage-diagram">{p.diagram}</pre>}
+          {p.fig && <div class="stage-fig">{p.fig}</div>}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var chapters = document.querySelectorAll("[data-visual-section]");
+    var panels = document.querySelectorAll(".stage-panel[data-visual]");
+    function setVisual(id) {
+      var found = false;
+      panels.forEach(function (p) {
+        var on = p.getAttribute("data-visual") === id;
+        p.classList.toggle("active", on);
+        if (on) found = true;
+      });
+      if (!found) {
+        panels.forEach(function (p) {
+          p.classList.toggle("active", p.getAttribute("data-visual") === "placeholder");
+        });
+      }
+    }
+    var tocLinks = document.querySelectorAll(".report-toc a[data-toc]");
+    function setToc(id) {
+      tocLinks.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("data-toc") === id);
+      });
+    }
+    if (!chapters.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(
+      function (entries) {
+        var best = null;
+        var bestRatio = 0;
+        entries.forEach(function (e) {
+          if (e.isIntersecting && e.intersectionRatio >= bestRatio) {
+            best = e;
+            bestRatio = e.intersectionRatio;
+          }
+        });
+        if (!best || !best.target) return;
+        var el = best.target;
+        var vis = el.getAttribute("data-visual-section");
+        var id = el.getAttribute("id");
+        if (vis) setVisual(vis);
+        if (id) setToc(id);
+      },
+      { rootMargin: "-18% 0px -42% 0px", threshold: [0.1, 0.25, 0.5, 0.75] }
+    );
+    chapters.forEach(function (c) {
+      io.observe(c);
+    });
+  })();
+</script>

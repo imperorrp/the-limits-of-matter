@@ -4,14 +4,14 @@ title: Structure sets properties
 tocLabel: Structure & properties
 order: 3
 visual: structure
-status: draft
-takeaways: "Processing writes structure; structure sets stiffness, strength, toughness, conductivity, and more; performance is those properties under real loads, temperature, chemistry, and time. Stiffness is not strength; strength is not toughness. Bonding sets ceilings; most engineering gains inside those ceilings are structural control."
+status: published
+takeaways: "Processing writes structure; structure sets stiffness, strength, toughness, conductivity, and more; performance is those properties under real loads, temperature, chemistry, and time. Stiffness ≠ strength ≠ toughness. Bonding sets ceilings; most engineering gains inside those ceilings are structural control — grains, precipitates, fibers, interfaces."
 summary: The process–structure–property–performance chain.
 ---
 
 The field’s organizing diagram is simple and still the best thinking tool available:
 
-**process → structure → properties → performance**
+**process → structure → properties → performance (PSPP)**
 
 - **Processing** (cooling rate, deformation path, sintering atmosphere, vapor chemistry, aging time) creates and rearranges structure.  
 - **Structure** spans length scales: unit cells, defects, grains, phases, fiber architecture, porosity, interfaces.  
@@ -20,12 +20,33 @@ The field’s organizing diagram is simple and still the best thinking tool avai
 
 ### A short property vocabulary
 
-- **Stiffness (modulus)** — resistance to elastic bending or stretch.  
-- **Strength** — stress to yield or fracture (say which).  
-- **Toughness** — resistance to crack growth; not the same as strength.  
-- **Density** — mass per volume; specific properties divide by density when mass is expensive.  
-- **Temperature capability** — softening, creep, oxidation, or melting — different tests, different failures.
+| Word | Means | Common mix-up |
+|------|--------|----------------|
+| **Stiffness** (modulus *E*) | Resistance to elastic stretch/bend | Confused with strength |
+| **Strength** | Stress to yield or break (say which) | High strength can still be brittle |
+| **Toughness** | Resistance to crack growth | Not “how hard it feels” |
+| **Hardness** | Indentation resistance | Proxy, not a full property set |
+| **Density** *ρ* | Mass per volume | Specific properties divide by *ρ* |
+| **Temperature capability** | Softening, creep, oxidation, melt | Four different failure modes |
 
-Metals often bend before they break because dislocations can move. Ceramics are often stiffer and more heat-resistant but crack more readily. Polymers are light and formable but softer. Composites mix families — for example stiff fibers in a polymer matrix — to put matter where the load path needs it.
+### Families in one glance
 
-*Draft chapter — expand with figures and worked indices in Phase 1.*
+- **Metals** — often ductile because dislocations move; strengthen by impeding that motion.  
+- **Ceramics** — stiff, hard, heat-resistant; crack-sensitive.  
+- **Polymers** — light, formable; softer, lower temperature limits.  
+- **Composites** — architecture as property: put stiff fibers on the load path.
+
+### Material indices (preview)
+
+Design jobs become directions in property space. Examples:
+
+- Light strong tie → maximize **σ / ρ**  
+- Light stiff beam → maximize **E<sup>1/2</sup> / ρ** (order-of-magnitude thinking)
+
+The [explorer](#instrument) plots real materials so those trade-offs become visible.
+
+### Related records
+
+- [Graphene](/materials/graphene) — near-ideal nanoscale strength story  
+- [Silicon carbide](/materials/sic) — structural + electronic roles  
+- [Dyneema / UHMWPE fiber](/materials/dyneema) — polymer fiber extreme  

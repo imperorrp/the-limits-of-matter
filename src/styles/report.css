@@ -468,6 +468,108 @@ body.report-body {
   font-family: var(--font-sans);
 }
 
+/* —— SVG stage infographics —— */
+.stage-svg {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  height: auto;
+  overflow: visible;
+}
+.svg-card {
+  fill: var(--background);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.svg-card.accent {
+  fill: color-mix(in srgb, var(--foreground) 6%, var(--background));
+  stroke: var(--foreground);
+  stroke-opacity: 0.25;
+}
+.svg-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  fill: var(--foreground);
+}
+.svg-title {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--foreground);
+  letter-spacing: 0.04em;
+}
+.svg-sub {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  fill: var(--muted);
+}
+.svg-arrow {
+  stroke: var(--foreground);
+  stroke-width: 1.25;
+  fill: none;
+  stroke-opacity: 0.45;
+}
+.svg-arrow-head {
+  fill: var(--foreground);
+  fill-opacity: 0.45;
+}
+.svg-axis {
+  stroke: var(--border);
+  stroke-width: 1.25;
+}
+.svg-bar.ideal {
+  fill: color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+.svg-bar.bulk {
+  fill: color-mix(in srgb, var(--foreground) 45%, transparent);
+}
+.svg-node {
+  fill: var(--background);
+  stroke: var(--foreground);
+  stroke-width: 1.25;
+  stroke-opacity: 0.35;
+}
+.svg-link {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.svg-dot {
+  stroke: var(--background);
+  stroke-width: 1.5;
+}
+.svg-dot.f0 { fill: var(--fam0); }
+.svg-dot.f1 { fill: var(--fam1); }
+.svg-dot.f2 { fill: var(--fam2); }
+.svg-dot.f3 { fill: var(--fam3); }
+.svg-dot.f4 { fill: var(--fam4); }
+.svg-dot.f5 { fill: var(--fam5); }
+.svg-guide {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+  fill: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-panel.active .svg-draw .svg-card,
+  .stage-panel.active .svg-draw .svg-node,
+  .stage-panel.active .svg-bar,
+  .stage-panel.active .svg-dot {
+    animation: stage-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stage-panel.active .svg-dot:nth-child(1) { animation-delay: 0.02s; }
+  .stage-panel.active .svg-dot:nth-child(2) { animation-delay: 0.06s; }
+  .stage-panel.active .svg-dot:nth-child(3) { animation-delay: 0.1s; }
+  .stage-panel.active .svg-dot:nth-child(4) { animation-delay: 0.14s; }
+  .stage-panel.active .svg-dot:nth-child(5) { animation-delay: 0.18s; }
+  .stage-panel.active .svg-dot:nth-child(6) { animation-delay: 0.22s; }
+  @keyframes stage-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 /* Explorer break full width under shell */
 .report-instrument {
   max-width: var(--report-max);

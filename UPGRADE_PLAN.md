@@ -33,6 +33,21 @@
 - Geist-like sans + mono + light serif display (Cormorant-class).  
 - Editorial, calm, dense — not SaaS blue, not dark copper “startup.”
 
+### Visuals, motion, and links (first-class — not optional polish)
+
+The report should feel like HLM’s **visual twin + instrument**, not text alone.
+
+| Layer | What | When |
+|-------|------|------|
+| **Infographics** | Process chains, property maps, stack diagrams, gap meters | Phase 1+ (SVG in stage) |
+| **SVG motion graphics** | Subtle line draws, stage transitions, scroll-linked emphasis (`prefers-reduced-motion` safe) | Phase 1 scaffold → Phase 3 polish |
+| **Images** | Micrographs, product photos, process photos (licensed / own / public domain) with captions | Phase 2–3; placeholders earlier |
+| **Three.js / WebGL** | Crystal lattices, simple 3D teardowns, optional shader materials (line/toon, not glossy PBR cosplay) | Phase 3+ (lazy `client:visible`) |
+| **Shaders** | Soft paper grain, selection glow, data-field backgrounds — restraint over spectacle | Phase 3–5 |
+| **Links** | Dense cross-links: chapter ↔ material records ↔ explorer presets ↔ external papers/handbooks/MP; “Related” blocks at chapter ends | Phase 1 internal; Phase 2+ external + landscape |
+
+**Principle:** every chapter has a non-empty stage visual; every deep claim can grow a link; 3D never blocks reading (progressive enhancement).
+
 ---
 
 ## Content architecture (target outline)
@@ -97,6 +112,8 @@ THE LIMITS OF MATTER
 
 ## Phase 1 — Spine chapters (overview cluster) (2–3 weeks)
 
+**Status: done (2026-07-10)** — spine chapters 00–08 published; SVG stage infographics; internal links; visual roadmap in plan.
+
 **Outcomes:** Full HLM-quality **intro through instruments** (outline 00–08). Still shorter than final, but voice and template locked.
 
 **Chapter list (write fully)**
@@ -115,11 +132,12 @@ THE LIMITS OF MATTER
 
 | ID | Task |
 |----|------|
-| 1.1 | Draft all spine chapters in MDX with Takeaways |
-| 1.2 | Wire visual stage: simple diagrams per chapter (SVG process chain, defect sketch, test icons) |
-| 1.3 | Scroll-spy TOC + visual swap |
+| 1.1 | Draft all spine chapters with Takeaways |
+| 1.2 | Wire visual stage: SVG infographics per chapter (process chain, defects, tests, scale) |
+| 1.3 | Scroll-spy TOC + visual swap (from Phase 0) |
 | 1.4 | Editorial pass for plain language (HLM sentence length / concreteness) |
-| 1.5 | Sources footnotes for any non-indicative claims |
+| 1.5 | Internal links to material records + “Related” footers |
+| 1.6 | Document visual roadmap (Three.js / images / motion) in this plan ✓ |
 
 **Exit criteria:** A new reader can scroll spine only and feel “complete overview,” comparable in *craft* to HLM intro+first components (not yet full length).
 
@@ -165,9 +183,9 @@ Each family chapter includes:
 
 ---
 
-## Phase 3 — Teardowns & instruments (3–5 weeks)
+## Phase 3 — Teardowns, instruments & rich media (3–6 weeks)
 
-**Outcomes:** HLM’s “click the part” energy for materials.
+**Outcomes:** HLM’s “click the part” energy for materials + motion/3D layer.
 
 | ID | Task |
 |----|------|
@@ -177,14 +195,18 @@ Each family chapter includes:
 | 3.4 | Optional: airframe joint or heat shield |
 | 3.5 | Explorer v2: URL state, shareable views, chapter-preset buttons |
 | 3.6 | Visual stage can pin teardown layer or explorer selection |
+| 3.7 | **Three.js islands:** unit-cell / lattice viewer (CIF or hard-coded archetypes); lazy load |
+| 3.8 | **SVG motion:** path-draw / staged reveals on process & stack diagrams |
+| 3.9 | **Image slots:** captioned figures in chapters (license metadata in frontmatter) |
+| 3.10 | Light shader/post look only if it serves readability (grain, selection) |
 
-**Exit criteria:** At least two teardowns fully interactive; explorer presets from chapters.
+**Exit criteria:** At least two teardowns fully interactive; explorer presets; one Three.js structure demo; motion respects `prefers-reduced-motion`.
 
 ---
 
-## Phase 4 — Industry world layer (3–5 weeks)
+## Phase 4 — Industry world layer + link graph (3–5 weeks)
 
-**Outcomes:** HLM’s landscape / suppliers / geopolitics analogues.
+**Outcomes:** HLM’s landscape / suppliers / geopolitics analogues + dense outbound/inbound links.
 
 | ID | Task |
 |----|------|
@@ -193,8 +215,10 @@ Each family chapter includes:
 | 4.3 | Landscape: standards (ASTM/ISO), labs, major producers (curated, sourced) |
 | 4.4 | Simple filterable tables (elements, processes, example suppliers) where data quality allows |
 | 4.5 | Geopolitics-of-matter note (careful, sourced; not hot takes) |
+| 4.6 | **Link layer:** external refs (papers, handbooks, Materials Project, OPTIMADE); “Further reading” per chapter |
+| 4.7 | Related-chapter + related-record bipartite links in UI |
 
-**Exit criteria:** Report answers HLM question (3) on BOM/scale for materials systems, not only physics.
+**Exit criteria:** Report answers HLM question (3) on BOM/scale for materials systems, not only physics; major claims link out.
 
 ---
 

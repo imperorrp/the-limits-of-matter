@@ -1,99 +1,190 @@
 ---
-/** Sticky visual stage — panels keyed by chapter `visual` field. */
-const panels = [
-  {
-    id: "intro",
-    title: "Three questions",
-    body: "How systems work. Where trade-offs sit. What stays expensive at scale.",
-    diagram: null as string | null,
-    fig: "Report · not a landing page",
-  },
-  {
-    id: "why",
-    title: "Machines as materials",
-    body: "Engines, batteries, chips, airframes — each is limited by what a solid can do.",
-    diagram: null,
-    fig: "heat · load · charge · mass",
-  },
-  {
-    id: "definition",
-    title: "Chemistry + processing",
-    body: "A material is a recipe and a history, not only a name on a drawing.",
-    diagram: "composition\n    +\nprocessing history\n    →\n  structure\n    →\n properties",
-    fig: null,
-  },
-  {
-    id: "structure",
-    title: "PSPP chain",
-    body: "Processing writes structure. Structure sets properties. Performance is properties in service.",
-    diagram: "process\n   │\n   ▼\nstructure ──► properties\n   │               │\n   └── performance ◄┘",
-    fig: null,
-  },
-  {
-    id: "defects",
-    title: "Ideal ≠ bulk",
-    body: "Defects enable plasticity and failure. Bulk parts rarely approach ideal strength.",
-    diagram: null,
-    fig: "~E/10 ideal scale\n(bulk usually lower)",
-  },
-  {
-    id: "process",
-    title: "How structure is written",
-    body: "Melt, work, sinter, grow, lay up — the route is part of the material.",
-    diagram: null,
-    fig: "melt · powder · vapor · laminate",
-  },
-  {
-    id: "testing",
-    title: "Measure what the job needs",
-    body: "Tension is only the start. Fatigue, creep, toughness, environment.",
-    diagram: null,
-    fig: "coupon → component → fleet",
-  },
-  {
-    id: "scale",
-    title: "Lab → product",
-    body: "Scale changes physics. Pedigree and supply decide what you can buy.",
-    diagram: null,
-    fig: "window · yield · dual source",
-  },
-  {
-    id: "explorer",
-    title: "Property space",
-    body: "Ashby maps compare families. Click a point in the instrument below.",
-    diagram: null,
-    fig: "σ, E, ρ, T\nlog–log comparison",
-  },
-  {
-    id: "family",
-    title: "Material family",
-    body: "Deep chapter — mechanisms, subclasses, trade-offs, scale.",
-    diagram: null,
-    fig: "Family deep dive",
-  },
-  {
-    id: "placeholder",
-    title: "Visual placeholder",
-    body: "Figure or diagram for this chapter will land here.",
-    diagram: null,
-    fig: "Stage",
-  },
-];
+/** Sticky visual stage — SVG infographics keyed by chapter `visual` field. */
 ---
 
 <div class="report-stage-wrap">
   <div class="report-stage" id="reportStage" aria-live="polite">
     <p class="stage-label">Context</p>
-    {
-      panels.map((p, i) => (
-        <div class:list={["stage-panel", { active: i === 0 }]} data-visual={p.id}>
-          <h3>{p.title}</h3>
-          <p>{p.body}</p>
-          {p.diagram && <pre class="stage-diagram">{p.diagram}</pre>}
-          {p.fig && <div class="stage-fig">{p.fig}</div>}
-        </div>
-      ))
-    }
+
+    <div class="stage-panel active" data-visual="intro">
+      <h3>Three questions</h3>
+      <p>Workings · trade-offs · scale &amp; cost</p>
+      <svg class="stage-svg" viewBox="0 0 200 140" role="img" aria-label="Three numbered goals">
+        <rect class="svg-card" x="8" y="12" width="184" height="32" rx="4" />
+        <text x="20" y="32" class="svg-label">01 · How systems work</text>
+        <rect class="svg-card" x="8" y="52" width="184" height="32" rx="4" />
+        <text x="20" y="72" class="svg-label">02 · Where trade-offs sit</text>
+        <rect class="svg-card" x="8" y="92" width="184" height="32" rx="4" />
+        <text x="20" y="112" class="svg-label">03 · Cost &amp; scale reality</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="why">
+      <h3>Machines as materials</h3>
+      <p>Four limits every product hits</p>
+      <svg class="stage-svg" viewBox="0 0 200 150" role="img" aria-label="Four material limits">
+        <g class="svg-draw">
+          <rect class="svg-card" x="10" y="10" width="85" height="58" rx="4" />
+          <text x="52" y="36" text-anchor="middle" class="svg-title">LOAD</text>
+          <text x="52" y="52" text-anchor="middle" class="svg-sub">σ · fatigue</text>
+          <rect class="svg-card" x="105" y="10" width="85" height="58" rx="4" />
+          <text x="147" y="36" text-anchor="middle" class="svg-title">HEAT</text>
+          <text x="147" y="52" text-anchor="middle" class="svg-sub">T · creep</text>
+          <rect class="svg-card" x="10" y="80" width="85" height="58" rx="4" />
+          <text x="52" y="106" text-anchor="middle" class="svg-title">TRANSPORT</text>
+          <text x="52" y="122" text-anchor="middle" class="svg-sub">e⁻ · heat · ions</text>
+          <rect class="svg-card" x="105" y="80" width="85" height="58" rx="4" />
+          <text x="147" y="106" text-anchor="middle" class="svg-title">TIME</text>
+          <text x="147" y="122" text-anchor="middle" class="svg-sub">life · fade</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="definition">
+      <h3>Recipe + history</h3>
+      <p>Composition alone is incomplete</p>
+      <svg class="stage-svg" viewBox="0 0 200 150" role="img" aria-label="Composition plus process equals structure">
+        <rect class="svg-card" x="15" y="20" width="70" height="40" rx="4" />
+        <text x="50" y="44" text-anchor="middle" class="svg-label">composition</text>
+        <text x="100" y="44" text-anchor="middle" class="svg-title">+</text>
+        <rect class="svg-card" x="115" y="20" width="70" height="40" rx="4" />
+        <text x="150" y="44" text-anchor="middle" class="svg-label">processing</text>
+        <path class="svg-arrow" d="M100 70 L100 95" />
+        <polygon class="svg-arrow-head" points="100,102 95,92 105,92" />
+        <rect class="svg-card accent" x="50" y="105" width="100" height="36" rx="4" />
+        <text x="100" y="128" text-anchor="middle" class="svg-label">structure → properties</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="structure">
+      <h3>PSPP chain</h3>
+      <p>The field’s organizing diagram</p>
+      <svg class="stage-svg" viewBox="0 0 200 160" role="img" aria-label="Process structure property performance">
+        <g class="svg-draw">
+          <rect class="svg-card" x="55" y="8" width="90" height="28" rx="4" />
+          <text x="100" y="26" text-anchor="middle" class="svg-label">process</text>
+          <path class="svg-arrow" d="M100 40 L100 52" />
+          <rect class="svg-card" x="55" y="52" width="90" height="28" rx="4" />
+          <text x="100" y="70" text-anchor="middle" class="svg-label">structure</text>
+          <path class="svg-arrow" d="M100 84 L100 96" />
+          <rect class="svg-card" x="55" y="96" width="90" height="28" rx="4" />
+          <text x="100" y="114" text-anchor="middle" class="svg-label">properties</text>
+          <path class="svg-arrow" d="M100 128 L100 140" />
+          <rect class="svg-card accent" x="45" y="140" width="110" height="28" rx="4" />
+          <text x="100" y="158" text-anchor="middle" class="svg-label">performance in use</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="defects">
+      <h3>Ideal vs bulk</h3>
+      <p>Order-of-magnitude strength scale</p>
+      <svg class="stage-svg" viewBox="0 0 200 150" role="img" aria-label="Ideal strength versus bulk engineering strength">
+        <line class="svg-axis" x1="40" y1="20" x2="40" y2="120" />
+        <line class="svg-axis" x1="40" y1="120" x2="180" y2="120" />
+        <text x="12" y="30" class="svg-sub">σ</text>
+        <rect class="svg-bar ideal" x="70" y="28" width="36" height="92" rx="2" />
+        <rect class="svg-bar bulk" x="120" y="70" width="36" height="50" rx="2" />
+        <text x="88" y="138" text-anchor="middle" class="svg-sub">ideal</text>
+        <text x="88" y="22" text-anchor="middle" class="svg-sub">~E/10</text>
+        <text x="138" y="138" text-anchor="middle" class="svg-sub">bulk</text>
+        <text x="100" y="12" text-anchor="middle" class="svg-label">defects lower usable strength</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="process">
+      <h3>Processing routes</h3>
+      <p>How structure is written</p>
+      <svg class="stage-svg" viewBox="0 0 200 155" role="img" aria-label="Four processing families">
+        <g class="svg-draw">
+          <rect class="svg-card" x="8" y="10" width="88" height="60" rx="4" />
+          <text x="52" y="36" text-anchor="middle" class="svg-title">METALS</text>
+          <text x="52" y="52" text-anchor="middle" class="svg-sub">melt · work · age</text>
+          <rect class="svg-card" x="104" y="10" width="88" height="60" rx="4" />
+          <text x="148" y="36" text-anchor="middle" class="svg-title">CERAMICS</text>
+          <text x="148" y="52" text-anchor="middle" class="svg-sub">powder · sinter</text>
+          <rect class="svg-card" x="8" y="82" width="88" height="60" rx="4" />
+          <text x="52" y="108" text-anchor="middle" class="svg-title">SEMI</text>
+          <text x="52" y="124" text-anchor="middle" class="svg-sub">grow · dope</text>
+          <rect class="svg-card" x="104" y="82" width="88" height="60" rx="4" />
+          <text x="148" y="108" text-anchor="middle" class="svg-title">COMPOSITE</text>
+          <text x="148" y="124" text-anchor="middle" class="svg-sub">layup · cure</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="testing">
+      <h3>Test families</h3>
+      <p>Match the test to the job</p>
+      <svg class="stage-svg" viewBox="0 0 200 150" role="img" aria-label="Testing categories">
+        <g class="svg-draw">
+          <circle class="svg-node" cx="100" cy="75" r="28" />
+          <text x="100" y="78" text-anchor="middle" class="svg-label">JOB</text>
+          <rect class="svg-card" x="8" y="8" width="70" height="28" rx="4" />
+          <text x="43" y="26" text-anchor="middle" class="svg-sub">tension</text>
+          <rect class="svg-card" x="122" y="8" width="70" height="28" rx="4" />
+          <text x="157" y="26" text-anchor="middle" class="svg-sub">fatigue</text>
+          <rect class="svg-card" x="8" y="114" width="70" height="28" rx="4" />
+          <text x="43" y="132" text-anchor="middle" class="svg-sub">creep</text>
+          <rect class="svg-card" x="122" y="114" width="70" height="28" rx="4" />
+          <text x="157" y="132" text-anchor="middle" class="svg-sub">toughness</text>
+          <path class="svg-link" d="M78 30 L88 55" />
+          <path class="svg-link" d="M122 30 L112 55" />
+          <path class="svg-link" d="M78 120 L88 95" />
+          <path class="svg-link" d="M122 120 L112 95" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="scale">
+      <h3>Lab → product</h3>
+      <p>Scale, pedigree, supply</p>
+      <svg class="stage-svg" viewBox="0 0 200 130" role="img" aria-label="Path from lab to product">
+        <g class="svg-draw">
+          <rect class="svg-card" x="6" y="45" width="40" height="36" rx="4" />
+          <text x="26" y="67" text-anchor="middle" class="svg-sub">lab</text>
+          <path class="svg-arrow" d="M50 63 L70 63" />
+          <rect class="svg-card" x="72" y="45" width="40" height="36" rx="4" />
+          <text x="92" y="67" text-anchor="middle" class="svg-sub">pilot</text>
+          <path class="svg-arrow" d="M116 63 L136 63" />
+          <rect class="svg-card" x="138" y="45" width="56" height="36" rx="4" />
+          <text x="166" y="67" text-anchor="middle" class="svg-sub">product</text>
+          <text x="100" y="30" text-anchor="middle" class="svg-label">yield · NDE · dual source</text>
+          <text x="100" y="110" text-anchor="middle" class="svg-sub">physics changes with size</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="explorer">
+      <h3>Property space</h3>
+      <p>Ashby-style comparison below</p>
+      <svg class="stage-svg" viewBox="0 0 200 150" role="img" aria-label="Log log property map sketch">
+        <line class="svg-axis" x1="36" y1="20" x2="36" y2="120" />
+        <line class="svg-axis" x1="36" y1="120" x2="180" y2="120" />
+        <text x="14" y="24" class="svg-sub">σ</text>
+        <text x="170" y="138" class="svg-sub">ρ</text>
+        <circle class="svg-dot f0" cx="70" cy="90" r="5" />
+        <circle class="svg-dot f1" cx="95" cy="55" r="5" />
+        <circle class="svg-dot f2" cx="60" cy="100" r="5" />
+        <circle class="svg-dot f3" cx="120" cy="48" r="5" />
+        <circle class="svg-dot f4" cx="145" cy="40" r="5" />
+        <circle class="svg-dot f5" cx="155" cy="70" r="5" />
+        <path class="svg-guide" d="M50 110 L160 35" />
+        <text x="100" y="18" text-anchor="middle" class="svg-label">families as clouds</text>
+      </svg>
+    </div>
+
+    <div class="stage-panel" data-visual="family">
+      <h3>Family chapter</h3>
+      <p>Deep dive slot for Phase 2</p>
+      <div class="stage-fig">Family mechanisms · subclasses · scale</div>
+    </div>
+
+    <div class="stage-panel" data-visual="placeholder">
+      <h3>Stage</h3>
+      <p>Visual for this chapter</p>
+      <div class="stage-fig">Infographic placeholder</div>
+    </div>
   </div>
 </div>
 

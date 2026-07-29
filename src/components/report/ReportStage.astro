@@ -3,9 +3,11 @@
 ---
 
 <div class="report-stage-wrap">
-  <div class="report-stage" id="reportStage" aria-live="polite">
-    <p class="stage-label">Figure · follows the chapter you're reading</p>
+  <div class="report-stage" id="reportStage">
+    <p class="stage-label">Figure</p>
 
+    <!-- the live region is the part that actually swaps, not the static label -->
+    <div class="stage-panels" aria-live="polite">
     <div class="stage-panel active" data-visual="intro">
       <h3>What this report answers</h3>
       <p>Every chapter serves one of these</p>
@@ -157,7 +159,7 @@
 
     <div class="stage-panel" data-visual="explorer">
       <h3>Property space</h3>
-      <p>Ashby-style comparison below</p>
+      <p>Families cluster; the gaps are real</p>
       <svg class="stage-svg" viewBox="0 0 200 150" role="img" aria-label="Log log property map sketch">
         <line class="svg-axis" x1="36" y1="20" x2="36" y2="120" />
         <line class="svg-axis" x1="36" y1="120" x2="180" y2="120" />
@@ -360,15 +362,16 @@
     </div>
 
     <div class="stage-panel" data-visual="family">
-      <h3>Family chapter</h3>
-      <p>Deep dive</p>
-      <div class="stage-fig">Mechanisms · subclasses · scale</div>
+      <h3>One family, close up</h3>
+      <p>Mechanism, then subclasses, then scale</p>
+      <div class="stage-fig">What it does · how it fails · what it costs</div>
     </div>
 
     <div class="stage-panel" data-visual="placeholder">
-      <h3>Stage</h3>
-      <p>Visual for this chapter</p>
-      <div class="stage-fig">Infographic placeholder</div>
+      <h3>The Limits of Matter</h3>
+      <p>Every material runs into something</p>
+      <div class="stage-fig">Load · heat · transport · time</div>
+    </div>
     </div>
   </div>
 </div>

@@ -5,6 +5,7 @@ const onHome = path === "/";
 const isBackground = ["/background", "/field", "/methods", "/timeline"].includes(path);
 ---
 
+<span class="nav-sentinel" aria-hidden="true"></span>
 <nav class="report-nav" aria-label="Primary">
   <div class="report-nav-inner">
     <a class="report-brand" href="/">
@@ -30,3 +31,17 @@ const isBackground = ["/background", "/field", "/methods", "/timeline"].includes
     </div>
   </div>
 </nav>
+
+<script is:inline>
+  (function () {
+    var sentinel = document.querySelector(".nav-sentinel");
+    var nav = document.querySelector(".report-nav");
+    if (!sentinel || !nav || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(
+      function (entries) {
+        nav.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+      },
+      { threshold: 0 }
+    ).observe(sentinel);
+  })();
+</script>

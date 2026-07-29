@@ -5,7 +5,7 @@ tocLabel: Structure & properties
 order: 3
 visual: structure
 status: published
-takeaways: "Processing writes structure; structure sets stiffness, strength, toughness, conductivity, and more; performance is those properties under real loads, temperature, chemistry, and time. Stiffness ≠ strength ≠ toughness. Bonding sets ceilings; most engineering gains inside those ceilings are structural control — grains, precipitates, fibers, interfaces."
+takeaways: "Processing writes structure; structure sets stiffness, strength, toughness, conductivity, and more; performance is those properties under real loads, temperature, chemistry, and time. Stiffness ≠ strength ≠ toughness. Bonding sets ceilings; most engineering gains inside those ceilings come from structural control: grains, precipitates, fibers, interfaces."
 summary: The process–structure–property–performance chain.
 ---
 
@@ -31,10 +31,10 @@ The field’s organizing diagram is simple and still the best thinking tool avai
 
 ### Families in one glance
 
-- **Metals** — often ductile because dislocations move; strengthen by impeding that motion.  
-- **Ceramics** — stiff, hard, heat-resistant; crack-sensitive.  
-- **Polymers** — light, formable; softer, lower temperature limits.  
-- **Composites** — architecture as property: put stiff fibers on the load path.
+- **Metals**: often ductile because dislocations move; strengthen by impeding that motion.  
+- **Ceramics**: stiff, hard, heat-resistant, crack-sensitive.  
+- **Polymers**: light and formable, but softer, with lower temperature limits.  
+- **Composites**: architecture as property. Put stiff fibers on the load path.
 
 ### Material indices (preview)
 
@@ -47,6 +47,6 @@ The [property explorer](/tools/explorer/) plots real materials so those trade-of
 
 ### Related records
 
-- [Graphene](/materials/graphene) — near-ideal nanoscale strength story  
-- [Silicon carbide](/materials/sic) — structural + electronic roles  
-- [Dyneema / UHMWPE fiber](/materials/dyneema) — polymer fiber extreme  
+- [Graphene](/materials/graphene): near-ideal nanoscale strength  
+- [Silicon carbide](/materials/sic): structural and electronic roles at once  
+- [Dyneema / UHMWPE fiber](/materials/dyneema): what alignment alone is worth  

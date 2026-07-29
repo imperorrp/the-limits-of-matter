@@ -58,7 +58,7 @@ export default function SpecPanel({ material: mt }: Props) {
       </a>
 
       <p className="spec-note">
-        RECORD {recordNo} / {MATERIALS.length} · INDICATIVE — NOT DESIGN ALLOWABLES
+        RECORD {recordNo} / {MATERIALS.length} · INDICATIVE, NOT DESIGN ALLOWABLES
       </p>
     </aside>
   );

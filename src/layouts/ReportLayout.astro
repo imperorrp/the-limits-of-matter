@@ -15,7 +15,6 @@ interface Props {
 const { title, description, ogPath = "/" } = Astro.props;
 const site = Astro.site?.href?.replace(/\/$/, "") ?? "";
 const canonical = site ? `${site}${ogPath}` : undefined;
-const REV = "1.0";
 ---
 
 <!doctype html>
@@ -47,6 +46,9 @@ const REV = "1.0";
       const stored = localStorage.getItem("lom-theme");
       if (stored) document.documentElement.setAttribute("data-theme", stored);
       else document.documentElement.setAttribute("data-theme", "light");
+      // Marks that scripting is available. Anything that starts hidden and is
+      // revealed by JS keys off this, so the no-JS render stays complete.
+      document.documentElement.classList.add("js");
     </script>
   </head>
   <body class="report-body">
@@ -58,8 +60,8 @@ const REV = "1.0";
         <div class="footer-col">
           <p class="footer-brand">The Limits of Matter</p>
           <p class="footer-tagline">
-            A free, independent report on engineering materials — how they work, why they fail, and
-            what they cost.
+            A free, independent report on the materials everything physical is built from: how they
+            work, why they fail, and what they cost.
           </p>
         </div>
         <div class="footer-col">
@@ -83,14 +85,16 @@ const REV = "1.0";
         </div>
         <div class="footer-col">
           <p class="footer-head">This site</p>
-          <a href="/about">About &amp; how to read it</a>
-          <a href="/about#how-much-to-trust-the-numbers">About the numbers</a>
+          <a href="/about">What this is</a>
+          <a href="/about#how-much-to-trust-the-numbers">How much to trust the numbers</a>
           <span class="footer-static">Print or save as PDF: Ctrl/Cmd+P</span>
         </div>
       </div>
       <p class="footer-fine">
-        Version {REV} · Values are indicative teaching figures, not design allowables · Format
-        inspired by <a href="https://humanityslastmachine.com" rel="noopener">Humanity's Last Machine</a>
+        Every number here is chosen to build intuition, not to size a part. Format borrowed from <a
+          href="https://humanityslastmachine.com"
+          rel="noopener">Humanity's Last Machine</a
+        >.
       </p>
     </footer>
     <script is:inline>
@@ -98,8 +102,12 @@ const REV = "1.0";
         const root = document.documentElement;
         const current = root.getAttribute("data-theme") || "light";
         const next = current === "dark" ? "light" : "dark";
+        // Fade the colour change, then take the transition back off so it
+        // never interferes with ordinary hover and focus work.
+        root.classList.add("theme-anim");
         root.setAttribute("data-theme", next);
         localStorage.setItem("lom-theme", next);
+        window.setTimeout(() => root.classList.remove("theme-anim"), 260);
       });
     </script>
   </body>

@@ -31,7 +31,7 @@ const readingMinutes = 50;
       <p class="lom-hero-kicker">An interactive report on materials science</p>
       <h1 class="lom-hero-title">The Limits of Matter</h1>
       <p class="lom-hero-deck">
-        How engineering materials actually work — and what stops them.
+        How engineering materials work, and what stops them.
       </p>
       <p class="lom-hero-body">
         Almost every machine that doesn't exist yet is waiting on a material. This is a guided tour
@@ -108,16 +108,17 @@ const readingMinutes = 50;
         in ten seconds, then teaches the mechanism underneath.
       </p>
       <aside class="trust-banner" aria-label="Data trust note">
-        <strong>About the numbers.</strong> Property values here are for intuition and teaching —
-        not design allowables or supplier certificates. Supply shares are orientation ranges from
-        public mineral reporting. See <a href="#sources">Sources</a> and <a href="/about">About</a>.
+        <strong>About the numbers.</strong> Property values here are chosen to build intuition and
+        to place materials correctly against each other. They are not design allowables or supplier
+        certificates. Supply shares are orientation ranges from public mineral reporting. More on
+        this in <a href="#sources">Sources</a> and <a href="/about">About</a>.
       </aside>
       <div class="report-questions">
         <p>This report answers three questions</p>
         <ol>
           <li>How do the core material systems actually work?</li>
           <li>Where do the real engineering trade-offs sit?</li>
-          <li>What is expensive or hard to scale — and what gets cheaper with volume?</li>
+          <li>What is expensive or hard to scale, and what gets cheaper with volume?</li>
         </ol>
       </div>
 
@@ -129,7 +130,8 @@ const readingMinutes = 50;
             data-visual-section={entry.data.visual}
           >
             <p class="report-chapter-meta">
-              Chapter {String(entry.data.order).padStart(2, "0")}
+              <span class="sr-only">Chapter </span>
+              <span class="chapter-num">{String(entry.data.order).padStart(2, "0")}</span>
               {entry.data.status !== "published" && (
                 <span class={`chapter-status ${entry.data.status}`}>{entry.data.status}</span>
               )}
@@ -147,25 +149,25 @@ const readingMinutes = 50;
       }
 
       <aside class="report-endcap">
-        <p class="report-endcap-kicker">End of the report</p>
-        <h2>Now go take it apart</h2>
+        <p class="report-endcap-kicker">End of the chapters</p>
+        <h2>Go and look for yourself</h2>
         <p>
-          Four interactive tools sit alongside these chapters — each on its own page, with room to
-          work.
+          Reading about a property space is not the same as pushing points around one. Four things
+          you can handle rather than read:
         </p>
         <ul class="report-endcap-list">
           {
             TOOLS.map((t) => (
               <li>
-                <a href={t.href}>{t.name}</a> — {t.tagline}
+                <a href={t.href}>{t.name}</a>. {t.tagline}
               </li>
             ))
           }
         </ul>
         <p class="report-endcap-more">
-          Or browse <a href="/materials/">all {recordCount} material records</a>, or read the
-          <a href="/background/">background pages</a> — what the discipline contains, how its work
-          gets done, and how it got here.
+          Every material named above has a record of its own, and <a href="/materials/">all {recordCount}
+          are here</a>. For the field around the materials, what it studies and how it got here,
+          start with the <a href="/background/">background pages</a>.
         </p>
       </aside>
     </div>

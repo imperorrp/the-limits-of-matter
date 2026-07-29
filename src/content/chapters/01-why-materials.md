@@ -5,7 +5,7 @@ tocLabel: Why materials
 order: 1
 visual: why
 status: published
-takeaways: "Physical products are limited by solids: load, heat, conduction, lifetime, and makeability at a price. A turbine blade, battery electrode, phone shell, and silicon wafer are different jobs — each is a materials problem. Geometry and software matter; they do not erase melting points, cracks, diffusion, or defects."
+takeaways: "Physical products are limited by solids: load, heat, conduction, lifetime, and makeability at a price. A turbine blade, battery electrode, phone shell, and silicon wafer are different jobs, and each one is a materials problem. Geometry and software matter; they do not erase melting points, cracks, diffusion, or defects."
 summary: Machines as materials problems.
 ---
 
@@ -21,11 +21,11 @@ In each case the design is limited by **matter**:
 | Time | Fatigue cracks, creep, corrosion, capacity fade |
 | Make & buy | Process yield, dual source, inspection |
 
-Materials science connects those limits to **internal structure** — often invisible without instruments — and to the **processes** that create that structure.
+Materials science connects those limits to **internal structure**, usually invisible without instruments, and to the **processes** that create that structure.
 
 ### Related records
 
-- [Inconel 718](/materials/in718) — hot-section nickel alloy  
-- [Silicon](/materials/silicon) — electronic-grade crystal  
-- [CFRP](/materials/cfrp) — structural composite  
-- [Ti-6Al-4V](/materials/ti64) — aerospace workhorse  
+- [Inconel 718](/materials/in718): hot-section nickel alloy  
+- [Silicon](/materials/silicon): electronic-grade crystal  
+- [CFRP](/materials/cfrp): structural composite  
+- [Ti-6Al-4V](/materials/ti64): aerospace workhorse  

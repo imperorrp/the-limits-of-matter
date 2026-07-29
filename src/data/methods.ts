@@ -8,7 +8,7 @@ export interface MethodStage {
   failureModes: string[];
 }
 
-/** The materials development pipeline — lab to something you can buy. */
+/** The materials development pipeline: lab to something you can buy. */
 export const PIPELINE: MethodStage[] = [
   {
     id: "define",
@@ -35,10 +35,10 @@ export const PIPELINE: MethodStage[] = [
     detail:
       "Synthesis routes span melt solidification, powder metallurgy, CVD/PVT crystal growth, sol–gel, electrodeposition, additive manufacturing, and mechanical alloying. Each imprints defects, texture, residual stress, and phase distribution. Two samples with the same nominal chemistry can differ by 2× in strength depending on heat treatment alone.",
     techniques: [
-      { name: "Melting & casting", what: "VIM, VAR, ESR — cleanliness for fatigue-critical metals" },
-      { name: "Powder routes", what: "Atomization, HIP, sintering — near-net shape ceramics & superalloys" },
-      { name: "Vapor growth", what: "CVD, PVD, MBE, PVT — films and semiconductor crystals" },
-      { name: "Deformation processing", what: "Rolling, forging, extrusion — texture and grain refinement" },
+      { name: "Melting & casting", what: "VIM, VAR and ESR, chasing the cleanliness fatigue-critical metals need" },
+      { name: "Powder routes", what: "Atomization, HIP and sintering, for near-net-shape ceramics and superalloys" },
+      { name: "Vapor growth", what: "CVD, PVD, MBE and PVT, for films and semiconductor crystals" },
+      { name: "Deformation processing", what: "Rolling, forging and extrusion, which set texture and refine grains" },
     ],
     failureModes: [
       "Lab batch that cannot be enlarged without property collapse",
@@ -51,12 +51,12 @@ export const PIPELINE: MethodStage[] = [
     title: "See the structure",
     summary: "Characterization answers: what did we actually make? Phases, defects, interfaces, chemistry at the relevant length scale.",
     detail:
-      "Materials science is hierarchical: electrons → unit cell → defects → grains → components. Tools are matched to scale — XRD for phases, SEM/TEM for microstructure, APT for atomic chemistry, EBSD for orientation, AFM for surfaces, spectroscopy for bonding and electronic structure.",
+      "Materials science is hierarchical: electrons → unit cell → defects → grains → components. Tools are matched to scale: XRD for phases, SEM/TEM for microstructure, APT for atomic chemistry, EBSD for orientation, AFM for surfaces, spectroscopy for bonding and electronic structure.",
     techniques: [
-      { name: "Diffraction", what: "XRD, neutron, electron — crystal structure & residual stress" },
-      { name: "Microscopy", what: "Optical, SEM, TEM, STEM — morphology and defects" },
-      { name: "Spectroscopy", what: "EDS, XPS, Raman, EELS — chemistry and bonding" },
-      { name: "Tomography", what: "X-ray CT, serial section — 3D damage and porosity" },
+      { name: "Diffraction", what: "XRD, neutron and electron, reading crystal structure and residual stress" },
+      { name: "Microscopy", what: "Optical, SEM, TEM and STEM, reading morphology and defects" },
+      { name: "Spectroscopy", what: "EDS, XPS, Raman and EELS, reading chemistry and bonding" },
+      { name: "Tomography", what: "X-ray CT and serial sectioning, mapping damage and porosity in 3D" },
     ],
     failureModes: [
       "Reporting bulk chemistry while the failure is interfacial",
@@ -67,9 +67,9 @@ export const PIPELINE: MethodStage[] = [
     id: "test",
     n: "04",
     title: "Test the property",
-    summary: "Mechanical, thermal, electrical, magnetic, chemical — under conditions that resemble service, not just a convenient lab standard.",
+    summary: "Mechanical, thermal, electrical, magnetic and chemical, run under conditions that resemble service rather than a convenient lab standard.",
     detail:
-      "A tensile curve is the beginning, not the end. Creep, fatigue, fracture toughness, wear, corrosion, dielectric breakdown, critical current, thermal conductivity — each has standards (ASTM, ISO) and each has traps (sample size effects, surface finish, loading rate, environment).",
+      "A tensile curve is the beginning, not the end. Creep, fatigue, fracture toughness, wear, corrosion, dielectric breakdown, critical current, thermal conductivity. Each has its standards (ASTM, ISO) and each has its traps (sample size effects, surface finish, loading rate, environment).",
     techniques: [
       { name: "Mechanical", what: "Tension, compression, hardness, fatigue, fracture (KIc, J)" },
       { name: "Thermal", what: "DSC, TGA, dilatometry, laser flash conductivity, max service tests" },
@@ -87,7 +87,7 @@ export const PIPELINE: MethodStage[] = [
     title: "Model & iterate",
     summary: "Theory and computation close the loop: predict phases, suggest compositions, explain failures, design the next experiment.",
     detail:
-      "CALPHAD predicts equilibrium phases; DFT estimates formation energies and elastic tensors; crystal plasticity and fracture models link microstructure to continuum response; machine learning accelerates search — when trained on trustworthy data. Models without experimental falsification become folklore with better fonts.",
+      "CALPHAD predicts equilibrium phases; DFT estimates formation energies and elastic tensors; crystal plasticity and fracture models link microstructure to continuum response; machine learning accelerates search, provided it was trained on trustworthy data. Models without experimental falsification become folklore with better fonts.",
     techniques: [
       { name: "Thermodynamics", what: "CALPHAD databases, phase stability" },
       { name: "Electronic structure", what: "DFT for crystals, defects, surfaces" },
@@ -105,11 +105,11 @@ export const PIPELINE: MethodStage[] = [
     title: "Scale, qualify, buy",
     summary: "The last mile is often the hardest: yield, cost, standards, supply chain, and twenty years of trust.",
     detail:
-      "Aerospace and nuclear materials live under qualification regimes that dwarf the cost of the first lab heat. Even consumer alloys need statistical process control, nondestructive inspection, and scrap economics. A record in Nature is a hypothesis about industry — not an SKU.",
+      "Aerospace and nuclear materials live under qualification regimes that dwarf the cost of the first lab heat. Even consumer alloys need statistical process control, nondestructive inspection, and scrap economics. A record in Nature is a hypothesis about industry, not an SKU.",
     techniques: [
       { name: "Process scale-up", what: "Pilot melts, continuous casting, wafer diameter jumps" },
       { name: "Qualification", what: "Allowables, design curves, pedigree paperwork" },
-      { name: "NDE", what: "Ultrasound, radiography, eddy current — find defects without breaking parts" },
+      { name: "NDE", what: "Ultrasound, radiography and eddy current, finding defects without breaking parts" },
       { name: "Supply chain", what: "Ore → refined intermediate → mill product → part" },
     ],
     failureModes: [

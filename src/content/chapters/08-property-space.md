@@ -5,13 +5,15 @@ tocLabel: Property space
 order: 8
 visual: explorer
 status: published
-takeaways: "Ashby-style charts place materials in log–log property space so families and trade-offs become visible. Material indices turn a design job into a direction on that map. Use the explorer below to click real records — values are indicative. Selection is never one axis: joinability, cost, temperature, and supply always return."
-summary: How to read comparative maps and use the explorer.
+takeaways: "Ashby-style charts place materials in log–log property space so families and trade-offs become visible. Material indices turn a design job into a direction on that map. Click through real records in the property explorer; the values are indicative. Selection is never one axis: joinability, cost, temperature, and supply always return."
+summary: How to read a comparative property map.
 ---
 
-Engineers compare materials on charts with logarithmic axes — often called **Ashby charts**. Each point is a material. Clusters are families (metals, polymers, ceramics, composites, fibers, frontier forms). Guide lines of constant performance (for example constant **σ/ρ**) show which direction “better for this design” actually points.
+Engineers compare materials on charts with logarithmic axes, often called **Ashby charts**. Each point is a material. Clusters are families (metals, polymers, ceramics, composites, fibers, frontier forms). Guide lines of constant performance (for example constant **σ/ρ**) show which direction “better for this design” actually points.
 
-### How to use the instrument
+### How to read one
+
+The [property explorer](/tools/explorer/) plots the 24 structural records in this report. Four habits make it useful:
 
 1. Pick an axis pair (strength–density, modulus–density, strength–temperature).  
 2. Notice **families** as clouds, not single heroes.  

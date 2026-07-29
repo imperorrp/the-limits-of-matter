@@ -155,7 +155,9 @@ const recordNo = String(idx + 1).padStart(2, "0");
                   <span class="strip-track"><span class="strip-dot" style={`left: ${s.pct}%`}></span></span>
                 </div>
               ))}
-              <p class="strip-note">log position across the 24 structural records, per property</p>
+              <p class="strip-note">
+                where this material sits among the 24 structural records, on a log scale
+              </p>
             </div>
           )}
 
@@ -175,7 +177,7 @@ const recordNo = String(idx + 1).padStart(2, "0");
                 </li>
               ))}
             </ul>
-            <p class="d-lookup-note">Searches for “{searchTerm}”, not endorsements of any single result.</p>
+            <p class="d-lookup-note">Each one runs a search for “{searchTerm}”. Judge the results yourself.</p>
           </div>
 
           {refs && refs.length > 0 && (
@@ -187,15 +189,15 @@ const recordNo = String(idx + 1).padStart(2, "0");
                 ))}
               </ul>
               <p class="d-lookup-note">
-                Handbooks and papers behind these values. Most are paywalled or print-only — listed
-                so the claim is traceable, not because they are one click away.
+                The handbooks and papers behind these values. Most are paywalled or print-only.
+                They are listed so the claim can be traced, not because they are one click away.
               </p>
             </div>
           )}
 
           <p class="spec-note">
-            Indicative values for intuition — not design allowables.
-            <a href="/#sources">See Sources</a>.
+            Indicative values, not design allowables.
+            <a href="/#sources">More on the numbers</a>.
           </p>
         </aside>
       </div>

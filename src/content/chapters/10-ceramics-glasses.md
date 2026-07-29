@@ -5,7 +5,7 @@ tocLabel: Ceramics & glasses
 order: 10
 visual: ceramics
 status: published
-takeaways: "Ceramics are stiff, hard, and often heat- or wear-resistant, but crack-sensitive—design is about flaws, not only average strength. Structural grades are usually powder-processed and sintered; electronic and optical grades may be single crystals. Glasses are amorphous silicates (and others) with formability as the superpower. SiC, oxides, and ultra-high-temperature ceramics each own different temperature and environment niches."
+takeaways: "Ceramics are stiff, hard, and often heat- or wear-resistant, but crack-sensitive, so design is about flaws rather than average strength. Structural grades are usually powder-processed and sintered; electronic and optical grades may be single crystals. Glasses are amorphous silicates (and others) with formability as the superpower. SiC, oxides, and ultra-high-temperature ceramics each own different temperature and environment niches."
 summary: Structural and functional ceramics; flaw-sensitive design.
 ---
 
@@ -38,10 +38,10 @@ Flexural strength is common (tension is hard on brittle samples). Fracture tough
 
 ### Reading a brittle strength number
 
-A ceramic does not have "a" strength. It has a distribution, because failure starts at whichever flaw is worst — and a bigger part contains more chances to hold a bad one. Two consequences follow, and both bite in practice:
+A ceramic does not have "a" strength. It has a distribution, because failure starts at whichever flaw is worst, and a bigger part holds more chances of containing a bad one. Two consequences follow, and both bite in practice:
 
 - **Strength falls as volume rises.** A bend bar tested in the lab stresses a few cubic millimetres. A furnace tube stresses litres. Scaling the bar's number onto the tube is the classic way to lose a part.
-- **Scatter is a material property.** The Weibull modulus *m* describes how tight the distribution is — roughly 5–15 for typical structural ceramics, where a well-behaved metal effectively has no equivalent worry. Low *m* means design to a low percentile, not to the mean.
+- **Scatter is a material property.** The Weibull modulus *m* describes how tight the distribution is, roughly 5–15 for typical structural ceramics, where a well-behaved metal effectively has no equivalent worry. Low *m* means design to a low percentile, not to the mean.
 
 **Proof testing** is the honest response: load every part above its service stress, and the ones that survive have demonstrably no flaw larger than that stress implies. You buy reliability by deliberately breaking some inventory.
 
@@ -59,7 +59,7 @@ Ion-exchanged cover glass is the everyday case: swapping smaller sodium for larg
 
 ### Cost and scale
 
-The powder is rarely the expensive part — **the firing is**. Sintering a dense oxide runs hours near 1,450 °C; hot-pressing boron carbide or a UHTC means a batch cycle above 2,000 °C with a press tied up for the duration. That is why armor plate and hafnium carbide parts cost what they do while dental zirconia, which sinters comparatively low and in volume, does not.
+The powder is rarely the expensive part. **The firing is.** Sintering a dense oxide runs hours near 1,450 °C; hot-pressing boron carbide or a UHTC means a batch cycle above 2,000 °C with a press tied up for the duration. That is why armor plate and hafnium carbide parts cost what they do while dental zirconia, which sinters comparatively low and in volume, does not.
 
 Two practical rules follow. **Shape before firing**, because machining a sintered ceramic requires diamond tooling and can cost more than the blank. And **batch beats bespoke**: processes that fill a kiln (pressureless sintering) scale down the cost curve in a way that press-per-part routes never will.
 

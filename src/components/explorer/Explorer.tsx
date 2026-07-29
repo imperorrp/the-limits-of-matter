@@ -106,7 +106,7 @@ export default function Explorer() {
           ))}
         </div>
 
-        <div className="legend" aria-label="Material families — click to hide or show">
+        <div className="legend" aria-label="Material families, click to hide or show">
           {FAMILIES.map((f, i) => (
             <button
               className={`li${hiddenFams.includes(i) ? " off" : ""}`}

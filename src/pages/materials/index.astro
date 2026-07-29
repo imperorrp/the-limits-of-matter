@@ -26,9 +26,9 @@ const total = MATERIALS.length + FRONTIER_SYSTEMS.length;
         ceiling it runs into, how it's made, and what drives its cost. Click any row.
       </p>
       <p class="records-note">
-        Numbers are <strong>indicative</strong> engineering values for building intuition — not
-        design allowables. Strength is quoted as yield, tensile, or flexural as appropriate to the
-        material, which is noted on each record.
+        Numbers are <strong>indicative</strong> engineering values, chosen to build intuition rather
+        than to size a part. Strength is quoted as yield, tensile, or flexural depending on the
+        material, and each record says which.
       </p>
     </header>
 
@@ -43,9 +43,9 @@ const total = MATERIALS.length + FRONTIER_SYSTEMS.length;
 
       {
         byFamily.map((fam) => (
-          <div class="records-family">
+          <div class="records-family" style={`--fam: var(--fam${fam.index})`}>
             <h3 class="records-family-name">
-              <span class="records-sw" style={`background: var(--fam${fam.index})`} />
+              <span class="records-sw" />
               {fam.name}
               <span class="records-count">{fam.items.length}</span>
             </h3>
@@ -88,9 +88,9 @@ const total = MATERIALS.length + FRONTIER_SYSTEMS.length;
       <div class="records-group-head">
         <h2>Functional systems</h2>
         <p>
-          Materials chosen for what they <em>do</em> rather than what they hold up — switching
-          current, carrying it without loss, storing a magnetic field, or holding a molecule. They
-          don't belong on a strength chart, so each leads with the number that actually matters.
+          Materials chosen for what they <em>do</em> rather than what they hold up: switching
+          current, carrying it without loss, storing a magnetic field, holding a molecule. Strength
+          is beside the point for these, so each one leads with the number that actually decides it.
         </p>
       </div>
       <div class="fn-records">

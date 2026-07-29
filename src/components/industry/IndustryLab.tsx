@@ -123,7 +123,7 @@ export default function IndustryLab() {
             <ul>
               {POLICY.map((p) => (
                 <li key={p.name}>
-                  <strong>{p.name}</strong> · {p.jurisdiction} — {p.summary}
+                  <strong>{p.name}</strong> · {p.jurisdiction}. {p.summary}
                 </li>
               ))}
             </ul>
@@ -201,7 +201,7 @@ export default function IndustryLab() {
                   <a href={d.href} target="_blank" rel="noopener noreferrer">
                     {d.name}
                   </a>
-                  <span> — {d.desc}</span>
+                  <span>. {d.desc}</span>
                 </li>
               ))}
             </ul>
@@ -214,7 +214,7 @@ export default function IndustryLab() {
                   <a href={d.href} target="_blank" rel="noopener noreferrer">
                     {d.name}
                   </a>
-                  <span> — {d.desc}</span>
+                  <span>. {d.desc}</span>
                 </li>
               ))}
             </ul>

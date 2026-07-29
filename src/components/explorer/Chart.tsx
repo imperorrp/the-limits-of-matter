@@ -19,7 +19,7 @@ interface AxisPair {
   name: string;
   x: AxisDef;
   y: AxisDef;
-  /** guide line y = slope * x in data units, with a label — or null */
+  /** guide line y = slope * x in data units, with a label, or null */
   guide: { slope: number; label: string; atX: number } | null;
   /** render direct point labels (offsets are tuned per pair) */
   directLabels: boolean;
@@ -33,7 +33,7 @@ const DENSITY_AXIS: AxisDef = {
   max: 18,
   ticks: [0.1, 0.3, 1, 3, 10],
   tickLabel: String,
-  title: "DENSITY ρ — g/cm³ (LOG)",
+  title: "DENSITY ρ · g/cm³ (LOG)",
   short: (m) => `ρ ${m.rho} g/cm³`,
 };
 
@@ -43,7 +43,7 @@ const STRENGTH_AXIS: AxisDef = {
   max: 400000,
   ticks: [1, 10, 100, 1000, 10000, 100000],
   tickLabel: compact,
-  title: "STRENGTH σ — MPa (LOG)",
+  title: "STRENGTH σ · MPa (LOG)",
   short: (m) => `σ ${fmt(m.sigma)} MPa · ${m.sigType}`,
 };
 
@@ -66,7 +66,7 @@ export const AXIS_PAIRS: AxisPair[] = [
       max: 3000,
       ticks: [0.01, 0.1, 1, 10, 100, 1000],
       tickLabel: compact,
-      title: "MODULUS E — GPa (LOG)",
+      title: "MODULUS E · GPa (LOG)",
       short: (m) => `E ${fmt(m.E)} GPa`,
     },
     guide: { slope: 25.5, label: "E/ρ OF STEEL", atX: 0.32 },
@@ -81,7 +81,7 @@ export const AXIS_PAIRS: AxisPair[] = [
       max: 3500,
       ticks: [100, 300, 1000, 3000],
       tickLabel: (v) => fmt(v),
-      title: "MAX SERVICE TEMPERATURE — °C (LOG)",
+      title: "MAX SERVICE TEMPERATURE · °C (LOG)",
       short: (m) => `≈${fmt(m.tmax)} °C max service`,
     },
     y: STRENGTH_AXIS,
@@ -235,7 +235,7 @@ export default function Chart({ axisPair, hiddenFams, selectedId, onSelect }: Pr
                 r={16}
                 tabIndex={0}
                 role="button"
-                aria-label={`${mt.name} — ${FAMILIES[mt.fam].name}. ${pair.x.short(mt)}, ${pair.y.short(mt)}.`}
+                aria-label={`${mt.name}, ${FAMILIES[mt.fam].name}. ${pair.x.short(mt)}, ${pair.y.short(mt)}.`}
                 onPointerEnter={() => setTooltip({ material: mt, cx, cy })}
                 onPointerLeave={() => setTooltip(null)}
                 onFocus={() => setTooltip({ material: mt, cx, cy })}

@@ -5,7 +5,7 @@ tocLabel: Processing
 order: 5
 visual: process
 status: published
-takeaways: "Processing writes structure. Metals: melt, clean, work, heat-treat. Ceramics: powder and sinter. Semiconductors: grow crystals and layers at extreme purity. Polymers: polymerize and shape. Composites: place fibers and cure. A ‘new material’ in industry is often a new process window — repeatable, inspectable, joinable — not only a new formula on a slide."
+takeaways: "Processing writes structure. Metals: melt, clean, work, heat-treat. Ceramics: powder and sinter. Semiconductors: grow crystals and layers at extreme purity. Polymers: polymerize and shape. Composites: place fibers and cure. A ‘new material’ in industry is usually a new process window that is repeatable, inspectable and joinable, not a new formula on a slide."
 summary: Processing families and what each imprints.
 ---
 
@@ -37,7 +37,7 @@ Continuous-fiber laminates put stiff fibers on the load path. Layup design, resi
 
 ### Additive manufacturing
 
-Powerful for complex shapes. The microstructure and defects it leaves still face the same property requirements as conventional routes — plus new inspection problems.
+Powerful for complex shapes. The microstructure and defects it leaves still face the same property requirements as conventional routes, plus new inspection problems.
 
 ### The industrial punchline
 
@@ -45,7 +45,7 @@ A composition that cannot be melted cleanly, joined, inspected, or dual-sourced 
 
 ### Related records
 
-- [Ti-6Al-4V](/materials/ti64) — Kroll sponge → forge/print  
-- [Inconel 718](/materials/in718) — triple-melt pedigree culture  
-- [BMG / Vitreloy](/materials/bmg) — castability vs oxygen sensitivity  
-- [SiC](/materials/sic) — sintered vs semiconductor crystal growth  
+- [Ti-6Al-4V](/materials/ti64): Kroll sponge → forge or print  
+- [Inconel 718](/materials/in718): triple-melt pedigree culture  
+- [BMG / Vitreloy](/materials/bmg): castability vs oxygen sensitivity  
+- [SiC](/materials/sic): sintered vs semiconductor crystal growth  

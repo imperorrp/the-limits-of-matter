@@ -5,7 +5,7 @@ import { PIPELINE, TEST_FAMILIES } from "../data/methods";
 
 <ReportLayout
   title="From idea to part — The Limits of Matter"
-  description="The six stages between a hunch and something you can buy: define, make, characterize, test, model, and scale — with the techniques used and the ways each stage fails."
+  description="The six stages between a hunch and something you can buy: define, make, characterize, test, model, and scale. What each stage involves, and how each one fails."
   ogPath="/methods/"
 >
   <main class="bg-page" id="main-content">
@@ -21,7 +21,7 @@ import { PIPELINE, TEST_FAMILIES } from "../data/methods";
         <p class="bg-lede">
           A laboratory result and an industrial component sit at opposite ends of a long, mostly
           invisible process. These are the six stages in between. Each has its own toolkit and its
-          own characteristic way of going wrong — and most promising materials die at stage six, not
+          own characteristic way of going wrong. Most promising materials die at stage six, not
           stage one.
         </p>
       </header>
@@ -93,9 +93,9 @@ import { PIPELINE, TEST_FAMILIES } from "../data/methods";
       </section>
 
       <p class="bg-related">
-        Read further in the report: <a href="/#process">How materials are made</a>,
-        <a href="/#testing">How materials are tested</a>, and
-        <a href="/#scale">From lab to product</a>.
+        Read further in the report: <a href="/#process">How materials are made</a>, <a
+          href="/#testing">How materials are tested</a
+        >, and <a href="/#scale">From lab to product</a>.
       </p>
 
       <nav class="bg-next">
@@ -104,4 +104,24 @@ import { PIPELINE, TEST_FAMILIES } from "../data/methods";
       </nav>
     </div>
   </main>
+
+  <script is:inline>
+    (function () {
+      var items = document.querySelectorAll(".pipeline .stage");
+      if (!items.length || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-drawn");
+            io.unobserve(e.target);
+          });
+        },
+        { rootMargin: "0px 0px -20% 0px" }
+      );
+      items.forEach(function (el) {
+        io.observe(el);
+      });
+    })();
+  </script>
 </ReportLayout>

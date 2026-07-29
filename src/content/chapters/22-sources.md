@@ -5,7 +5,7 @@ tocLabel: Sources
 order: 22
 visual: sources
 status: published
-takeaways: "Numbers on this site are indicative unless marked otherwise — for intuition, not design allowables. Structural property sketches draw on handbook culture (ASM, MatWeb-class datasheets) and well-known primary papers for frontier claims. Supply shares are orientation ranges from public mineral reporting. Prefer primary sources for decisions; use this report to know what to ask."
+takeaways: "Numbers on this site are indicative unless marked otherwise: for intuition, not for design allowables. Structural property sketches draw on handbook culture (ASM, MatWeb-class datasheets) and well-known primary papers for frontier claims. Supply shares are orientation ranges from public mineral reporting. Prefer primary sources for decisions; use this report to know what to ask."
 summary: Trust, citations posture, outbound links.
 ---
 
@@ -43,7 +43,7 @@ summary: Trust, citations posture, outbound links.
 
 **Form inspiration (interactive report craft)**
 
-- [Humanity’s Last Machine](https://humanityslastmachine.com) — component-level deep dive structure and takeaways discipline (humanoid hardware, not materials content).  
+- [Humanity’s Last Machine](https://humanityslastmachine.com): component-level deep dive structure and takeaways discipline (humanoid hardware, not materials content).  
 
 ### Frontier pointers (examples cited in records)
 

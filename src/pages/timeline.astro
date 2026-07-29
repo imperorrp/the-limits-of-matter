@@ -12,8 +12,8 @@ const nameFor = (id: string) =>
 const ERA_ORDER: TimelineEvent["era"][] = ["ancient", "industrial", "modern", "frontier"];
 
 const ERA_BLURB: Record<TimelineEvent["era"], string> = {
-  ancient: "Control without explanation — recipes that worked, passed down by hand.",
-  industrial: "Scale, then theory. Processes got cheap, and then we learned why they worked.",
+  ancient: "Control without explanation. Recipes that worked, passed from hand to hand.",
+  industrial: "Scale first, theory second. Processes got cheap, and then we learned why they worked.",
   modern: "The lattice becomes visible, and materials science separates from metallurgy.",
   frontier: "Records fall faster than products ship. The gap between the two becomes the story.",
 };
@@ -28,7 +28,7 @@ const grouped = ERA_ORDER.map((era) => ({
 
 <ReportLayout
   title="Timeline — The Limits of Matter"
-  description="From bronze to wide-bandgap power electronics: the moments when humans gained a new handle on matter, and how long each took to reach a product."
+  description="From bronze to wide-bandgap power electronics: every moment we got a new handle on matter, and how long each one took to reach a product."
   ogPath="/timeline/"
 >
   <main class="bg-page" id="main-content">
@@ -42,9 +42,9 @@ const grouped = ERA_ORDER.map((era) => ({
         <p class="instrument-eyebrow">How we got here</p>
         <h1>Five thousand years of getting better at matter</h1>
         <p class="bg-lede">
-          Materials progress is not a smooth climb. It arrives in bursts, each one a new handle on
-          matter — a new composition to vary, a new structure to see, a new process to control. The
-          recurring lesson, visible all the way down this page, is that discovering something and
+          Materials progress is not a smooth climb. It arrives in bursts, and each burst is a new
+          handle on matter: a new composition to vary, a new structure to see, a new process to
+          control. The lesson that repeats, century after century, is that discovering something and
           being able to buy it are separated by decades.
         </p>
       </header>
@@ -90,8 +90,9 @@ const grouped = ERA_ORDER.map((era) => ({
       }
 
       <p class="bg-related">
-        The pattern this page keeps showing — a record, then a long wait for a product — is the
-        subject of <a href="/#scale">From lab to product</a> in the report.
+        That gap, between a record set in a laboratory and a part you can order, is the subject of <a
+          href="/#scale">From lab to product</a
+        >.
       </p>
 
       <nav class="bg-next">
@@ -100,4 +101,24 @@ const grouped = ERA_ORDER.map((era) => ({
       </nav>
     </div>
   </main>
+
+  <script is:inline>
+    (function () {
+      var items = document.querySelectorAll(".events .event");
+      if (!items.length || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-drawn");
+            io.unobserve(e.target);
+          });
+        },
+        { rootMargin: "0px 0px -20% 0px" }
+      );
+      items.forEach(function (el) {
+        io.observe(el);
+      });
+    })();
+  </script>
 </ReportLayout>

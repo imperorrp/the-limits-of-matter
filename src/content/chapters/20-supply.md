@@ -5,7 +5,7 @@ tocLabel: Supply
 order: 20
 visual: supply
 status: published
-takeaways: "Many critical elements are byproducts, not primary mines — supply is welded to someone else’s metal. The choke is often refining and separation, not crustal abundance. Dual-sourcing an exotic melt or RE separation line is harder than dual-sourcing CNC. Policy (export licenses, CRMA-style targets) now sits next to phase diagrams in serious materials strategy. Shares below are indicative ranges from public mineral reporting — structure matters more than the decimal."
+takeaways: "Many critical elements are byproducts, not primary mines, so supply is welded to someone else’s metal. The choke is often refining and separation, not crustal abundance. Dual-sourcing an exotic melt or RE separation line is harder than dual-sourcing CNC. Policy (export licenses, CRMA-style targets) now sits next to phase diagrams in serious materials strategy. Shares quoted here are indicative ranges from public mineral reporting; the structure matters more than the decimal."
 summary: Byproducts, refining, dual source, policy.
 ---
 
@@ -19,13 +19,13 @@ Mining headlines mislead. For Nd/Dy magnets, **separation capacity** is the stra
 
 ### Dual source as a materials property
 
-A design that depends on one melt shop’s vacuum practice or one country’s separation line has a single point of failure. Serious programs treat dual source, scrap loops, and substitute chemistries as design requirements — not procurement afterthoughts.
+A design that depends on one melt shop’s vacuum practice or one country’s separation line has a single point of failure. Serious programs treat dual source, scrap loops, and substitute chemistries as design requirements, not procurement afterthoughts.
 
 ### Policy (careful reading)
 
 Export licensing, critical-minerals acts, and allied offtake frameworks change who can buy what form of which element. They do not repeal process metallurgy; they reweight **where** process metallurgy gets built.
 
-Indicative chokepoint cards and policy notes are in the **industry lab** instrument (filterable table). Figures such as “≈90% refining in country X” are **orientation ranges** from public USGS/IEA-style reporting — always re-check primary stats for decisions.
+Chokepoint cards and policy notes are in the [supply and cost tables](/tools/industry/), where they can be searched and filtered. Figures such as “≈90% refining in country X” are **orientation ranges** from public USGS/IEA-style reporting. Re-check the primary statistics before you decide anything on them.
 
 ### Related
 

@@ -9,13 +9,13 @@ export interface Branch {
   careers: string;
 }
 
-/** Map of the field — not exhaustive, pedagogically useful. */
+/** Map of the field: not exhaustive, pedagogically useful. */
 export const BRANCHES: Branch[] = [
   {
     id: "structural",
     title: "Structural materials",
     aka: "metals · ceramics · polymers · composites",
-    question: "What carries load without failing — and for how long?",
+    question: "What carries load without failing, and for how long?",
     body: "The classical core of the field: strength, stiffness, toughness, fatigue, creep. Microstructure (grains, precipitates, fibers, porosity) is the control panel. Most of the built world is a structural materials problem, even when it is advertised as software.",
     topics: ["Alloy design", "Heat treatment", "Fracture mechanics", "Composites layup"],
     exampleMaterials: ["maraging", "ti64", "cfrp", "sic"],

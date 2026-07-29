@@ -1,5 +1,5 @@
 /**
- * Curated landscape — standards, labs, producer classes.
+ * Curated landscape: standards, labs, producer classes.
  * Not exhaustive; indicative map for orientation (see EDITORIAL.md on sourcing).
  */
 
@@ -155,7 +155,7 @@ export const KIND_LABEL: Record<LandscapeOrg["kind"], string> = {
   agency: "Agency / stats",
 };
 
-/** Compresses vs stays expensive — teaching rows for costs chapter + UI */
+/** Compresses vs stays expensive: teaching rows for costs chapter + UI */
 export interface CostPattern {
   id: string;
   name: string;
@@ -203,7 +203,7 @@ export const COST_PATTERNS: CostPattern[] = [
   {
     id: "tape",
     name: "REBCO / specialty tape",
-    compresses: "Still early — length and yield are the game",
+    compresses: "Still early; length and yield are the game",
     staysHard: "Continuous processing, mechanical robustness, $/kA·m",
     example: "Fusion magnet tape supply",
   },

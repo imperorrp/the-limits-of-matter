@@ -3,21 +3,34 @@
 :root {
   --background: #f7f5f0;
   --foreground: #141312;
+  /* body-secondary: between --foreground and --muted. Was hard-coded #3d3d3d
+     in nine places, each with its own dark override. */
+  --foreground-2: #3d3d3d;
   --muted: #76736d;
   --accent: #bc5627;
   --accent-hover: #a1471d;
+  /* text that sits on a filled --accent surface; must clear WCAG AA on it */
+  --on-accent: #ffffff;
   --border: #dfdbd2;
+  --border-strong: #cbc5b8;
   --surface: #ffffff;
   --surface-hover: #fcfbfa;
   --takeaway-bg: #f4f0e7;
   --stage-bg: #fdfcfa;
   --link: #a34e27;
-  --accent-gradient: linear-gradient(135deg, #c55a2a 0%, #d87635 100%);
-  --glass-bg: rgba(247, 245, 240, 0.85);
-  --glass-border: rgba(223, 219, 210, 0.5);
+  --nav-bg: rgba(247, 245, 240, 0.85);
+  --nav-border: rgba(223, 219, 210, 0.5);
   --shadow-sm: 0 4px 12px rgba(20, 19, 18, 0.05);
   --shadow-md: 0 8px 24px rgba(20, 19, 18, 0.08);
-  
+
+  /* Motion. Durations follow the 100/300/500 rule; easings are all
+     decelerating — no bounce or elastic anywhere in this system. */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -32,21 +45,24 @@
 :root[data-theme="dark"] {
   --background: #0a0a0c;
   --foreground: #eae8e1;
+  --foreground-2: #c0beb5;
   --muted: #8e8a82;
   --accent: #d87635;
   --accent-hover: #ed8a4a;
+  /* white on this accent is only ~3.2:1; near-black clears 5.8:1 */
+  --on-accent: #16130f;
   --border: #212328;
+  --border-strong: #33363d;
   --surface: #121318;
   --surface-hover: #191b22;
   --takeaway-bg: #16171d;
   --stage-bg: #0d0e12;
   --link: #d87635;
-  --accent-gradient: linear-gradient(135deg, #d87635 0%, #ed8a4a 100%);
-  --glass-bg: rgba(10, 10, 12, 0.85);
-  --glass-border: rgba(33, 35, 40, 0.5);
+  --nav-bg: rgba(10, 10, 12, 0.85);
+  --nav-border: rgba(33, 35, 40, 0.5);
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
-  
+
   color-scheme: dark;
 }
 
@@ -91,8 +107,35 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
+/* Reduced motion is a real preference, not a nice-to-have: cut every duration
+   to effectively zero and let the stage swap instantly instead of fading.
+   State still changes; it just stops being animated. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .stage-panel { transform: none !important; }
+}
+
+/* Screen-reader-only text: used where a visual element carries meaning
+   typographically that a screen reader still needs spelled out. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 body.report-body {
@@ -129,11 +172,8 @@ body.report-body {
   background: var(--surface);
   font-size: 0.88rem;
   line-height: 1.5;
-  color: #3d3d3d;
+  color: var(--foreground-2);
   max-width: 38rem;
-}
-:root[data-theme="dark"] .trust-banner {
-  color: var(--ink-2);
 }
 .trust-banner a {
   color: var(--link);
@@ -144,17 +184,33 @@ body.report-body {
 }
 
 /* —— top nav —— */
+/* Zero-height marker at the very top of the document. While it is on screen
+   the page has not scrolled; the observer flips the nav's state when it goes. */
+.nav-sentinel {
+  display: block;
+  height: 1px;
+  margin-bottom: -1px;
+}
 .report-nav {
   position: sticky;
   top: 0;
   z-index: 40;
   height: var(--nav-h);
-  border-bottom: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  border-bottom: 1px solid var(--nav-border);
+  background: var(--nav-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
-  transition: all 0.25s ease;
+  box-shadow: none;
+  transition:
+    border-bottom-color var(--dur-base) var(--ease-out-quart),
+    box-shadow var(--dur-base) var(--ease-out-quart);
+}
+/* Once the page has moved under it, the bar firms up: it stops pretending to
+   be part of the page and admits it is floating over one. Toggled by a
+   sentinel observer, so there is no scroll listener running per frame. */
+.report-nav.is-scrolled {
+  border-bottom-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 .report-nav-inner {
   max-width: var(--report-max);
@@ -268,7 +324,10 @@ body.report-body {
   border-radius: 6px;
   padding: 0.35rem 0.75rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    color var(--dur-fast) var(--ease-out-quart),
+    border-color var(--dur-fast) var(--ease-out-quart),
+    background-color var(--dur-fast) var(--ease-out-quart);
 }
 .report-nav-tools button:hover {
   color: var(--foreground);
@@ -333,7 +392,10 @@ body.report-body {
   text-decoration: none;
   border-left: 2px solid transparent;
   margin-left: -1px;
-  transition: all 0.2s ease;
+  transition:
+    color var(--dur-base) var(--ease-out-quart),
+    border-left-color var(--dur-base) var(--ease-out-quart),
+    background-color var(--dur-base) var(--ease-out-quart);
 }
 .report-toc a:hover {
   color: var(--foreground);
@@ -342,8 +404,7 @@ body.report-body {
 }
 .report-toc a.active {
   color: var(--foreground);
-  border-left: 2px solid transparent;
-  border-image: var(--accent-gradient) 1;
+  border-left-color: var(--accent);
   background: color-mix(in srgb, var(--surface) 80%, transparent);
   font-weight: 500;
 }
@@ -381,14 +442,24 @@ body.report-body {
   max-width: 14ch;
 }
 
+/* On the hub pages .report-title is the page h1 and earns its size. In the
+   reading column it is only a preamble to 23 chapters, so it sits a step
+   below the chapter titles instead of tying with them; the kicker and the
+   rule underneath already mark it as a header. */
+.report-read > .report-title {
+  font-size: clamp(1.6rem, 2.6vw, 1.85rem);
+  max-width: 26ch;
+  color: var(--foreground-2);
+  margin-bottom: 0.6rem;
+}
+
 .report-deck {
   font-size: 1.08rem;
   line-height: 1.55;
-  color: #3d3d3d;
+  color: var(--foreground-2);
   margin: 0 0 1.25rem;
   max-width: 36rem;
 }
-:root[data-theme="dark"] .report-deck { color: var(--ink-2); }
 
 .report-questions {
   margin: 0 0 2rem;
@@ -397,9 +468,8 @@ body.report-body {
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 0.92rem;
-  color: #3d3d3d;
+  color: var(--foreground-2);
 }
-:root[data-theme="dark"] .report-questions { color: var(--ink-2); }
 .report-questions p {
   margin: 0 0 0.65rem;
   font-weight: 600;
@@ -417,9 +487,9 @@ body.report-body {
 
 /* Chapter block */
 .report-chapter {
-  padding: 2.5rem 0 0.5rem;
+  padding: 3.25rem 0 0.5rem;
   border-top: 1px solid var(--border);
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 .report-chapter:first-of-type {
@@ -427,22 +497,36 @@ body.report-body {
   margin-top: 0.5rem;
 }
 
+/* Twenty-three chapters is a lot to hold in your head, so the number is the
+   spine of the read, not a footnote to it. It is set large in mono against
+   the chapter rule, and it is the only place the accent appears at size. The
+   word "Chapter" is left to screen readers; the numeral says it visually. */
 .report-chapter-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.15rem;
+}
+.chapter-num {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
+/* A chapter title should not look like a heading inside a chapter. Against
+   1.02rem body text the old 1.65rem was a hedge; this commits. */
 .report-chapter h2 {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 1.65rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0 0 1rem;
+  font-size: clamp(1.95rem, 3.4vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
 }
 
 .takeaways {
@@ -452,18 +536,16 @@ body.report-body {
   padding: 1.25rem 1.4rem;
   margin: 0 0 1.5rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.takeaways:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
+/* Takeaways is the promised ten-second read of each chapter, so its label
+   carries the accent rather than sitting in the same grey as every other
+   mono label on the page. */
 .takeaways-label {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
   margin: 0 0 0.4rem;
 }
 .takeaways p {
@@ -492,15 +574,14 @@ body.report-body {
   margin: 0 0 1rem;
   padding-left: 1.25rem;
   max-width: 36rem;
-  color: #3d3d3d;
+  color: var(--foreground-2);
 }
 :root[data-theme="dark"] .report-prose ul,
-:root[data-theme="dark"] .report-prose ol { color: var(--ink-2); }
 .report-prose li { margin: 0.3rem 0; }
 .report-prose a {
   color: var(--link);
   text-underline-offset: 0.15em;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--dur-base) var(--ease-out-quart);
 }
 .report-prose a:hover {
   opacity: 0.8;
@@ -528,6 +609,11 @@ body.report-body {
   vertical-align: middle;
 }
 .chapter-status.draft { opacity: 0.8; }
+/* the meta row is a flex line now, so its gap handles the spacing */
+.report-chapter-meta .chapter-status {
+  margin-left: 0;
+  vertical-align: baseline;
+}
 
 /* Visual stage */
 .report-stage-wrap {
@@ -544,11 +630,6 @@ body.report-body {
   padding: 1.25rem 1.3rem;
   min-height: 16rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.report-stage:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
 }
 .stage-label {
   font-family: var(--font-mono);
@@ -558,8 +639,27 @@ body.report-body {
   color: var(--muted);
   margin: 0 0 0.65rem;
 }
+/* The figure changing as you cross into a new chapter is the one state change
+   this report makes on its own, so it is the one that gets choreographed.
+   The incoming panel settles in rather than snapping; the outgoing one is
+   simply gone, which is what you want when the eye is following the text and
+   only catching the figure peripherally. Toggling `display` (rather than
+   stacking the panels) keeps the box sized to the panel actually showing. */
 .stage-panel { display: none; }
-.stage-panel.active { display: block; }
+.stage-panel.active {
+  display: block;
+  animation: stage-in var(--dur-slow) var(--ease-out-quart) both;
+}
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .stage-panel h3 {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -571,9 +671,8 @@ body.report-body {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: #3d3d3d;
+  color: var(--foreground-2);
 }
-:root[data-theme="dark"] .stage-panel p { color: var(--ink-2); }
 
 .stage-diagram {
   margin-top: 0.85rem;
@@ -584,11 +683,10 @@ body.report-body {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   line-height: 1.45;
-  color: #3d3d3d;
+  color: var(--foreground-2);
   white-space: pre;
   overflow: auto;
 }
-:root[data-theme="dark"] .stage-diagram { color: var(--ink-2); }
 
 .stage-fig {
   margin-top: 0.85rem;
@@ -723,12 +821,11 @@ body.report-body {
   margin: 0 0 0.5rem;
 }
 .report-instrument .lede {
-  color: #3d3d3d;
+  color: var(--foreground-2);
   max-width: 40rem;
   margin: 0 0 1.25rem;
   font-size: 0.98rem;
 }
-:root[data-theme="dark"] .report-instrument .lede { color: var(--ink-2); }
 
 /* Footer */
 .report-footer {
@@ -853,7 +950,9 @@ body.report-body {
   stroke: var(--border);
   stroke-width: 1;
   cursor: pointer;
-  transition: fill 0.15s ease, stroke 0.15s ease;
+  transition:
+    fill var(--dur-fast) var(--ease-out-quart),
+    stroke var(--dur-fast) var(--ease-out-quart);
 }
 .td-layer:hover,
 .td-layer.on {
@@ -903,9 +1002,8 @@ body.report-body {
   font-size: 0.92rem;
   line-height: 1.55;
   margin: 0 0 0.65rem;
-  color: #3d3d3d;
+  color: var(--foreground-2);
 }
-:root[data-theme="dark"] .td-detail { color: var(--ink-2); }
 .td-link {
   font-size: 0.85rem;
   color: var(--link);
@@ -973,11 +1071,8 @@ body.report-body {
 .lattice-view {
   width: 100%;
   min-height: 280px;
-  background: #f5f2eb;
+  background: var(--stage-bg);
   position: relative;
-}
-:root[data-theme="dark"] .lattice-view {
-  background: #141414;
 }
 .lattice-loading {
   position: absolute;
@@ -1151,7 +1246,7 @@ body.report-body {
   margin: 0;
   padding-left: 1.1rem;
   font-size: 0.82rem;
-  color: #3d3d3d;
+  color: var(--foreground-2);
 }
 :root[data-theme="dark"] .ind-policy ul,
 :root[data-theme="dark"] .ind-reading ul {
@@ -1239,7 +1334,10 @@ body.report-body {
   color: var(--foreground);
   background: var(--surface);
   text-decoration: none;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    background-color var(--dur-fast) var(--ease-out-quart),
+    color var(--dur-fast) var(--ease-out-quart);
 }
 .lom-btn:hover {
   border-color: var(--accent);
@@ -1248,12 +1346,12 @@ body.report-body {
 .lom-btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .lom-btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: #fff;
+  color: var(--on-accent);
 }
 .lom-hero-meta {
   display: flex;
@@ -1504,10 +1602,6 @@ body.report-body {
   background: var(--background);
   text-decoration: none;
   color: inherit;
-  transition: background 0.18s ease;
-}
-.fn-record:hover {
-  background: var(--surface-hover);
 }
 .fn-record:hover .fn-record-name {
   color: var(--accent);
@@ -1785,10 +1879,8 @@ body.report-body {
   padding: 1.5rem 0.75rem 1.5rem 0;
   text-decoration: none;
   color: inherit;
-  transition: background 0.18s ease;
 }
 .tool-card:hover {
-  background: var(--surface-hover);
   text-decoration: none;
 }
 .tool-card-num {
@@ -2421,4 +2513,162 @@ body.report-body {
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--link);
+}
+
+/* ============================================================
+   Interaction states
+   Every clickable surface speaks the same four-state vocabulary:
+   rest, hover, active, focus. Hover is marked with an accent edge in
+   the numeral gutter rather than a background tint — the tint these
+   cards used before was a 2% shift nobody could see, and an edge
+   reuses the numbering language the rest of the site runs on.
+   ============================================================ */
+
+.tool-card,
+.fn-record {
+  position: relative;
+  transition:
+    background-color var(--dur-fast) var(--ease-out-quart),
+    color var(--dur-fast) var(--ease-out-quart);
+}
+.tool-card::before,
+.fn-record::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-base) var(--ease-out-quint);
+}
+.tool-card:hover::before,
+.tool-card:focus-visible::before,
+.fn-record:hover::before,
+.fn-record:focus-visible::before {
+  transform: scaleY(1);
+}
+.tool-card:hover,
+.fn-record:hover {
+  background: var(--surface-hover);
+}
+.tool-card:active,
+.fn-record:active {
+  background: var(--takeaway-bg);
+}
+.tool-card:hover .tool-card-name,
+.tool-card:focus-visible .tool-card-name {
+  color: var(--accent);
+}
+.tool-card:hover .tool-card-num,
+.fn-record:hover .fn-record-domain {
+  color: var(--accent);
+}
+
+/* Table rows are links in disguise, so they get the same promise:
+   the thing you are pointing at turns accent. */
+.records-table tbody tr:hover th[scope="row"] a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Buttons take a real press. 1px is enough to feel mechanical without
+   moving the label far enough to misread. */
+.lom-btn {
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    background-color var(--dur-fast) var(--ease-out-quart),
+    color var(--dur-fast) var(--ease-out-quart),
+    transform var(--dur-fast) var(--ease-out-quart);
+}
+.lom-btn:active {
+  transform: translateY(1px);
+}
+.report-nav-tools button {
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    color var(--dur-fast) var(--ease-out-quart);
+}
+.report-nav-tools button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Focus rings need room to breathe on rounded cards. */
+.tool-card:focus-visible,
+.fn-record:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ============================================================
+   Sequence rails
+   The methods pipeline and the timeline are both arguments that
+   one thing follows another, so their connecting line draws itself
+   in the direction of the argument the first time it comes into
+   view. It fires once per item and the observer lets go afterwards.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scoped to .js: without scripting nothing ever adds .is-drawn, so the
+     rails must render at full length rather than collapse to nothing. */
+  :root.js .stage-rail::before,
+  :root.js .event-rail::before {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 520ms var(--ease-out-quart);
+  }
+  :root.js .stage.is-drawn .stage-rail::before,
+  :root.js .event.is-drawn .event-rail::before {
+    transform: scaleY(1);
+  }
+  .stage-n,
+  .event-dot {
+    transition: border-color var(--dur-slow) var(--ease-out-quart);
+  }
+}
+
+/* ============================================================
+   Theme switch
+   Flipping the whole page between paper and ink in one frame is a
+   flash in the eye. A short colour-only fade makes it read as the
+   same page changing its mind. Applied by the toggle for the length
+   of the change, never left on.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-anim,
+  :root.theme-anim * {
+    transition:
+      background-color var(--dur-base) linear,
+      border-color var(--dur-base) linear,
+      color var(--dur-base) linear,
+      fill var(--dur-base) linear,
+      stroke var(--dur-base) linear !important;
+  }
+}
+
+/* ============================================================
+   Family colour on the records index
+   The six family colours are the only meaningful colour system this
+   site has, and outside the chart they were reduced to a 9px dot.
+   Here each family block carries its own colour on the rule and the
+   swatch, so scanning the page tells you which family you are in
+   before you have read a word. The colour is set once as --fam on
+   the block; everything below inherits it.
+   ============================================================ */
+.records-family {
+  --fam: var(--border);
+}
+.records-family-name {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--fam);
+}
+.records-sw {
+  width: 10px;
+  height: 10px;
+  background: var(--fam);
+}
+.records-family .records-table tbody tr:hover {
+  background: color-mix(in srgb, var(--fam) 7%, transparent);
 }

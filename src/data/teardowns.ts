@@ -21,7 +21,7 @@ export const TEARDOWNS: TeardownSpec[] = [
   {
     id: "blade",
     title: "High-pressure turbine blade",
-    subtitle: "Superalloy crystal + cooling + thermal barrier — a materials stack, not a grade name.",
+    subtitle: "Superalloy crystal, cooling, thermal barrier. A materials stack, not a grade name.",
     layers: [
       {
         id: "tbc",
@@ -74,7 +74,7 @@ export const TEARDOWNS: TeardownSpec[] = [
   {
     id: "cell",
     title: "Cylindrical Li-ion cell (21700-class)",
-    subtitle: "Electrodes, separator, electrolyte, and can — energy density is a stack problem.",
+    subtitle: "Electrodes, separator, electrolyte, can. Energy density is a stack problem.",
     layers: [
       {
         id: "can",
@@ -82,7 +82,7 @@ export const TEARDOWNS: TeardownSpec[] = [
         role: "Containment / safety",
         material: "Nickel-plated steel or Al alloy can",
         detail:
-          "Mechanical abuse, vent paths, and thermal runaway design live at the can and CID/vent stack—not only in the jelly roll chemistry.",
+          "Mechanical abuse, vent paths, and thermal runaway design live at the can and CID/vent stack, not only in the jelly roll chemistry.",
         z: 4,
       },
       {

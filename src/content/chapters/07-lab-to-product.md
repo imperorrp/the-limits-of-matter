@@ -9,7 +9,7 @@ takeaways: "Scale changes physics: cooling rates drop, segregation rises, contam
 summary: Scale-up, qualification, supply.
 ---
 
-The distance from a journal figure to a buyable product is where most materials stories die — or mature for a decade or more.
+The distance from a journal figure to a buyable product is where most materials stories die, or spend a decade maturing.
 
 ### Scale changes the physics
 
@@ -44,5 +44,5 @@ Unglamorous 50 °C gains in usable temperature, more castable superalloys, or st
 ### Related
 
 - [Processing](#process) · [Testing](#testing)  
-- [HEA / Cantor](/materials/hea) — science landmark, scale still open  
-- [YBCO](/materials/ybco) — physics excitement vs tape manufacturing  
+- [HEA / Cantor](/materials/hea): science landmark, scale still open  
+- [YBCO](/materials/ybco): physics excitement vs tape manufacturing  

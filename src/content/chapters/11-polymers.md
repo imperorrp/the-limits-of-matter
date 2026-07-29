@@ -5,7 +5,7 @@ tocLabel: Polymers
 order: 11
 visual: polymers
 status: published
-takeaways: "Polymers are light, formable, and electrically insulating by default—ideal for housings, films, adhesives, and many fibers. Properties track chain chemistry, molecular weight, crystallinity, and orientation. Temperature and time (creep, aging) are first-class limits. Engineering plastics (PEEK, polycarbonate) and high-performance fibers (aramid, UHMWPE) are processing stories as much as formulas."
+takeaways: "Polymers are light, formable, and electrically insulating by default, which makes them ideal for housings, films, adhesives, and many fibers. Properties track chain chemistry, molecular weight, crystallinity, and orientation. Temperature and time (creep, aging) are first-class limits. Engineering plastics (PEEK, polycarbonate) and high-performance fibers (aramid, UHMWPE) are processing stories as much as formulas."
 summary: Chain structure, engineering plastics, fibers.
 ---
 
@@ -38,7 +38,7 @@ Polymerization → compounding → shaping. Fiber drawing orients chains and mul
 
 Two transitions govern a polymer's working life. The **glass transition** (T*g*) is where amorphous chains gain mobility and the part goes from glassy to leathery; the **melting point** (T*m*) applies only to the crystalline fraction. Which one caps your service temperature depends on the structure:
 
-- **Amorphous** polymers (polycarbonate, PMMA) are usable up to roughly T*g* and then soften steadily — polycarbonate's T*g* near 147 °C is the practical ceiling.
+- **Amorphous** polymers (polycarbonate, PMMA) are usable up to roughly T*g* and then soften steadily; polycarbonate's T*g* near 147 °C is the practical ceiling.
 - **Semicrystalline** polymers (PEEK, nylon, polyethylene) keep useful stiffness *between* T*g* and T*m*, because crystallites carry load after the amorphous regions have loosened. PEEK's T*g* is around 143 °C but it melts near 343 °C, which is exactly why it works at 250 °C where the numbers alone suggest it should not.
 
 The corollary that catches people: **load duration matters as much as load size**. A polymer bracket that holds a static load happily at room temperature can slowly creep to failure over months at a stress it survives instantly in a tensile test. Time and temperature trade against each other; a short hot test can stand in for a long warm one.
@@ -48,7 +48,7 @@ The corollary that catches people: **load duration matters as much as load size*
 - Softening and creep near glass transition / melt  
 - UV and oxidative aging  
 - Solvent attack and environmental stress cracking (stress + a mild chemical is worse than either alone)  
-- Moisture uptake in nylons — dimensions and toughness both move  
+- Moisture uptake in nylons: dimensions and toughness both move  
 - Flammability and outgassing in specialty environments  
 - Low modulus vs metals (use geometry or composites when stiffness matters)  
 

@@ -1,6 +1,6 @@
 /**
  * The gap ledger: how much of the theoretical ceiling we've actually reached.
- * The percentage is the story — open frontier vs. closed frontier.
+ * The percentage is the story: open frontier vs. closed frontier.
  */
 export interface Gap {
   id: string;
@@ -18,7 +18,7 @@ export const GAPS: Gap[] = [
     achieved: "7 GPa",
     ceiling: "~100 GPa ideal",
     pct: 7,
-    note: "Fifty years of defect removal has claimed 7% of what the bond allows. The frontier is wide open — it's a processing problem.",
+    note: "Fifty years of defect removal has claimed 7% of what the bond allows. The frontier is wide open, and it is a processing problem.",
   },
   {
     id: "cnt",
@@ -42,6 +42,6 @@ export const GAPS: Gap[] = [
     achieved: "135 K ambient-pressure",
     ceiling: "293 K",
     pct: 46,
-    note: "Halfway there since 1993, and stuck. No proven theory says the rest is impossible — which is what makes it the great open search.",
+    note: "Halfway there since 1993, and stuck. No proven theory says the rest is impossible, which is what makes it the great open search.",
   },
 ];

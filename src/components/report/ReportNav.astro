@@ -3,6 +3,17 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const onHome = path === "/";
 /** the three orientation pages keep their own URLs but live under Background */
 const isBackground = ["/background", "/field", "/methods", "/timeline"].includes(path);
+
+/** Instrument headers read better with a fixed-width station label than with
+    sentence-case links, so the nav is set in mono and each entry carries its
+    own short code the way a panel legend would. */
+const LINKS = [
+  { href: "/#report", label: "Read", code: "RD", on: onHome },
+  { href: "/tools", label: "Tools", code: "TL", on: path.startsWith("/tools") },
+  { href: "/materials", label: "Records", code: "RC", on: path.startsWith("/materials") },
+  { href: "/background", label: "Field", code: "FD", on: isBackground },
+  { href: "/about", label: "About", code: "AB", on: path === "/about" },
+];
 ---
 
 <span class="nav-sentinel" aria-hidden="true"></span>
@@ -10,26 +21,42 @@ const isBackground = ["/background", "/field", "/methods", "/timeline"].includes
   <div class="report-nav-inner">
     <a class="report-brand" href="/">
       <span class="report-brand-mark" aria-hidden="true"></span>
-      The Limits of Matter
+      <span class="report-brand-name">The Limits of Matter</span>
     </a>
+
     <div class="report-nav-links">
-      <a href="/#report" aria-current={onHome ? "page" : undefined}>Read</a>
-      <a href="/tools" aria-current={path.startsWith("/tools") ? "page" : undefined}>Tools</a>
-      <a href="/materials" aria-current={path.startsWith("/materials") ? "page" : undefined}>
-        Materials
-      </a>
-      <a
-        href="/background"
-        aria-current={isBackground ? "page" : undefined}
-      >
-        Background
-      </a>
-      <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
+      {
+        LINKS.map((l) => (
+          <a href={l.href} aria-current={l.on ? "page" : undefined}>
+            <span class="nav-code" aria-hidden="true">
+              {l.code}
+            </span>
+            <span class="nav-label">{l.label}</span>
+          </a>
+        ))
+      }
     </div>
+
     <div class="report-nav-tools">
-      <button type="button" id="themeBtn" aria-label="Toggle light or dark theme">Theme</button>
+      {
+        onHome && (
+          <output class="nav-readout" id="navReadout" aria-live="off">
+            <span class="nav-readout-n">00</span>
+            <span class="nav-readout-sep" aria-hidden="true">
+              /
+            </span>
+            <span class="nav-readout-total">23</span>
+          </output>
+        )
+      }
+      <button type="button" id="themeBtn" aria-label="Toggle light or dark theme">
+        <span aria-hidden="true">◐</span>
+      </button>
     </div>
   </div>
+  <!-- travelled distance, drawn by the scroll itself where the browser
+       supports it; simply absent where it does not -->
+  <div class="nav-progress" aria-hidden="true"></div>
 </nav>
 
 <script is:inline>

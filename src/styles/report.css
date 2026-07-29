@@ -31,14 +31,20 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* Three faces, no sans. A report printed on warm paper reads as a report:
+     Cormorant for display, Source Serif 4 for the body it was optically
+     sized for, IBM Plex Mono for every label, numeral and instrument
+     reading. Dropping the neutral UI sans is what stops this looking like
+     documentation for a product. */
   --font-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-body: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: var(--font-body); /* back-compat for older rules */
   --report-max: 78rem;
   --toc-w: 13.5rem;
   --stage-w: 22rem;
   --read-w: 40rem;
-  --nav-h: 3.8rem;
+  --nav-h: 3.25rem;
   color-scheme: light;
 }
 
@@ -79,8 +85,8 @@
   --accent-ink: var(--background);
   --grid: #eae6db;
   --font-display: var(--font-serif);
-  --font-body: var(--font-sans);
-  --font-ui: var(--font-sans);
+  --font-body: var(--font-body);
+  --font-ui: var(--font-body);
   --fam0: #2c6fb5;
   --fam1: #1f946e;
   --fam2: #ba8816;
@@ -142,9 +148,14 @@ body.report-body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
-  font-size: 1.02rem;
-  line-height: 1.65;
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  line-height: 1.62;
+  /* Source Serif 4 is an optical-size family: let the browser pick the cut
+     that suits the size instead of scaling one master everywhere. */
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -315,7 +326,7 @@ body.report-body {
   align-items: center;
 }
 .report-nav-tools button {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--muted);
@@ -563,7 +574,7 @@ body.report-body {
 .report-prose > :first-child { margin-top: 0; }
 .report-prose p { margin: 0 0 1rem; max-width: 38rem; }
 .report-prose h3 {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   margin: 1.5rem 0 0.5rem;
@@ -702,7 +713,7 @@ body.report-body {
   padding: 1rem;
   font-size: 0.78rem;
   color: var(--muted);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 
 /* —— SVG stage infographics —— */
@@ -724,12 +735,12 @@ body.report-body {
   stroke-opacity: 0.25;
 }
 .svg-label {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 9px;
   fill: var(--foreground);
 }
 .svg-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 10px;
   font-weight: 600;
   fill: var(--foreground);
@@ -1017,7 +1028,7 @@ body.report-body {
   gap: 0.35rem;
 }
 .td-layer-list button {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.72rem;
   border: 1px solid var(--border);
   background: var(--background);
@@ -1116,7 +1127,7 @@ body.report-body {
   background: var(--background);
 }
 .ind-tabs button {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.78rem;
   border: 1px solid transparent;
   background: transparent;
@@ -1149,7 +1160,7 @@ body.report-body {
   color: var(--muted);
 }
 .ind-search input {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   text-transform: none;
   letter-spacing: normal;
@@ -1239,7 +1250,7 @@ body.report-body {
 .ind-reading h4 {
   margin: 0 0 0.5rem;
   font-size: 0.85rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 .ind-policy ul,
 .ind-reading ul {
@@ -1324,7 +1335,7 @@ body.report-body {
 }
 .lom-btn {
   display: inline-block;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.005em;
@@ -2671,4 +2682,904 @@ body.report-body {
 }
 .records-family .records-table tbody tr:hover {
   background: color-mix(in srgb, var(--fam) 7%, transparent);
+}
+
+/* ============================================================================
+   OVERDRIVE — the metrology shell
+   The subject of this report is measurement: property space, log decades,
+   scale bars, tolerances. The interface had none of that in it. Everything
+   below is built from four primitives borrowed from instruments and printed
+   plates — the hairline, the tick, the registration corner, and the mono
+   readout — so the page reads as apparatus rather than as a documentation
+   site with a sidebar.
+   ============================================================================ */
+
+/* ---- the paper -----------------------------------------------------------
+   Engineering paper, not a flat fill. A hairline grid at 4% opacity on an
+   8rem pitch gives the ground a faint plotted texture you register without
+   ever quite seeing, which is the point; a visible grid would fight the text. */
+body.report-body {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--foreground) 4%, transparent) 0 1px,
+      transparent 1px 8rem
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--foreground) 4%, transparent) 0 1px,
+      transparent 1px 8rem
+    );
+  background-attachment: fixed;
+}
+
+/* ---- instrument header ---------------------------------------------------- */
+.report-nav {
+  height: auto;
+  padding: 0;
+}
+.report-nav-inner {
+  height: 3.1rem;
+  gap: 2rem;
+}
+.report-brand {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  gap: 0.6rem;
+  align-items: center;
+}
+/* a filled square reads as a legend key; the old dot read as a bullet */
+.report-brand-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--accent);
+  flex: none;
+}
+.report-nav-links {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-left: auto;
+}
+.report-nav-links a {
+  display: grid;
+  gap: 0.1rem;
+  justify-items: center;
+  align-content: center;
+  padding: 0 0.95rem;
+  min-height: 3.1rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 1px solid var(--nav-border);
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+.report-nav-links a:last-child {
+  border-right: 1px solid var(--nav-border);
+}
+.nav-code {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--border-strong);
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+.nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.report-nav-links a:hover,
+.report-nav-links a:hover .nav-code {
+  color: var(--accent);
+}
+.report-nav-links a[aria-current="page"] {
+  color: var(--foreground);
+}
+.report-nav-links a[aria-current="page"] .nav-code {
+  color: var(--accent);
+}
+
+.report-nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+/* the header gauge: which of the twenty-three you are standing in */
+.nav-readout {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--nav-border);
+}
+.nav-readout-n {
+  color: var(--accent);
+}
+.nav-readout-sep {
+  opacity: 0.5;
+  margin: 0 0.1em;
+}
+.report-nav-tools button {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0;
+}
+
+/* Travelled distance, drawn by the scroll itself: no listener, no JS. Where
+   the browser cannot do it the bar simply never appears. */
+.nav-progress {
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-progress {
+      animation: nav-progress linear forwards;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes nav-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---- contents rail -------------------------------------------------------
+   A list of links tells you where you can go. A measured rail tells you how
+   far through you are, how the argument is grouped, and how much is left,
+   which is what a contents page is actually for. */
+.report-toc-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.toc-rail {
+  position: relative;
+  padding-left: 1px;
+}
+.toc-mvt {
+  padding: 0.9rem 0 0.2rem;
+}
+.toc-mvt-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin: 0 0 0.5rem;
+  font-weight: 400;
+}
+.toc-mvt-name {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+.toc-mvt-note {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--border);
+}
+.toc-list a {
+  display: grid;
+  grid-template-columns: 0.85rem 1.55rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.15rem;
+  padding: 0.28rem 0;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+/* the tick: short and pale at rest, long and accent when you are in it */
+.toc-tick {
+  align-self: center;
+  height: 1px;
+  width: 0.35rem;
+  margin-left: -1px;
+  background: var(--border-strong);
+  transition:
+    width var(--dur-base) var(--ease-out-quint),
+    background-color var(--dur-base) var(--ease-out-quart);
+}
+.toc-num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--border-strong);
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+.toc-name {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.toc-list a:hover {
+  color: var(--foreground);
+}
+.toc-list a:hover .toc-tick {
+  width: 0.6rem;
+  background: var(--accent);
+}
+.toc-list a.active {
+  color: var(--foreground);
+}
+.toc-list a.active .toc-tick {
+  width: 0.85rem;
+  background: var(--accent);
+}
+.toc-list a.active .toc-num {
+  color: var(--accent);
+}
+.toc-list a.active .toc-name {
+  font-weight: 600;
+}
+
+.toc-elsewhere {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 1.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.toc-elsewhere .toc-mvt-name {
+  margin: 0 0 0.25rem;
+}
+.toc-elsewhere a {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+.toc-elsewhere a::before {
+  content: "\2192";
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--border-strong);
+  margin-right: 0.45rem;
+}
+.toc-elsewhere a:hover,
+.toc-elsewhere a:hover::before {
+  color: var(--accent);
+}
+
+/* ---- the plate -----------------------------------------------------------
+   Registration corners instead of a rounded card: the figure is presented the
+   way a plate is presented in a printed report, cropped and squared rather
+   than floated on a chip of shadow. Eight one-pixel gradients draw the four
+   corner brackets. */
+.report-stage.plate {
+  --corner: 12px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.1rem 1.15rem 1rem;
+  margin: 0;
+  background:
+    linear-gradient(var(--border-strong) 0 0) 0 0 / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 0 0 / 1px var(--corner) no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 0 / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 0 / 1px var(--corner) no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 0 100% / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 0 100% / 1px var(--corner) no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 100% / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 100% / 1px var(--corner) no-repeat,
+    var(--stage-bg);
+}
+.plate-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.plate-label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.plate-no {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  line-height: 1;
+}
+.plate-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.plate-figure {
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+}
+/* caption under the figure, under its own rule, the way a plate is captioned */
+.plate-cap {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+.plate-cap h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.2rem;
+}
+.plate-cap p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--foreground-2);
+}
+.stage-fig {
+  margin: 0;
+  width: 100%;
+}
+
+/* ---- the reading column --------------------------------------------------
+   Chapter openings are set as printed section breaks: the number, then a
+   rule running out to the measure. It is the same gesture as the plate
+   header, so the two columns clearly belong to one instrument. */
+.report-chapter-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+}
+.chapter-num {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.report-chapter-meta::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.report-chapter-meta .chapter-status {
+  order: 1;
+}
+
+/* Takeaways is the abstract of its chapter, so it is set as one: bounded by
+   a firm rule above and a hairline below, no tint, no card, no shadow. It
+   still reads as a distinct block you can skim top-to-bottom, but as
+   typography rather than as a container. */
+.takeaways {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.7rem 0 0.95rem;
+  margin: 0 0 1.8rem;
+}
+.takeaways-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.35rem;
+}
+.takeaways p {
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: var(--foreground-2);
+}
+
+.trust-banner,
+.report-questions {
+  border-radius: 0;
+  box-shadow: none;
+}
+.trust-banner {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 0.8rem 0;
+  max-width: none;
+}
+
+/* ---- hero ----------------------------------------------------------------
+   The radial wash was doing the work a grid and a rule should do. Off it
+   goes; the kicker becomes a legend with its own rules, and the statistics
+   strip becomes a row of gauges. */
+.lom-hero {
+  background: transparent;
+}
+.lom-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+}
+.lom-hero-kicker::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 12rem;
+}
+.lom-hero-meta {
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+}
+.lom-hero-meta div {
+  padding: 0.7rem 1.4rem 0.7rem 0;
+  margin-right: 1.4rem;
+  border-right: 1px solid var(--border);
+}
+.lom-hero-meta div:last-child {
+  border-right: 0;
+  margin-right: 0;
+}
+.lom-hero-meta dt {
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+}
+.lom-hero-meta dd {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.lom-btn {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.4rem;
+}
+
+/* ---- header on small screens --------------------------------------------
+   The two-line code-plus-label stack is a desktop luxury. Below 720px the
+   codes go, the labels stay, and the row scrolls sideways rather than
+   wrapping into a second bar. */
+@media (max-width: 720px) {
+  .report-nav-links {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: 0;
+  }
+  .report-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .report-nav-links > * {
+    display: grid;
+  }
+  .nav-code {
+    display: none;
+  }
+  .report-nav-links a {
+    padding: 0 0.7rem;
+    min-height: 2.8rem;
+  }
+  .report-nav-inner {
+    height: 2.8rem;
+    gap: 0.75rem;
+  }
+  .report-brand-name {
+    display: none;
+  }
+  .nav-readout {
+    display: none;
+  }
+}
+
+/* ---- corrections after seeing it on screen ------------------------------- */
+
+/* The grid was pinned to the viewport, which made it read as an overlay on
+   glass rather than as the texture of the sheet. Paper moves with the page. */
+body.report-body {
+  background-attachment: scroll;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--foreground) 3%, transparent) 0 1px,
+      transparent 1px 8rem
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--foreground) 3%, transparent) 0 1px,
+      transparent 1px 8rem
+    );
+}
+
+/* The three questions were still a bordered card in a page that no longer has
+   any. They are a numbered legend now: label on a rule, entries hung off
+   their own numerals. */
+.report-questions {
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  padding: 0.9rem 0 0;
+  margin: 1.6rem 0 0;
+}
+.report-questions > p {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.6rem;
+}
+.report-questions ol {
+  counter-reset: q;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.report-questions li {
+  counter-increment: q;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--foreground-2);
+}
+.report-questions li::before {
+  content: "0" counter(q);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--border-strong);
+}
+
+/* The chapter numeral is the loudest thing in the reading column; it was
+   sitting a size too quiet next to a 2.4rem title. */
+.chapter-num {
+  font-size: 1.3rem;
+}
+
+/* Print keeps the plate and loses the apparatus: no grid, no progress bar,
+   no header gauge on paper. */
+@media print {
+  body.report-body {
+    background-image: none;
+  }
+  .nav-progress,
+  .nav-readout,
+  .nav-code {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   OVERDRIVE — carrying the language across the other forty-four pages
+   Squared corners, hairlines instead of shadows, mono for every label and
+   numeral. The two exceptions are kept deliberately: circles stay circular
+   (they are nodes and swatches, not containers), and the theme control keeps
+   its own shape because it is a control, not a surface.
+   ============================================================================ */
+
+/* ---- surfaces ------------------------------------------------------------ */
+.tool-card,
+.fn-record,
+.records-table-wrap,
+.report-endcap,
+.instrument-howto,
+.instrument-caveat,
+.tool-context,
+.td-card,
+.td-explorer,
+.td-layer-list,
+.ind-lab,
+.ind-search,
+.ind-tabs,
+.ind-kinds,
+.lattice,
+.lattice-switch,
+.preset-btn,
+.stage-diagram,
+.stage-fig,
+.era,
+.stage,
+.d-spec,
+.test-card,
+.report-instrument {
+  border-radius: 0;
+}
+.report-endcap,
+.td-card,
+.td-explorer,
+.ind-lab,
+.lattice,
+.d-spec,
+.report-instrument .explorer {
+  box-shadow: none;
+}
+
+/* ---- labels --------------------------------------------------------------
+   Every small uppercase label on the site is a legend on an instrument, so
+   they all take the same setting: mono, small, widely tracked. */
+.report-kicker,
+.instrument-eyebrow,
+.tool-card-eyebrow,
+.records-note strong,
+.fn-record-domain,
+.d-spec h4,
+.d-uses h4,
+.d-refs h4,
+.d-lookup h4,
+.footer-head,
+.bg-section-head h2 + p,
+.era-head h2 {
+  font-family: var(--font-mono);
+}
+.report-kicker,
+.instrument-eyebrow,
+.tool-card-eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---- hub cards -----------------------------------------------------------
+   The numeral gutter becomes a real gutter: a hairline runs down it so the
+   cards read as rows on a plate rather than as tiles. */
+.tool-cards {
+  border-top: 1px solid var(--border-strong);
+}
+.tool-cards > li {
+  border-bottom: 1px solid var(--border);
+}
+.tool-card-num {
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--border-strong);
+}
+.tool-card-name {
+  font-family: var(--font-serif);
+}
+.tool-card-go {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- record datasheet ----------------------------------------------------
+   A datasheet should look like a datasheet: squared, ruled, tabular. */
+.d-spec {
+  border: 0;
+  border-top: 1px solid var(--foreground);
+  padding-top: 0.9rem;
+}
+.spec-props .row {
+  border-bottom: 1px solid var(--border);
+}
+.spec-props .k,
+.spec-props .v {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.records-table {
+  font-variant-numeric: tabular-nums;
+}
+.records-table td.num,
+.records-table th.num {
+  font-family: var(--font-mono);
+}
+.records-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- chips and status ----------------------------------------------------
+   Pills read as product UI. Squared tags read as annotations on a drawing. */
+.chip,
+.chip-row li,
+.chip-row span,
+.chapter-status {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---- section heads on the background pages ------------------------------- */
+.bg-head h1,
+.tools-hub-head .report-title,
+.records-head .report-title {
+  letter-spacing: -0.025em;
+}
+.crumbs {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+.bg-next,
+.pn-nav {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 0.9rem;
+}
+
+/* ---- footer -------------------------------------------------------------- */
+.report-footer {
+  border-top: 1px solid var(--border-strong);
+}
+.footer-head {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.footer-brand {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.footer-fine {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================================
+   OVERDRIVE — the last of the containers
+   Three blocks were still using a coloured left bar on a filled panel, which
+   is the callout pattern every generated interface reaches for. They become
+   ruled blocks with a mono legend instead: same emphasis, drawn the way the
+   rest of the report draws emphasis.
+   ============================================================================ */
+
+.records-note {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 0;
+  color: var(--foreground-2);
+}
+
+.stage-fails {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  padding: 0.7rem 0 0;
+}
+.stage-fails h3 {
+  color: var(--accent);
+}
+.stage-fails li {
+  color: var(--foreground-2);
+}
+
+/* ---- the pipeline and the timeline --------------------------------------
+   Both are sequences of numbered stations on a rail, so their numerals are
+   set like the ones in the contents rail and on the plate. */
+.stage-n,
+.event-year {
+  font-variant-numeric: tabular-nums;
+}
+.event-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.era-head h2 {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---- tool pages ---------------------------------------------------------
+   The instrument gets the same plate framing as the figure in the report:
+   registration corners, a mono legend, no rounded chrome. */
+.tool-stage {
+  --corner: 14px;
+  padding: 1.25rem;
+  background:
+    linear-gradient(var(--border-strong) 0 0) 0 0 / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 0 0 / 1px var(--corner) no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 0 / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 0 / 1px var(--corner) no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 0 100% / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 0 100% / 1px var(--corner) no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 100% / var(--corner) 1px no-repeat,
+    linear-gradient(var(--border-strong) 0 0) 100% 100% / 1px var(--corner) no-repeat;
+}
+.instrument-howto {
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  padding: 0.7rem 0 0;
+}
+.instrument-howto li {
+  font-size: 0.86rem;
+}
+.instrument-caveat,
+.tool-context {
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  padding: 0.6rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* ---- return links --------------------------------------------------------
+   Every "back" on the site is a control, not prose, so they are set as one. */
+.tools-hub-back,
+.records-back,
+.about-back,
+.bg-related {
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+}
+.tools-hub-back a,
+.records-back a,
+.about-back a {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---- endcap --------------------------------------------------------------
+   The hand-off at the end of the chapters is the last plate in the report. */
+.report-endcap {
+  border: 0;
+  border-top: 1px solid var(--foreground);
+  background: transparent;
+  padding: 1.2rem 0 0;
+}
+.report-endcap-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.report-endcap-list {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  list-style: none;
+}
+.report-endcap-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
 }

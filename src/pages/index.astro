@@ -20,6 +20,19 @@ const rendered = await Promise.all(
 
 const recordCount = MATERIALS.length + FRONTIER_SYSTEMS.length;
 const readingMinutes = 50;
+
+/** The report has three movements, and a flat list of 23 links hides that.
+    Naming them turns the contents into an argument about how the subject is
+    organised rather than a scroll target. */
+const MOVEMENTS = [
+  { name: "Foundations", note: "what a material is", from: 0, to: 8 },
+  { name: "The families", note: "one class at a time", from: 9, to: 17 },
+  { name: "Industry", note: "what it costs to be real", from: 18, to: 22 },
+];
+const movements = MOVEMENTS.map((m) => ({
+  ...m,
+  items: chapters.filter((c) => c.data.order >= m.from && c.data.order <= m.to),
+})).filter((m) => m.items.length > 0);
 ---
 
 <ReportLayout
@@ -67,37 +80,37 @@ const readingMinutes = 50;
   <div class="report-shell" id="report">
     <aside class="report-toc-wrap" aria-label="Contents">
       <p class="report-toc-label" id="toc-heading">Contents</p>
-      <ol class="report-toc" aria-labelledby="toc-heading">
+
+      <nav class="toc-rail" aria-labelledby="toc-heading">
         {
-          chapters.map((c) => (
-            <li>
-              <a href={`#${c.data.chapterId}`} data-toc={c.data.chapterId}>
-                <span class="toc-num">{String(c.data.order).padStart(2, "0")}</span>
-                {c.data.tocLabel ?? c.data.title}
-              </a>
-            </li>
+          movements.map((m) => (
+            <section class="toc-mvt">
+              <h2 class="toc-mvt-head">
+                <span class="toc-mvt-name">{m.name}</span>
+                <span class="toc-mvt-note">{m.note}</span>
+              </h2>
+              <ol class="toc-list">
+                {m.items.map((c) => (
+                  <li>
+                    <a href={`#${c.data.chapterId}`} data-toc={c.data.chapterId}>
+                      <span class="toc-tick" aria-hidden="true" />
+                      <span class="toc-num">{String(c.data.order).padStart(2, "0")}</span>
+                      <span class="toc-name">{c.data.tocLabel ?? c.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
           ))
         }
-        <li class="toc-divider"><span>Elsewhere</span></li>
-        <li>
-          <a href="/tools/">
-            <span class="toc-num">→</span>
-            Interactive tools
-          </a>
-        </li>
-        <li>
-          <a href="/materials/">
-            <span class="toc-num">→</span>
-            Material records
-          </a>
-        </li>
-        <li>
-          <a href="/background/">
-            <span class="toc-num">→</span>
-            Background
-          </a>
-        </li>
-      </ol>
+      </nav>
+
+      <div class="toc-elsewhere">
+        <p class="toc-mvt-name">Elsewhere</p>
+        <a href="/tools/">Interactive tools</a>
+        <a href="/materials/">All {recordCount} records</a>
+        <a href="/background/">The field itself</a>
+      </div>
     </aside>
 
     <div class="report-read" id="main-content">

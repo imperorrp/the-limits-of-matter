@@ -1,0 +1,43 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import { TOOLS } from "../../data/tools";
+---
+
+<ReportLayout
+  title="Tools — The Limits of Matter"
+  description="Four interactive instruments: the property explorer, product teardowns, crystal lattices, and supply and cost tables."
+  ogPath="/tools/"
+>
+  <main class="tools-hub" id="main-content">
+    <header class="tools-hub-head">
+      <p class="report-kicker">Tools</p>
+      <h1 class="report-title">Four ways to poke at the material world</h1>
+      <p class="report-deck">
+        The report explains the ideas. These let you take them apart yourself — each on its own
+        page, with room to work.
+      </p>
+    </header>
+
+    <ol class="tool-cards">
+      {
+        TOOLS.map((t, i) => (
+          <li>
+            <a class="tool-card" href={t.href}>
+              <span class="tool-card-num">{String(i + 1).padStart(2, "0")}</span>
+              <span class="tool-card-body">
+                <span class="tool-card-eyebrow">{t.eyebrow}</span>
+                <span class="tool-card-name">{t.name}</span>
+                <span class="tool-card-tagline">{t.tagline}</span>
+                <span class="tool-card-go">Open →</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="tools-hub-back">
+      <a href="/#report">← Back to the report</a>
+    </p>
+  </main>
+</ReportLayout>

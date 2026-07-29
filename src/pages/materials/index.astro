@@ -1,0 +1,117 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import { MATERIALS, FAMILIES, STATUS_LABEL, fmt } from "../../data/materials";
+import { FRONTIER_SYSTEMS } from "../../data/frontier";
+
+const byFamily = FAMILIES.map((fam, i) => ({
+  ...fam,
+  index: i,
+  items: MATERIALS.filter((m) => m.fam === i),
+})).filter((f) => f.items.length > 0);
+
+const total = MATERIALS.length + FRONTIER_SYSTEMS.length;
+---
+
+<ReportLayout
+  title="Material records — The Limits of Matter"
+  description="Every material record in the report: structural materials by family, plus functional systems like semiconductors, superconductors, and magnets."
+  ogPath="/materials/"
+>
+  <main class="records-page" id="main-content">
+    <header class="records-head">
+      <p class="report-kicker">Material records</p>
+      <h1 class="report-title">All {total} materials</h1>
+      <p class="report-deck">
+        Every material referenced in the report has a record: what it is, why it matters, the
+        ceiling it runs into, how it's made, and what drives its cost. Click any row.
+      </p>
+      <p class="records-note">
+        Numbers are <strong>indicative</strong> engineering values for building intuition — not
+        design allowables. Strength is quoted as yield, tensile, or flexural as appropriate to the
+        material, which is noted on each record.
+      </p>
+    </header>
+
+    <section class="records-group">
+      <div class="records-group-head">
+        <h2>Structural materials</h2>
+        <p>
+          Materials chosen for how they carry load. These are the {MATERIALS.length} records plotted
+          in the <a href="/tools/explorer/">property explorer</a>.
+        </p>
+      </div>
+
+      {
+        byFamily.map((fam) => (
+          <div class="records-family">
+            <h3 class="records-family-name">
+              <span class="records-sw" style={`background: var(--fam${fam.index})`} />
+              {fam.name}
+              <span class="records-count">{fam.items.length}</span>
+            </h3>
+            <div class="records-table-wrap">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Material</th>
+                    <th scope="col" class="num">Density<span>g/cm³</span></th>
+                    <th scope="col" class="num">Strength<span>MPa</span></th>
+                    <th scope="col" class="num">Stiffness<span>GPa</span></th>
+                    <th scope="col" class="num">Max temp<span>°C</span></th>
+                    <th scope="col">Maturity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fam.items.map((m) => (
+                    <tr>
+                      <th scope="row">
+                        <a href={`/materials/${m.id}/`}>{m.name}</a>
+                      </th>
+                      <td class="num">{m.rho}</td>
+                      <td class="num">{fmt(m.sigma)}</td>
+                      <td class="num">{fmt(m.E)}</td>
+                      <td class="num">{fmt(m.tmax)}</td>
+                      <td>
+                        <span class={`chip ${m.status}`}>{STATUS_LABEL[m.status]}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="records-group">
+      <div class="records-group-head">
+        <h2>Functional systems</h2>
+        <p>
+          Materials chosen for what they <em>do</em> rather than what they hold up — switching
+          current, carrying it without loss, storing a magnetic field, or holding a molecule. They
+          don't belong on a strength chart, so each leads with the number that actually matters.
+        </p>
+      </div>
+      <div class="fn-records">
+        {
+          FRONTIER_SYSTEMS.map((f) => (
+            <a class="fn-record" href={`/materials/${f.id}/`}>
+              <span class="fn-record-domain">{f.domain}</span>
+              <span class="fn-record-name">{f.name}</span>
+              <span class="fn-record-num">
+                {f.heroValue} <small>{f.heroUnit}</small>
+              </span>
+              <span class="fn-record-label">{f.heroLabel}</span>
+              <span class={`chip ${f.status}`}>{STATUS_LABEL[f.status]}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <p class="records-back">
+      <a href="/#report">← Back to the report</a>
+    </p>
+  </main>
+</ReportLayout>

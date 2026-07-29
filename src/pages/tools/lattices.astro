@@ -1,0 +1,20 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import ToolShell from "../../components/tools/ToolShell.astro";
+import LatticeViewer from "../../components/lattice/LatticeViewer";
+---
+
+<ReportLayout
+  title="Crystal lattices — The Limits of Matter"
+  description="Rotate the unit cells behind most engineering metals and semiconductors: face-centred cubic, body-centred cubic, diamond cubic, and hexagonal."
+  ogPath="/tools/lattices/"
+>
+  <ToolShell id="lattices">
+    <p class="print-fallback">
+      Interactive 3D lattice viewer — available in the web version.
+    </p>
+    <div class="island-host island-host--lattice">
+      <LatticeViewer client:load />
+    </div>
+  </ToolShell>
+</ReportLayout>

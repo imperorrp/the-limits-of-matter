@@ -1,0 +1,50 @@
+---
+import { TOOLS } from "../../data/tools";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const tool = TOOLS.find((t) => t.id === id);
+if (!tool) throw new Error(`Unknown tool id: ${id}`);
+
+const idx = TOOLS.findIndex((t) => t.id === id);
+const prev = TOOLS[(idx - 1 + TOOLS.length) % TOOLS.length];
+const next = TOOLS[(idx + 1) % TOOLS.length];
+---
+
+<main class="tool-page" id="main-content">
+  <div class="tool-head-wrap">
+    <nav class="crumbs">
+      <a href="/tools/">← All tools</a>
+      <span class="rec">Tool {idx + 1} / {TOOLS.length}</span>
+    </nav>
+
+    <header class="tool-head">
+      <p class="instrument-eyebrow">{tool.eyebrow}</p>
+      <h1>{tool.name}</h1>
+      <p class="tool-lede">{tool.description}</p>
+      <ul class="instrument-howto">
+        {tool.actions.map((a) => <li>{a}</li>)}
+      </ul>
+    </header>
+  </div>
+
+  <div class="tool-stage">
+    <slot />
+  </div>
+
+  <div class="tool-foot">
+    {tool.caveat && <p class="instrument-caveat">{tool.caveat}</p>}
+
+    <p class="tool-context">
+      Reading context: <a href={tool.chapterHref}>{tool.chapterLabel}</a> in the report.
+    </p>
+
+    <nav class="pn-nav">
+      <a href={prev.href}>← {prev.name}</a>
+      <a href={next.href}>{next.name} →</a>
+    </nav>
+  </div>
+</main>

@@ -1,0 +1,72 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import { BRANCHES } from "../../data/branches";
+import { PIPELINE } from "../../data/methods";
+import { TIMELINE } from "../../data/timeline";
+
+const pages = [
+  {
+    href: "/field/",
+    eyebrow: "The shape of the field",
+    name: "Subfields",
+    tagline:
+      "Materials science is one method pointed at eight different governing questions. This is what each corner of it actually studies — and what people in it do all day.",
+    stat: `${BRANCHES.length} branches`,
+  },
+  {
+    href: "/methods/",
+    eyebrow: "How the work is done",
+    name: "From idea to part",
+    tagline:
+      "The six stages between a hunch and something you can buy: define, make, look, test, model, scale. Each with the techniques used and the ways it goes wrong.",
+    stat: `${PIPELINE.length} stages`,
+  },
+  {
+    href: "/timeline/",
+    eyebrow: "How we got here",
+    name: "Timeline",
+    tagline:
+      "From bronze to wide-bandgap power electronics — the moments when humans gained a new handle on matter, and how long each took to reach a product.",
+    stat: `${TIMELINE.length} moments`,
+  },
+];
+---
+
+<ReportLayout
+  title="Background — The Limits of Matter"
+  description="Orientation material behind the report: the subfields of materials science, how materials get developed, and the history of the discipline."
+  ogPath="/background/"
+>
+  <main class="tools-hub" id="main-content">
+    <header class="tools-hub-head">
+      <p class="report-kicker">Background</p>
+      <h1 class="report-title">Orientation</h1>
+      <p class="report-deck">
+        Three pages that sit behind the report rather than inside it: what the discipline
+        contains, how its work actually gets done, and how it arrived here.
+      </p>
+    </header>
+
+    <ol class="tool-cards">
+      {
+        pages.map((p, i) => (
+          <li>
+            <a class="tool-card" href={p.href}>
+              <span class="tool-card-num">{String(i + 1).padStart(2, "0")}</span>
+              <span class="tool-card-body">
+                <span class="tool-card-eyebrow">{p.eyebrow}</span>
+                <span class="tool-card-name">{p.name}</span>
+                <span class="tool-card-tagline">{p.tagline}</span>
+                <span class="tool-card-go">{p.stat} · Open →</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="tools-hub-back">
+      <a href="/#report">← Back to the report</a>
+    </p>
+  </main>
+</ReportLayout>

@@ -1,10 +1,9 @@
 ---
 import ReportLayout from "../layouts/ReportLayout.astro";
 import ReportStage from "../components/report/ReportStage.astro";
-import Explorer from "../components/explorer/Explorer";
-import TeardownExplorer from "../components/teardown/TeardownExplorer";
-import LatticeViewer from "../components/lattice/LatticeViewer";
-import IndustryLab from "../components/industry/IndustryLab";
+import { MATERIALS } from "../data/materials";
+import { FRONTIER_SYSTEMS } from "../data/frontier";
+import { TOOLS } from "../data/tools";
 import { getCollection, render } from "astro:content";
 
 const all = await getCollection("chapters");
@@ -18,13 +17,54 @@ const rendered = await Promise.all(
     return { entry, Content };
   }),
 );
+
+const recordCount = MATERIALS.length + FRONTIER_SYSTEMS.length;
+const readingMinutes = 50;
 ---
 
 <ReportLayout
-  title="The Limits of Matter — a deep dive on engineering materials"
-  description="A component-level report on materials science: structure, processing, testing, property space, and the path from lab to product."
+  title="The Limits of Matter — how engineering materials work, and what stops them"
+  description="An interactive report on engineering materials: how they work, why they fail, what they cost, and how close each one sits to a hard physical limit."
 >
-  <div class="report-shell">
+  <header class="lom-hero">
+    <div class="lom-hero-inner">
+      <p class="lom-hero-kicker">An interactive report on materials science</p>
+      <h1 class="lom-hero-title">The Limits of Matter</h1>
+      <p class="lom-hero-deck">
+        How engineering materials actually work — and what stops them.
+      </p>
+      <p class="lom-hero-body">
+        Almost every machine that doesn't exist yet is waiting on a material. This is a guided tour
+        of the substances modern technology is built from: what they can do, why they fail, what
+        they cost, and how close each one already sits to a hard physical limit. Written for
+        engineers, builders, and curious people. No materials degree assumed.
+      </p>
+      <div class="lom-hero-actions">
+        <a class="lom-btn lom-btn-primary" href="#report">Start reading</a>
+        <a class="lom-btn" href="/tools/explorer/">Try the explorer</a>
+      </div>
+      <dl class="lom-hero-meta">
+        <div>
+          <dt>Chapters</dt>
+          <dd>{chapters.length}</dd>
+        </div>
+        <div>
+          <dt>Full read</dt>
+          <dd>~{readingMinutes} min</dd>
+        </div>
+        <div>
+          <dt>Material records</dt>
+          <dd>{recordCount}</dd>
+        </div>
+        <div>
+          <dt>Cost</dt>
+          <dd>Free, no signup</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="report-shell" id="report">
     <aside class="report-toc-wrap" aria-label="Contents">
       <p class="report-toc-label" id="toc-heading">Contents</p>
       <ol class="report-toc" aria-labelledby="toc-heading">
@@ -38,52 +78,46 @@ const rendered = await Promise.all(
             </li>
           ))
         }
+        <li class="toc-divider"><span>Elsewhere</span></li>
         <li>
-          <a href="#instrument" data-toc="instrument">
-            <span class="toc-num">—</span>
-            Explorer
+          <a href="/tools/">
+            <span class="toc-num">→</span>
+            Interactive tools
           </a>
         </li>
         <li>
-          <a href="#teardown-lab" data-toc="teardown-lab">
-            <span class="toc-num">—</span>
-            Teardown lab
+          <a href="/materials/">
+            <span class="toc-num">→</span>
+            Material records
           </a>
         </li>
         <li>
-          <a href="#lattice-lab" data-toc="lattice-lab">
-            <span class="toc-num">—</span>
-            Lattice lab
-          </a>
-        </li>
-        <li>
-          <a href="#industry-lab" data-toc="industry-lab">
-            <span class="toc-num">—</span>
-            Industry lab
+          <a href="/background/">
+            <span class="toc-num">→</span>
+            Background
           </a>
         </li>
       </ol>
     </aside>
 
     <div class="report-read" id="main-content">
-      <p class="report-kicker">A deep dive on engineering materials · REV 1.0</p>
-      <h1 class="report-title">The Limits of Matter</h1>
+      <p class="report-kicker">The report</p>
+      <h2 class="report-title">How materials work, fail, and scale</h2>
       <p class="report-deck">
-        A practical map of how materials work, how people develop them, and how close real parts
-        sit to physical and industrial limits.
+        Twenty-three chapters, read in order or dipped into. Each opens with takeaways you can skim
+        in ten seconds, then teaches the mechanism underneath.
       </p>
       <aside class="trust-banner" aria-label="Data trust note">
-        <strong>Indicative values.</strong> Explorer numbers and material records are for
-        intuition and teaching — not design allowables or supplier certificates. Supply shares
-        are orientation ranges from public mineral reporting. See
-        <a href="#sources">Sources</a> and <a href="/about">About</a>.
+        <strong>About the numbers.</strong> Property values here are for intuition and teaching —
+        not design allowables or supplier certificates. Supply shares are orientation ranges from
+        public mineral reporting. See <a href="#sources">Sources</a> and <a href="/about">About</a>.
       </aside>
       <div class="report-questions">
         <p>This report answers three questions</p>
         <ol>
-          <li>How do the core material systems work?</li>
+          <li>How do the core material systems actually work?</li>
           <li>Where do the real engineering trade-offs sit?</li>
-          <li>What is expensive or hard to scale — and what compresses with volume?</li>
+          <li>What is expensive or hard to scale — and what gets cheaper with volume?</li>
         </ol>
       </div>
 
@@ -111,70 +145,31 @@ const rendered = await Promise.all(
           </section>
         ))
       }
+
+      <aside class="report-endcap">
+        <p class="report-endcap-kicker">End of the report</p>
+        <h2>Now go take it apart</h2>
+        <p>
+          Four interactive tools sit alongside these chapters — each on its own page, with room to
+          work.
+        </p>
+        <ul class="report-endcap-list">
+          {
+            TOOLS.map((t) => (
+              <li>
+                <a href={t.href}>{t.name}</a> — {t.tagline}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="report-endcap-more">
+          Or browse <a href="/materials/">all {recordCount} material records</a>, or read the
+          <a href="/background/">background pages</a> — what the discipline contains, how its work
+          gets done, and how it got here.
+        </p>
+      </aside>
     </div>
 
     <ReportStage />
   </div>
-
-  <section class="report-instrument" id="instrument">
-    <h2>Instrument · property space</h2>
-    <p class="lede">
-      Compare materials on log–log axes (Ashby-style). Click a point for a short record. Values are
-      <strong>indicative</strong> — for intuition, not final design. URL updates with <code>?m=</code> and <code>?axes=</code> for sharing.
-      Read <a href="#explorer">Property space and selection</a> for how to use the map.
-    </p>
-    <p class="print-fallback">
-      Interactive Ashby explorer — open the web report to compare materials by density, strength,
-      modulus, and temperature.
-    </p>
-    <!-- client:load — client:visible is unreliable with astro-island display:contents -->
-    <div class="island-host">
-      <Explorer client:load />
-    </div>
-  </section>
-
-  <section class="report-instrument" id="teardown-lab">
-    <h2>Instrument · teardowns</h2>
-    <p class="lede">
-      Click layers on the blade, cell, and package stacks. Each layer is a materials decision with a
-      failure mode. See also <a href="#teardowns">Teardowns</a> in the report spine.
-    </p>
-    <p class="print-fallback">
-      Interactive teardowns (turbine blade, Li-ion cell, power package) — available in the web report.
-    </p>
-    <div class="island-host">
-      <TeardownExplorer client:idle />
-    </div>
-  </section>
-
-  <section class="report-instrument" id="lattice-lab">
-    <h2>Instrument · crystal lattices</h2>
-    <p class="lede">
-      Idealized unit cells (FCC, BCC, diamond cubic, HCP-like). Not measured CIFs — teaching geometry
-      for the structure chapters. WebGL via Three.js; respects reduced motion.
-    </p>
-    <p class="print-fallback">
-      Interactive lattice viewer (Three.js) — available in the web report.
-    </p>
-    <div class="island-host island-host--lattice">
-      <LatticeViewer client:idle />
-    </div>
-  </section>
-
-  <section class="report-instrument" id="industry-lab">
-    <h2>Instrument · industry lab</h2>
-    <p class="lede">
-      Filterable element chokepoints, landscape orgs, cost patterns, and outbound reading links.
-      Pairs with chapters on <a href="#costs">costs</a>, <a href="#supply">supply</a>,
-      <a href="#landscape">landscape</a>, and <a href="#sources">sources</a>. Shares and policy
-      notes are <strong>indicative</strong> — re-check primary stats for decisions.
-    </p>
-    <p class="print-fallback">
-      Industry lab tables (chokepoints, landscape, cost patterns, reading) — available in the web report.
-      See Sources chapter for outbound links.
-    </p>
-    <div class="island-host">
-      <IndustryLab client:idle />
-    </div>
-  </section>
 </ReportLayout>

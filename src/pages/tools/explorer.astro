@@ -1,0 +1,22 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import ToolShell from "../../components/tools/ToolShell.astro";
+import Explorer from "../../components/explorer/Explorer";
+---
+
+<ReportLayout
+  title="Property explorer — The Limits of Matter"
+  description="Compare engineering materials on log-log property charts: strength, density, stiffness, and service temperature."
+  ogPath="/tools/explorer/"
+>
+  <ToolShell id="explorer">
+    <p class="print-fallback">
+      Interactive property explorer — open the web version to compare materials by density,
+      strength, modulus, and temperature.
+    </p>
+    <!-- client:load — client:visible is unreliable with astro-island display:contents -->
+    <div class="island-host">
+      <Explorer client:load />
+    </div>
+  </ToolShell>
+</ReportLayout>

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReportLayout from "../../layouts/ReportLayout.astro";
 import { MATERIALS, FAMILIES, STATUS_LABEL, fmt, type Material } from "../../data/materials";
 import { FRONTIER_SYSTEMS, type FrontierSystem } from "../../data/frontier";
 
@@ -81,6 +81,16 @@ if (structural) {
   refs = f.refs;
 }
 
+/* Look-it-up links. These are searches, not citations — honest pointers a reader
+   can actually open, since most real materials references sit behind paywalls. */
+const searchTerm = name.replace(/\s*\(.*?\)\s*/g, " ").trim();
+const q = encodeURIComponent(searchTerm);
+const lookups = [
+  { label: "Wikipedia", href: `https://en.wikipedia.org/w/index.php?search=${q}` },
+  { label: "Google Scholar", href: `https://scholar.google.com/scholar?q=${q}` },
+  { label: "MatWeb datasheets", href: `https://www.matweb.com/search/QuickText.aspx?SearchText=${q}` },
+];
+
 /* prev / next across the combined record set */
 const ALL_IDS = [...MATERIALS.map((m) => m.id), ...FRONTIER_SYSTEMS.map((f) => f.id)];
 const ALL_NAMES = [...MATERIALS.map((m) => m.name), ...FRONTIER_SYSTEMS.map((f) => f.name)];
@@ -90,14 +100,15 @@ const nextIdx = (idx + 1) % ALL_IDS.length;
 const recordNo = String(idx + 1).padStart(2, "0");
 ---
 
-<BaseLayout
+<ReportLayout
   title={`${name} — The Limits of Matter`}
   description={lede.slice(0, 150)}
+  ogPath={`/materials/${id}/`}
 >
-  <main class="detail">
+  <main class="detail" id="main-content">
     <div class="wrap">
       <nav class="crumbs">
-        <a href="/#instrument">← Explorer</a>
+        <a href="/materials/">← All materials</a>
         <span class="rec">Record {recordNo} / {ALL_IDS.length}</span>
       </nav>
 
@@ -153,18 +164,39 @@ const recordNo = String(idx + 1).padStart(2, "0");
             <p>{uses}</p>
           </div>
 
+          <div class="d-lookup">
+            <h4>Look it up yourself</h4>
+            <ul>
+              {lookups.map((l) => (
+                <li>
+                  <a href={l.href} rel="noopener noreferrer" target="_blank">
+                    {l.label} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="d-lookup-note">Searches for “{searchTerm}”, not endorsements of any single result.</p>
+          </div>
+
           {refs && refs.length > 0 && (
             <div class="d-refs">
-              <h4>References</h4>
+              <h4>Standard references</h4>
               <ul>
                 {refs.map((r) => (
                   <li>{r}</li>
                 ))}
               </ul>
+              <p class="d-lookup-note">
+                Handbooks and papers behind these values. Most are paywalled or print-only — listed
+                so the claim is traceable, not because they are one click away.
+              </p>
             </div>
           )}
 
-          <p class="spec-note">INDICATIVE VALUES — NOT DESIGN ALLOWABLES. SEE SOURCES CHAPTER IN THE MAIN REPORT.</p>
+          <p class="spec-note">
+            Indicative values for intuition — not design allowables.
+            <a href="/#sources">See Sources</a>.
+          </p>
         </aside>
       </div>
 
@@ -174,4 +206,4 @@ const recordNo = String(idx + 1).padStart(2, "0");
       </nav>
     </div>
   </main>
-</BaseLayout>
+</ReportLayout>

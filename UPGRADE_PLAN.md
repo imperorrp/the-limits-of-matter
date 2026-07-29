@@ -265,16 +265,18 @@ Parallelism: **2A writing || 0.x visual component library**; **3.x teardowns || 
 
 ---
 
-## Length budgeting (how “10×” is real)
+## Length budgeting — revised target (2026-07-29)
 
-| Block | Approx. words (target) | Notes |
-|-------|------------------------|--------|
-| Spine 00–08 | 8–12k | HLM-quality overview |
-| Each family chapter 09–17 | 3–6k × 9 ≈ 30–50k | Main bulk |
-| Teardowns + costs + supply | 8–15k | World layer |
-| **Total** | **~50–80k words** | True report scale |
+**The 50–80k word target is retired.** It was HLM-envy, not a reader need: a report nobody finishes is not deeper, just longer. The working cap is now **~12,000 words total**, and the quality bar moved from length to density — every added paragraph must carry a mechanism, a number, or a trade-off that changes a decision.
 
-Current single-page essay is ~2–4k → **order-of-magnitude 10×+** when phases 1–2 complete.
+| Block | Words (actual) | Notes |
+|-------|----------------|-------|
+| Spine 00–08 | ~3.0k | Overview cluster; deliberately tight |
+| Family chapters 09–17 | ~5.9k | ~550–800 each — deep enough to teach, short enough to read |
+| World layer 18–22 | ~1.6k | Teardowns, costs, supply, landscape, sources |
+| **Total** | **~10.5k** | ~1.5k headroom under the cap |
+
+**Spend the remaining headroom on:** chapters 19–22 (costs, supply, landscape are still thin at ~230–330 words each), then stop. Depth beyond that belongs in material records and instruments, not prose.
 
 ---
 

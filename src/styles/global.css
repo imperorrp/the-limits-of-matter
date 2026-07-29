@@ -1,50 +1,50 @@
 /* ============ tokens — metrology observatory ============ */
 :root {
-  --bg: #0c0e12;
-  --surface: #12151c;
-  --surface-2: #181c26;
-  --ink: #e8e6e1;
-  --ink-2: #a8a49a;
-  --muted: #6f6b63;
-  --hairline: #1e232e;
-  --rule: #2a3140;
-  --accent: #d4784a;
-  --accent-soft: #e8a07a;
+  --bg: #0a0a0c;
+  --surface: #121318;
+  --surface-2: #191b22;
+  --ink: #eae8e1;
+  --ink-2: #c0beb5;
+  --muted: #8e8a82;
+  --hairline: #212328;
+  --rule: #2a2c33;
+  --accent: #d87635;
+  --accent-soft: #ed8a4a;
   --accent-ink: #140c08;
-  --fam0: #5b8fd9;
-  --fam1: #3cb89a;
-  --fam2: #d4a017;
-  --fam3: #4a9b5c;
-  --fam4: #c47a9a;
-  --fam5: #e06a5c;
-  --grid: #1a1f2a;
+  --fam0: #6ea1d9;
+  --fam1: #5ab599;
+  --fam2: #d4a949;
+  --fam3: #65ab75;
+  --fam4: #c9799b;
+  --fam5: #d67a69;
+  --grid: #1a1c22;
   --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-ui: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
   --measure: 40rem;
-  --nav-h: 3.4rem;
+  --nav-h: 3.8rem;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f3f1eb;
-  --surface: #faf8f4;
-  --surface-2: #efece4;
-  --ink: #16141a;
-  --ink-2: #4a463f;
-  --muted: #7a756c;
-  --hairline: #e4e0d6;
-  --rule: #cfc9bb;
-  --accent: #b8532a;
-  --accent-soft: #c97850;
-  --accent-ink: #fff8f4;
-  --fam0: #2a6fc4;
-  --fam1: #1a9a78;
-  --fam2: #b8860b;
-  --fam3: #2d7a3e;
-  --fam4: #b05a7a;
-  --fam5: #c94a3c;
-  --grid: #e8e4da;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #f4f0e7;
+  --ink: #141312;
+  --ink-2: #4a4843;
+  --muted: #76736d;
+  --hairline: #dfdbd2;
+  --rule: #c8c5bc;
+  --accent: #bc5627;
+  --accent-soft: #d87635;
+  --accent-ink: #ffffff;
+  --fam0: #2c6fb5;
+  --fam1: #1f946e;
+  --fam2: #ba8816;
+  --fam3: #327a40;
+  --fam4: #964867;
+  --fam5: #b84c38;
+  --grid: #eae6db;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -195,7 +195,10 @@ header.titleblock { border-bottom: 1px solid var(--rule); }
 }
 
 /* ============ sections ============ */
-section { padding: 64px 0 76px; border-top: 1px solid var(--hairline); }
+/* Legacy rule from the pre-report design. Scoped to .legacy-section because a bare
+   `section` selector leaked a stray rule + 140px of padding into every section of
+   the report layout (records index, instrument blocks). */
+.legacy-section { padding: 64px 0 76px; border-top: 1px solid var(--hairline); }
 .sec-head { margin-bottom: 34px; }
 .sec-head h2 {
   font-family: var(--font-display); font-weight: 600; text-transform: none;
@@ -244,7 +247,9 @@ section { padding: 64px 0 76px; border-top: 1px solid var(--hairline); }
 #chart .dlabel { font-family: var(--font-mono); font-size: 10px; fill: var(--ink-2); }
 #chart .dlabel.selected { fill: var(--ink); font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
-  #chart .dot { animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.3, 1.2) both; animation-delay: var(--d, 0s); }
+  /* ease-out-quint: settles without overshooting — a data mark must never
+     briefly render larger than the value it encodes */
+  #chart .dot { animation: pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
   @keyframes pop { from { r: 0; } }
 }
 

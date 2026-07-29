@@ -61,6 +61,11 @@ Each chapter sets `visual` to an id the report stage understands (`intro`, `stru
 
 ## Length
 
-- Spine chapters (00–08): enough to teach without padding.  
-- Family chapters (09+): deep dives (thousands of words), HLM component depth.  
+**Hard cap: ~12,000 words across all chapters.** This is a report to be read, not a textbook to be shelved.
+
+- Spine chapters (00–08): ~250–400 words. Enough to teach without padding.  
+- Family chapters (09–17): ~550–800 words. Deep enough for mechanism + trade-off + cost; not a survey of everything.  
+- World layer (18–22): ~300–500 words.  
 - Prefer one clear chapter over five thin ones.
+
+**The density test.** Before adding a paragraph, ask whether it carries a mechanism, a number, or a trade-off that changes what a reader would do. If it only restates the takeaway in longer form, cut it. Length is the easiest thing to add and the least valuable.

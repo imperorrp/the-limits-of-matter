@@ -1,0 +1,20 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import ToolShell from "../../components/tools/ToolShell.astro";
+import IndustryLab from "../../components/industry/IndustryLab";
+---
+
+<ReportLayout
+  title="Supply & cost tables — The Limits of Matter"
+  description="Searchable data on element chokepoints, producers and standards bodies, cost drivers, and further reading."
+  ogPath="/tools/industry/"
+>
+  <ToolShell id="industry">
+    <p class="print-fallback">
+      Industry tables (chokepoints, landscape, cost patterns, reading) — available in the web version.
+    </p>
+    <div class="island-host">
+      <IndustryLab client:load />
+    </div>
+  </ToolShell>
+</ReportLayout>

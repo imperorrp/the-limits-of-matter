@@ -1,97 +1,115 @@
 ---
 import ReportLayout from "../layouts/ReportLayout.astro";
-
-const REV = "1.0";
 ---
 
 <ReportLayout
   title="About — The Limits of Matter"
-  description="Colophon, version, method notes, and how to cite this interactive materials report."
+  description="What this report is, how to read it, how much to trust the numbers, and how to cite it."
+  ogPath="/about/"
 >
-  <article class="about-page">
-    <p class="report-kicker">Colophon · REV {REV}</p>
-    <h1 class="report-title" style="max-width: 18ch">About this report</h1>
+  <main class="about-page" id="main-content">
+    <p class="report-kicker">About</p>
+    <h1 class="report-title">What this is</h1>
     <p class="report-deck">
-      The Limits of Matter is an interactive, component-level report on engineering materials —
-      structure, processing, testing, property space, teardowns, and industrial constraints.
+      An independent, free report on engineering materials — the substances everything physical is
+      built from, and the limits they run into.
     </p>
 
-    <section class="report-chapter" style="border-top: 1px solid var(--border); margin-top: 1.5rem">
-      <h2>Version</h2>
-      <div class="report-prose">
-        <p>
-          <strong>REV {REV}</strong> — phases 0–5 complete: report shell, spine + family chapters,
-          teardowns, lattice lab, industry lab, print styles, and trust labeling.
-        </p>
-        <p>
-          Property values in the explorer and records are <strong>indicative</strong> teaching
-          numbers, not design allowables. Supply shares are orientation ranges from public mineral
-          reporting. See the <a href="/#sources">Sources</a> chapter.
-        </p>
-      </div>
+    <section class="about-section">
+      <h2>Why it exists</h2>
+      <p>
+        Materials sit underneath almost every hard technology problem, and they are badly served by
+        the available reading. Textbooks assume you are enrolled in something. Datasheets assume you
+        already know what you are looking for. Popular science coverage tends to stop at "scientists
+        have discovered a new wonder material."
+      </p>
+      <p>
+        This report tries for the missing middle: enough mechanism that the behaviour makes sense,
+        enough industrial reality that you know why the wonder material is not in your phone, and
+        enough interactivity that you can go and look for yourself.
+      </p>
     </section>
 
-    <section class="report-chapter">
-      <h2>Method</h2>
-      <div class="report-prose">
-        <p>
-          Chapters live as Markdown in <code>src/content/chapters/</code> with required Takeaways.
-          Editorial rules are in <code>EDITORIAL.md</code>. Interactive instruments (explorer,
-          teardowns, lattice, industry tables) are progressive enhancements on top of the text.
-        </p>
-        <p>
-          Form inspiration: the interactive technical-report craft of
-          <a href="https://humanityslastmachine.com" rel="noopener">Humanity’s Last Machine</a>
-          (humanoid hardware). Content here is materials science, not a copy of that work.
-        </p>
-      </div>
+    <section class="about-section">
+      <h2>How to read it</h2>
+      <p>
+        Three ways, depending on how much time you have:
+      </p>
+      <ul>
+        <li>
+          <strong>Ten seconds.</strong> Every chapter opens with a Takeaways paragraph. Read only
+          those, top to bottom, and you will still come away with the map.
+        </li>
+        <li>
+          <strong>An afternoon.</strong> Read the chapters in order. They build: what a material is,
+          how structure creates properties, how things are made and tested, then family by family.
+        </li>
+        <li>
+          <strong>Dipping in.</strong> Use the property explorer to find a material, open its
+          record, and follow the links back into whichever chapter explains it.
+        </li>
+      </ul>
     </section>
 
-    <section class="report-chapter">
-      <h2>How to cite</h2>
-      <div class="report-prose">
-        <p>
-          Suggested form: <em>The Limits of Matter</em> (interactive report), REV {REV}, local /
-          project build. Link the specific chapter anchor when possible (e.g. <code>#metals</code>).
-        </p>
-      </div>
+    <section class="about-section">
+      <h2>How much to trust the numbers</h2>
+      <p>
+        Property values in this report are <strong>indicative</strong>. They are chosen to build
+        intuition and to place materials correctly relative to each other — not to size a part.
+      </p>
+      <p>
+        That distinction matters more in materials than in most fields. A real material's strength
+        depends on its exact composition, its heat treatment, the direction you pull it, the
+        temperature, and how long the load stays on. A single number cannot carry all of that, so
+        the numbers here should be read as "roughly where this sits," never as an allowable.
+      </p>
+      <p>
+        For real design work you need supplier certificates and design handbooks with statistical
+        basis behind them. Every material record links out to searches you can run yourself, and the
+        standard references behind the values are listed even when they are paywalled or print-only
+        — a claim you cannot trace is worse than one you can only trace with effort.
+      </p>
+      <p>
+        Supply-chain shares are orientation ranges drawn from public mineral reporting. They move
+        year to year and vary by whether you count mining or refining. Treat them as "one country
+        dominates this step," not as precise market data.
+      </p>
     </section>
 
-    <section class="report-chapter">
-      <h2>Print</h2>
-      <div class="report-prose">
-        <p>
-          Use the browser print dialog (Ctrl/Cmd+P). Interactive widgets are replaced by short
-          notes; the chapter text and takeaways remain. For a full offline archive, print to PDF.
-        </p>
-      </div>
+    <section class="about-section">
+      <h2>Corrections</h2>
+      <p>
+        Some numbers here are certainly wrong or out of date. If you find one, the useful thing is
+        the specific claim and a source — those get fixed. Materials data ages, especially anything
+        touching cost, supply concentration, or the frontier chapters.
+      </p>
     </section>
 
-    <p class="inline-links" style="margin-top: 2rem">
-      <a href="/">← Back to report</a>
+    <section class="about-section">
+      <h2>Credit and form</h2>
+      <p>
+        The format — a long technical report with interactive instruments built into it, rather than
+        a wall of text with pictures — is borrowed from
+        <a href="https://humanityslastmachine.com" rel="noopener">Humanity's Last Machine</a>, which
+        did the same for humanoid robot hardware. The content here is materials science and is not
+        affiliated with that project.
+      </p>
+      <p>
+        Version 1.0. Suggested citation: <em>The Limits of Matter</em>, an interactive report on
+        engineering materials. Link the specific chapter anchor where you can.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Reading offline</h2>
+      <p>
+        Print the page from your browser (Ctrl/Cmd+P) or save it as PDF. Interactive tools are
+        replaced with short notes; all chapter text and takeaways print normally.
+      </p>
+    </section>
+
+    <p class="about-back">
+      <a href="/#report">← Back to the report</a>
     </p>
-  </article>
+  </main>
 </ReportLayout>
-
-<style>
-  .about-page {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
-  }
-  .about-page code {
-    font-family: var(--font-mono);
-    font-size: 0.88em;
-    background: var(--surface);
-    padding: 0.1em 0.3em;
-    border-radius: 3px;
-  }
-  .inline-links {
-    display: flex;
-    gap: 1rem;
-    font-size: 0.9rem;
-  }
-  .inline-links a {
-    color: var(--link);
-  }
-</style>

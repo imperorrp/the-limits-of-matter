@@ -54,15 +54,44 @@ const REV = "1.0";
     <ReportNav />
     <slot />
     <footer class="report-footer">
-      <span>
-        The Limits of Matter · interactive report · <strong>REV {REV}</strong>
-      </span>
-      <span>
-        <a href="/about">About / colophon</a>
-        ·
-        <a href="https://humanityslastmachine.com" rel="noopener">Form: HLM</a>
-        · print via browser (Ctrl/Cmd+P)
-      </span>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-brand">The Limits of Matter</p>
+          <p class="footer-tagline">
+            A free, independent report on engineering materials — how they work, why they fail, and
+            what they cost.
+          </p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Read</p>
+          <a href="/#report">The report</a>
+          <a href="/materials/">All material records</a>
+          <a href="/#sources">Sources</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Tools</p>
+          <a href="/tools/explorer/">Property explorer</a>
+          <a href="/tools/teardowns/">Product teardowns</a>
+          <a href="/tools/lattices/">Crystal lattices</a>
+          <a href="/tools/industry/">Supply &amp; cost tables</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Background</p>
+          <a href="/field/">Subfields</a>
+          <a href="/methods/">From idea to part</a>
+          <a href="/timeline/">Timeline</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">This site</p>
+          <a href="/about">About &amp; how to read it</a>
+          <a href="/about#how-much-to-trust-the-numbers">About the numbers</a>
+          <span class="footer-static">Print or save as PDF: Ctrl/Cmd+P</span>
+        </div>
+      </div>
+      <p class="footer-fine">
+        Version {REV} · Values are indicative teaching figures, not design allowables · Format
+        inspired by <a href="https://humanityslastmachine.com" rel="noopener">Humanity's Last Machine</a>
+      </p>
     </footer>
     <script is:inline>
       document.getElementById("themeBtn")?.addEventListener("click", () => {

@@ -1,43 +1,103 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { TIMELINE, ERA_LABEL } from "../data/timeline";
+import ReportLayout from "../layouts/ReportLayout.astro";
+import { TIMELINE, ERA_LABEL, type TimelineEvent } from "../data/timeline";
+import { MATERIALS } from "../data/materials";
+import { FRONTIER_SYSTEMS } from "../data/frontier";
+
+const nameFor = (id: string) =>
+  MATERIALS.find((m) => m.id === id)?.name ??
+  FRONTIER_SYSTEMS.find((f) => f.id === id)?.name ??
+  id;
+
+const ERA_ORDER: TimelineEvent["era"][] = ["ancient", "industrial", "modern", "frontier"];
+
+const ERA_BLURB: Record<TimelineEvent["era"], string> = {
+  ancient: "Control without explanation — recipes that worked, passed down by hand.",
+  industrial: "Scale, then theory. Processes got cheap, and then we learned why they worked.",
+  modern: "The lattice becomes visible, and materials science separates from metallurgy.",
+  frontier: "Records fall faster than products ship. The gap between the two becomes the story.",
+};
+
+const grouped = ERA_ORDER.map((era) => ({
+  era,
+  label: ERA_LABEL[era],
+  blurb: ERA_BLURB[era],
+  events: TIMELINE.filter((e) => e.era === era),
+})).filter((g) => g.events.length > 0);
 ---
 
-<BaseLayout
+<ReportLayout
   title="Timeline — The Limits of Matter"
-  description="Selected developments in the history of materials."
-  current="timeline"
+  description="From bronze to wide-bandgap power electronics: the moments when humans gained a new handle on matter, and how long each took to reach a product."
+  ogPath="/timeline/"
 >
-  <article class="essay-main" style="max-width: 40rem; margin: 0 auto; padding: 2.75rem 1.5rem 4rem">
-    <p class="essay-kicker">Notes · timeline</p>
-    <h1 style="font-family: var(--font-display); font-weight: 500; font-size: 1.85rem; letter-spacing: -0.025em; margin: 0 0 0.75rem">
-      Selected markers
-    </h1>
-    <p style="color: var(--ink-2); margin: 0 0 2rem">
-      Not a complete history — a sequence of moments that changed which control knobs civilization
-      had over matter: composition, microstructure, purity, architecture, computation.
-    </p>
+  <main class="bg-page" id="main-content">
+    <div class="bg-head-wrap">
+      <nav class="crumbs">
+        <a href="/background/">← Background</a>
+        <span class="rec">{TIMELINE.length} moments</span>
+      </nav>
 
-    {
-      TIMELINE.map((ev) => (
-        <section class="essay-section" style="border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1.25rem">
-          <p class="note" style="margin: 0 0 0.35rem">
-            {ev.year} · {ERA_LABEL[ev.era]}
-          </p>
-          <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem">{ev.title}</h2>
-          <p style="color: var(--ink-2)">{ev.body}</p>
-          {ev.materialId && (
-            <p class="inline-links">
-              <a href={`/materials/${ev.materialId}`}>Record: {ev.materialId}</a>
-            </p>
-          )}
-        </section>
-      ))
-    }
+      <header class="bg-head">
+        <p class="instrument-eyebrow">How we got here</p>
+        <h1>Five thousand years of getting better at matter</h1>
+        <p class="bg-lede">
+          Materials progress is not a smooth climb. It arrives in bursts, each one a new handle on
+          matter — a new composition to vary, a new structure to see, a new process to control. The
+          recurring lesson, visible all the way down this page, is that discovering something and
+          being able to buy it are separated by decades.
+        </p>
+      </header>
+    </div>
 
-    <p class="inline-links" style="margin-top: 2rem">
-      <a href="/">← Essay</a>
-      <a href="/#explorer">Explorer</a>
-    </p>
-  </article>
-</BaseLayout>
+    <div class="bg-body">
+      {
+        grouped.map((g) => (
+          <section class={`era era-${g.era}`}>
+            <div class="era-head">
+              <h2>{g.label}</h2>
+              <p>{g.blurb}</p>
+            </div>
+
+            <ol class="events">
+              {g.events.map((e) => (
+                <li class="event">
+                  <div class="event-rail" aria-hidden="true">
+                    <span class="event-dot" />
+                  </div>
+                  <div class="event-main">
+                    <p class="event-year">{e.year}</p>
+                    <h3>{e.title}</h3>
+                    <p class="event-body">{e.body}</p>
+                    <p class="event-foot">
+                      <span class="chip-row inline">
+                        {e.tags.map((t) => (
+                          <span>{t}</span>
+                        ))}
+                      </span>
+                      {e.materialId && (
+                        <a class="event-record" href={`/materials/${e.materialId}/`}>
+                          {nameFor(e.materialId)} record →
+                        </a>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+
+      <p class="bg-related">
+        The pattern this page keeps showing — a record, then a long wait for a product — is the
+        subject of <a href="/#scale">From lab to product</a> in the report.
+      </p>
+
+      <nav class="bg-next">
+        <a href="/tools/explorer/">Next: compare the materials yourself →</a>
+        <a href="/methods/">Back to how the work is done</a>
+      </nav>
+    </div>
+  </main>
+</ReportLayout>

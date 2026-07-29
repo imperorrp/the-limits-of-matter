@@ -30,7 +30,7 @@ Aerospace rotating parts care about melt method, inclusion ratings, and traceabl
 
 Some elements are abundant but hard to refine; some refining steps are geographically concentrated. Dual-sourcing an exotic melt practice is harder than dual-sourcing a CNC program. A design that ignores ore → intermediate → mill product → part is incomplete.
 
-See also the site’s [sourcing notes](/#instrument) context and material cost fields on records such as [NdFeB](/materials/ndfeb) and [Ti-6Al-4V](/materials/ti64).
+See also the [supply and cost tables](/tools/industry/) and the cost fields on records such as [NdFeB](/materials/ndfeb) and [Ti-6Al-4V](/materials/ti64).
 
 ### What usually wins industrially
 

@@ -1,43 +1,93 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import ReportLayout from "../layouts/ReportLayout.astro";
 import { BRANCHES } from "../data/branches";
+import { MATERIALS } from "../data/materials";
+import { FRONTIER_SYSTEMS } from "../data/frontier";
+
+/** resolve a record id to its display name so links read like words, not slugs */
+const nameFor = (id: string) =>
+  MATERIALS.find((m) => m.id === id)?.name ??
+  FRONTIER_SYSTEMS.find((f) => f.id === id)?.name ??
+  id;
 ---
 
-<BaseLayout
-  title="Field map — The Limits of Matter"
-  description="Branches of materials science and engineering."
-  current="field"
+<ReportLayout
+  title="Subfields — The Limits of Matter"
+  description="The eight corners of materials science: what each one studies, the question it answers, and where people in it work."
+  ogPath="/field/"
 >
-  <article class="essay-main" style="max-width: 40rem; margin: 0 auto; padding: 2.75rem 1.5rem 4rem">
-    <p class="essay-kicker">Notes · field map</p>
-    <h1 style="font-family: var(--font-display); font-weight: 500; font-size: 1.85rem; letter-spacing: -0.025em; margin: 0 0 0.75rem">
-      Subfields
-    </h1>
-    <p style="color: var(--ink-2); margin: 0 0 2rem">
-      One method, several governing questions. The boundaries are practical, not absolute.
-    </p>
+  <main class="bg-page" id="main-content">
+    <div class="bg-head-wrap">
+      <nav class="crumbs">
+        <a href="/background/">← Background</a>
+        <span class="rec">{BRANCHES.length} branches</span>
+      </nav>
 
-    {
-      BRANCHES.map((b) => (
-        <section class="essay-section" id={b.id} style="border-top: 1px solid var(--line); padding-top: 1.35rem; margin-top: 1.35rem">
-          <h2 style="font-size: 1.15rem">{b.title}</h2>
-          <p style="font-style: italic; color: var(--muted)">{b.question}</p>
-          <p>{b.body}</p>
-          <p class="note">{b.topics.join(" · ")}</p>
-          {b.exampleMaterials.length > 0 && (
-            <p class="inline-links">
-              {b.exampleMaterials.map((id) => (
-                <a href={`/materials/${id}`}>{id}</a>
-              ))}
-            </p>
-          )}
-        </section>
-      ))
-    }
+      <header class="bg-head">
+        <p class="instrument-eyebrow">The shape of the field</p>
+        <h1>One method, eight questions</h1>
+        <p class="bg-lede">
+          Materials science is less a subject than a way of working: relate what something is made
+          of and how it was processed to what it does. Point that method at different questions and
+          you get the branches below. The boundaries are practical rather than principled — people
+          move between them, and the interesting problems usually sit on a border.
+        </p>
+      </header>
+    </div>
 
-    <p class="inline-links" style="margin-top: 2rem">
-      <a href="/">← Essay</a>
-      <a href="/methods">Methods</a>
-    </p>
-  </article>
-</BaseLayout>
+    <div class="bg-body">
+      <ol class="branch-list">
+        {
+          BRANCHES.map((b, i) => (
+            <li class="branch" id={b.id}>
+              <div class="branch-index">
+                <span class="branch-num">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div class="branch-main">
+                <h2>{b.title}</h2>
+                <p class="branch-aka">{b.aka}</p>
+                <p class="branch-question">{b.question}</p>
+                <p class="branch-body">{b.body}</p>
+
+                <div class="branch-meta">
+                  <div class="branch-meta-block">
+                    <h3>Core topics</h3>
+                    <ul class="chip-row">
+                      {b.topics.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="branch-meta-block">
+                    <h3>Where people work</h3>
+                    <p>{b.careers}</p>
+                  </div>
+
+                  {b.exampleMaterials.length > 0 && (
+                    <div class="branch-meta-block">
+                      <h3>Records in this branch</h3>
+                      <p class="branch-records">
+                        {b.exampleMaterials.map((id, j) => (
+                          <>
+                            {j > 0 && <span aria-hidden="true"> · </span>}
+                            <a href={`/materials/${id}/`}>{nameFor(id)}</a>
+                          </>
+                        ))}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <nav class="bg-next">
+        <a href="/methods/">Next: how the work actually gets done →</a>
+        <a href="/#report">Back to the report</a>
+      </nav>
+    </div>
+  </main>
+</ReportLayout>

@@ -1,22 +1,32 @@
 ---
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const onHome = path === "/";
+/** the three orientation pages keep their own URLs but live under Background */
+const isBackground = ["/background", "/field", "/methods", "/timeline"].includes(path);
 ---
 
 <nav class="report-nav" aria-label="Primary">
   <div class="report-nav-inner">
     <a class="report-brand" href="/">
       <span class="report-brand-mark" aria-hidden="true"></span>
-      Limits of Matter
+      The Limits of Matter
     </a>
     <div class="report-nav-links">
-      <a href="/" aria-current={path === "/" ? "page" : undefined}>Report</a>
-      <a href="/#instrument">Explorer</a>
-      <a href="/#industry-lab">Industry</a>
-      <a href="/materials/ti64">Records</a>
+      <a href="/#report" aria-current={onHome ? "page" : undefined}>Read</a>
+      <a href="/tools" aria-current={path.startsWith("/tools") ? "page" : undefined}>Tools</a>
+      <a href="/materials" aria-current={path.startsWith("/materials") ? "page" : undefined}>
+        Materials
+      </a>
+      <a
+        href="/background"
+        aria-current={isBackground ? "page" : undefined}
+      >
+        Background
+      </a>
       <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
     </div>
     <div class="report-nav-tools">
-      <button type="button" id="themeBtn" aria-label="Toggle color theme">Theme</button>
+      <button type="button" id="themeBtn" aria-label="Toggle light or dark theme">Theme</button>
     </div>
   </div>
 </nav>

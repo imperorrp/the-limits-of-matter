@@ -43,7 +43,7 @@ Design jobs become directions in property space. Examples:
 - Light strong tie → maximize **σ / ρ**  
 - Light stiff beam → maximize **E<sup>1/2</sup> / ρ** (order-of-magnitude thinking)
 
-The [explorer](#instrument) plots real materials so those trade-offs become visible.
+The [property explorer](/tools/explorer/) plots real materials so those trade-offs become visible.
 
 ### Related records
 

@@ -43,6 +43,20 @@ The art is a **process window**: chemistry + thermal/mechanical path that a mill
 
 Melt cleanliness (inclusions) dominates **fatigue**. Vacuum melting routes exist for a reason. Tests that matter for structure: tension, fatigue, fracture toughness, creep at temperature, corrosion/hydrogen where relevant.
 
+### Joining is the quiet gatekeeper
+
+More promising alloys die on weldability than on strength. A weld is a small casting poured into the middle of a finished part: the fusion zone solidifies with its own grain structure, and the surrounding **heat-affected zone** gets an uninvited heat treatment that the metallurgist never specified.
+
+The consequences are specific and stubborn:
+
+- **Precipitation-hardened alloys lose their hardening near the weld.** Aluminium 7075 is the standard example — the aging treatment that gives it aerospace strength is undone by welding heat, so aerospace aluminium is largely riveted and bonded rather than welded.
+- **Hardenable steels crack.** Rapid cooling forms brittle martensite in the heat-affected zone, and dissolved hydrogen finishes the job days later. Preheat, controlled cooling, and low-hydrogen consumables are the standard defence.
+- **Some superalloys are barely weldable at all.** The same γ′ precipitates that make them strong hot make them prone to strain-age cracking during post-weld heat treatment, which is one reason turbine hardware favours single-piece castings and bolted joints.
+
+Solid-state methods sidestep the melt entirely. **Friction stir welding** stirs the joint below the melting point, which is precisely why it opened up aluminium alloys previously considered unweldable, and why it now shows up in rocket tanks and rail cars.
+
+The design lesson generalises past metals: a material is only as useful as the joint you can make with it. This is the same reason ceramic-to-metal joining and composite bonding get their own chapters of engineering attention.
+
 ### Limits and failure modes
 
 - Ductile overload (large plastic strain)  

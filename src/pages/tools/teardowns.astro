@@ -1,0 +1,20 @@
+---
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import ToolShell from "../../components/tools/ToolShell.astro";
+import TeardownExplorer from "../../components/teardown/TeardownExplorer";
+---
+
+<ReportLayout
+  title="Product teardowns — The Limits of Matter"
+  description="Peel a turbine blade, a lithium-ion cell, and a power module into their material layers, one decision at a time."
+  ogPath="/tools/teardowns/"
+>
+  <ToolShell id="teardowns">
+    <p class="print-fallback">
+      Interactive teardowns (turbine blade, Li-ion cell, power package) — available in the web version.
+    </p>
+    <div class="island-host">
+      <TeardownExplorer client:load />
+    </div>
+  </ToolShell>
+</ReportLayout>
